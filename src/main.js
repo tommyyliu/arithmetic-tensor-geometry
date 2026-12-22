@@ -17,14 +17,16 @@ import { CHECK_MANIFEST, CHECK_MAP, el, setOpenCheckHandler } from './utils/dom.
 import { renderMathInElement, texDisplay } from './utils/render-math.js';
 import { renderGuideView } from './views/guide-view.js';
 import { renderTransferView } from './views/transfer-view.js';
+import { renderLabsView } from './views/labs-view.js';
 import { renderAuditView } from './views/audit-view.js';
 import { renderReferenceView } from './views/reference-view.js';
 
 const VIEWS = [
   { id: 'guide', label: '1. Geometry', render: renderGuideView },
-  { id: 'transfer', label: '2. Arithmetic & Transfer', render: renderTransferView },
-  { id: 'audit', label: '3. Proof Map & Audit', render: renderAuditView },
-  { id: 'reference', label: '4. Glossary & Reading', render: renderReferenceView },
+  { id: 'transfer', label: '2. Arithmetic', render: renderTransferView },
+  { id: 'labs', label: '3. Deep Dives', render: renderLabsView },
+  { id: 'audit', label: '4. Proof Map', render: renderAuditView },
+  { id: 'reference', label: '5. Reference', render: renderReferenceView },
 ];
 
 const VIEW_IDS = new Set(VIEWS.map((v) => v.id));

@@ -191,4 +191,13 @@ export const OUTSIDE_READING = [
       'E. Bombieri & W. Gubler, “Heights in Diophantine Geometry” (Ch. 1–2)',
     ],
   },
+  {
+    topic: 'Companion AI-Written Textbook: Arithmetic Tensor Geometry Done Right',
+    neededFor: 'Ch. 0–13 & Part III tours',
+    summary: 'The 126-page undergraduate-oriented PDF perelmanai/atg (v5, Dec 2026) offers strong Chapter 0 motivation, consistent base-2 units, worked exercises, and Chapter 12’s slice-rank walkthrough—while leaving Euclidean rigidity (crossing/fermions), modular flat existence, and Lean discrepancies largely black-boxed.',
+    references: [
+      'https://perelmanai.github.io/atg/book.pdf (compare Ch. 0 & 12 alongside View 3 Deep Dive Labs 1–5)',
+      'Read green cited boxes critically and cross-check Lean claims in View 4 (Proof Map & Audit).',
+    ],
+  },
 ];

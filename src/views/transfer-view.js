@@ -111,6 +111,30 @@ export function renderTransferView({ navigate }) {
       el('span', { html: '\\(E\\)' }),
       '.',
     ]),
+    el('div', { class: 'theorem-box theorem-box-warn' }, [
+      el('div', { class: 'theorem-box-title' }, 'First Try to Break It · The 2×2 Denominator Warning'),
+      el('p', { style: 'margin-bottom: 0.45rem;' }, [
+        'For ',
+        el('span', { html: '\\(M = 2^q\\)' }),
+        ', write ',
+        el('span', { html: '\\(I_2 = \\begin{pmatrix}1 & M^{-1}\\\\ M & 1\\end{pmatrix} + \\begin{pmatrix}0 & 0\\\\ -M & 0\\end{pmatrix} + \\begin{pmatrix}0 & -M^{-1}\\\\ 0 & 0\\end{pmatrix}\\)' }),
+        '. Here ',
+        el('span', { html: '\\(Z\\)' }),
+        ' has rank 1, ',
+        el('span', { html: '\\(G\\in 2^q\\mathbb{Z}\\)' }),
+        ', and ',
+        el('span', { html: '\\(\\|L\\|_F = 2^{-q}\\)' }),
+        '—yet ',
+        el('span', { html: '\\(Z\\)' }),
+        ' had to spend ',
+        el('span', { html: '\\(b = q\\)' }),
+        ' denominator digits! That is why every two-error bound requires ',
+        el('span', { html: '\\(b/(b+q) \\ll 1\\)' }),
+        '.',
+      ]),
+      el('button', { type: 'button', class: 'btn', onClick: () => navigate('labs', 'labs:impostor') }, 'Open Lab 1: Try to beat b = q interactively →'),
+      provenanceBar({ gradeLabel: 'Derived · C19', gradeTone: 'teal', checks: ['C19'] }),
+    ]),
     el('div', { class: 'theorem-box' }, [
       el('div', { class: 'theorem-box-title' }, 'Single Cut Bound · ATG §2 (Theorem 2.1)'),
       el('p', { style: 'margin-bottom: 0.45rem;' }, [
@@ -421,8 +445,8 @@ export function renderTransferView({ navigate }) {
   // Bottom Pager
   frag.appendChild(
     el('div', { class: 'container view-pager' }, [
-      el('button', { type: 'button', class: 'btn', onClick: () => navigate('guide') }, '← View 1: Geometry of Prices'),
-      el('button', { type: 'button', class: 'btn is-active', onClick: () => navigate('audit') }, 'Next: View 3 — Proof Map & Verification Audit →'),
+      el('button', { type: 'button', class: 'btn', onClick: () => navigate('guide') }, '← View 1: Geometry'),
+      el('button', { type: 'button', class: 'btn is-active', onClick: () => navigate('labs') }, 'Next: View 3 — Live Dissection Labs (C19–C23) →'),
     ])
   );
 

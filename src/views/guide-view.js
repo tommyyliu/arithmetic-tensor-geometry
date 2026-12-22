@@ -209,10 +209,11 @@ export function renderGuideView({ navigate }) {
     disclosureBlock({
       tag: 'Under the hood',
       title: 'How exterior operators and free fermions build the crossing identity',
-      checks: ['C8', 'C14'],
+      checks: ['C8', 'C14', 'C20'],
       bodyHtml:
         '<p><strong>Leg moving (Euclidean §3.2):</strong> On exterior algebra \\(\\bigwedge \\mathbb{Z}^n\\), left wedge multiplication \\(L_i\\) and signed contraction \\(D_j\\) satisfy \\(D_j L_i + L_i D_j = \\delta_{ij} I\\) over \\(\\mathbb{Z}\\) (valid even in characteristic 2), interpolating indices smoothly along wires and proving joint convexity of \\(H(T; x)\\).</p><p style="margin-bottom:0;"><strong>Fermionic crossing (Euclidean §4.1):</strong> Normal-ordered vertex operators \\(Y_I(z)\\) satisfy an algebraic commutator identity extracting modes of energy \\(E+H\\pm s\\). Counting Fock states of energy \\(\\le H\\) yields \\(\\log_2 D(H) \\sim c\\sqrt{H}\\) with \\(c = \\pi/(\\sqrt{3}\\ln 2) \\approx 2.6168\\), turning tensor-product energies into Euclidean squares \\(t^2+u^2\\). (Attributed in <code>euclidean/</code> to Claude (Anthropic) and K. Khoruzhii.)</p>',
     }),
+    el('button', { type: 'button', class: 'btn', onClick: () => navigate('labs', 'labs:fermions') }, 'Open Lab 2: Inspect actual crossing matrices over ℤ →'),
   ]);
 
   secRigidity.appendChild(
@@ -332,8 +333,8 @@ export function renderGuideView({ navigate }) {
   // Bottom Pager
   frag.appendChild(
     el('div', { class: 'container view-pager' }, [
-      el('span', { style: 'font-size: 0.85rem; color: var(--ink-soft);' }, 'View 1 of 4 · Foundations & Geometry'),
-      el('button', { type: 'button', class: 'btn is-active', onClick: () => navigate('transfer') }, 'Next: View 2 — Arithmetic, Two Errors & Transfer →'),
+      el('span', { style: 'font-size: 0.85rem; color: var(--ink-soft);' }, 'View 1 of 5 · Foundations & Geometry'),
+      el('button', { type: 'button', class: 'btn is-active', onClick: () => navigate('transfer') }, 'Next: View 2 — Arithmetic & Transfer →'),
     ])
   );
 

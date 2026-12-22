@@ -231,8 +231,8 @@ export function renderReferenceView({ navigate }) {
   // Bottom Pager
   frag.appendChild(
     el('div', { class: 'container view-pager' }, [
-      el('button', { type: 'button', class: 'btn', onClick: () => navigate('audit') }, '← View 3: Proof Map & Audit'),
-      el('button', { type: 'button', class: 'btn is-active', onClick: () => navigate('guide') }, 'Back to View 1: Geometry of Prices →'),
+      el('button', { type: 'button', class: 'btn', onClick: () => navigate('audit') }, '← View 4: Proof Map & Audit'),
+      el('button', { type: 'button', class: 'btn is-active', onClick: () => navigate('guide') }, 'Back to View 1: Geometry →'),
     ])
   );
 
