@@ -105,14 +105,17 @@ export function createCutIntegralPlotWidget() {
     svg.appendChild(svgEl('circle', { cx, cy: toY(cur.ceiling), r: 4, fill: '#1428d4' }));
     svg.appendChild(svgEl('circle', { cx, cy: toY(cur.cutIntegral), r: 4, fill: '#d94b2b' }));
 
-    svg.appendChild(svgEl('text', { x: padL + 8, y: padT + 14, fill: '#d94b2b', 'font-size': 11, 'font-weight': 600 }, '— Cut integral: 2 log₂(d+1)'));
-    svg.appendChild(svgEl('text', { x: padL + 8, y: padT + 29, fill: '#1428d4', 'font-size': 11, 'font-weight': 600 }, '— Sum-rule ceiling: log₂ d + 2'));
-    svg.appendChild(svgEl('text', { x: padL + 8, y: padT + 44, fill: '#6b7488', 'font-size': 11 }, '--- Each wire: log₂ d'));
-
     dVal.textContent = `d = ${currentD}`;
     banner.textContent = `At d = ${currentD}: cut integral (${cur.cutIntegral.toFixed(3)}) exceeds the true sum-rule ceiling (${cur.ceiling.toFixed(3)}) by +${cur.excess.toFixed(3)} bits because (d+1)² > 4d.`;
   }
 
+  const legend = el('div', { class: 'plot-legend' }, [
+    el('span', { class: 'plot-legend-item' }, [el('span', { class: 'plot-swatch', style: 'background:#d94b2b;' }), 'Cut integral: 2 log₂(d+1)']),
+    el('span', { class: 'plot-legend-item' }, [el('span', { class: 'plot-swatch', style: 'background:#1428d4;' }), 'Sum-rule ceiling: log₂ d + 2']),
+    el('span', { class: 'plot-legend-item' }, [el('span', { class: 'plot-swatch is-dashed', style: 'border-color:#6b7488;' }), 'Each wire: log₂ d']),
+  ]);
+
+  card.appendChild(legend);
   card.appendChild(svg);
   card.appendChild(
     el('div', { class: 'controls-row' }, [

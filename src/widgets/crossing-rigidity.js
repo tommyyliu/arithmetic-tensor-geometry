@@ -106,8 +106,8 @@ export function createCrossingRigidityWidget() {
     svg.appendChild(svgEl('text', { x: 230, y: 25, fill: '#141824', 'font-size': 12, 'font-weight': 600 }, `Dual ℓ^p ball (p = ${pExp.toFixed(2)})`));
 
     const rx = 326;
-    const ry = 112;
-    const rScale = 58;
+    const ry = 124;
+    const rScale = 40;
 
     // Sample dual unit ball boundary
     const ballPts = [];

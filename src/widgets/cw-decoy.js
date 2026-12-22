@@ -98,11 +98,6 @@ export function createCwDecoyWidget() {
     svg.appendChild(svgEl('circle', { cx, cy: toY(cur.deltaPrice), r: 4.2, fill: '#1428d4' }));
     svg.appendChild(svgEl('circle', { cx, cy: toY(cur.cwUpper), r: 4.2, fill: '#d94b2b' }));
 
-    // Legend top-left
-    svg.appendChild(svgEl('text', { x: padL + 8, y: padT + 14, fill: '#1428d4', 'font-size': 11, 'font-weight': 600 }, '— Price of Δ(d): (3/2) log₂ d'));
-    svg.appendChild(svgEl('text', { x: padL + 8, y: padT + 29, fill: '#d94b2b', 'font-size': 11, 'font-weight': 600 }, '— Bound on U_d: log₂(d−1) + (3/2)log₂ 3'));
-    svg.appendChild(svgEl('text', { x: padL + 8, y: padT + 44, fill: '#6b7488', 'font-size': 11 }, '--- Every cut (both): log₂ d'));
-
     dVal.textContent = `d = ${currentD}`;
     const diff = cur.deltaPrice - cur.cwUpper;
     if (diff > 0) {
@@ -114,6 +109,13 @@ export function createCwDecoyWidget() {
     }
   }
 
+  const legend = el('div', { class: 'plot-legend' }, [
+    el('span', { class: 'plot-legend-item' }, [el('span', { class: 'plot-swatch', style: 'background:#1428d4;' }), 'Price of Δ(d): (3/2) log₂ d']),
+    el('span', { class: 'plot-legend-item' }, [el('span', { class: 'plot-swatch', style: 'background:#d94b2b;' }), 'Bound on U_d: log₂(d−1) + (3/2)log₂ 3']),
+    el('span', { class: 'plot-legend-item' }, [el('span', { class: 'plot-swatch is-dashed', style: 'border-color:#6b7488;' }), 'Every cut (both): log₂ d']),
+  ]);
+
+  card.appendChild(legend);
   card.appendChild(svg);
   card.appendChild(
     el('div', { class: 'controls-row' }, [

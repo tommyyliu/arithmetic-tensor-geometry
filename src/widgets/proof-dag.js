@@ -40,8 +40,8 @@ export function createProofDagWidget() {
   const detailPanel = el('div', { class: 'dag-detail' });
 
   const svg = svgEl('svg', {
-    viewBox: '0 0 980 410',
-    style: 'width: 100%; min-width: 720px; height: auto; display: block;',
+    viewBox: '0 0 980 390',
+    style: 'width: 100%; min-width: 680px; height: auto; display: block;',
     role: 'img',
     'aria-label': 'Interactive dependency graph of theorems across the four papers',
   });
@@ -227,24 +227,28 @@ export function createProofDagWidget() {
 
     detailPanel.innerHTML = '';
     detailPanel.appendChild(
-      el('div', { style: 'display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;' }, [
-        el('span', { class: 'pill', style: `background: ${meta.bg}; color: ${meta.color}; border-color: ${meta.color}; font-weight: 600;` }, meta.label),
-        el('span', { style: 'font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-soft);' }, sel.ref),
+      el('div', { style: 'display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.45rem;' }, [
+        el('div', { style: 'display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;' }, [
+          el('span', { class: 'pill', style: `background: ${meta.bg}; color: ${meta.color}; border-color: ${meta.color}; font-weight: 600;` }, meta.label),
+          el('h3', { style: 'font-size: 1.25rem; margin: 0;' }, sel.title),
+        ]),
+        el('span', { style: 'font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-soft);' }, sel.ref),
       ])
     );
-    detailPanel.appendChild(el('h3', { style: 'font-size: 1.2rem; margin-bottom: 0.5rem;' }, sel.title));
-    detailPanel.appendChild(el('p', { style: 'font-size: 0.9rem; margin-bottom: 0.65rem;' }, sel.statement));
-    detailPanel.appendChild(el('p', { style: 'font-size: 0.84rem; color: var(--ink-muted); margin-bottom: 0.65rem;' }, sel.note));
     detailPanel.appendChild(
-      el('div', { style: 'font-size: 0.8rem; border-top: 1px solid var(--border); padding-top: 0.55rem; display: grid; gap: 0.35rem;' }, [
-        el('div', {}, [el('strong', {}, 'Lean coverage: '), sel.lean]),
-        el('div', {}, [el('strong', {}, 'Rest on: '), upstream.length ? upstream.join(', ') : 'Foundational axiom / input']),
-        el('div', {}, [el('strong', {}, 'Feeds into: '), downstream.length ? downstream.join(', ') : 'Terminal target']),
+      el('div', { class: 'card-grid-2', style: 'margin-top: 0.55rem;' }, [
+        el('div', {}, [
+          el('p', { style: 'font-size: 0.92rem; margin-bottom: 0.45rem;' }, sel.statement),
+          el('p', { style: 'font-size: 0.84rem; color: var(--ink-muted); margin-bottom: 0;' }, sel.note),
+        ]),
+        el('div', { style: 'font-size: 0.83rem; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 0.85rem; display: grid; gap: 0.35rem; align-content: start;' }, [
+          el('div', {}, [el('strong', {}, 'Lean coverage: '), sel.lean]),
+          el('div', {}, [el('strong', {}, 'Rests on: '), upstream.length ? upstream.join(', ') : 'Foundational axiom / input']),
+          el('div', {}, [el('strong', {}, 'Feeds into: '), downstream.length ? downstream.join(', ') : 'Terminal target']),
+          sel.checks.length > 0 ? provenanceBar({ checks: sel.checks }) : null,
+        ]),
       ])
     );
-    if (sel.checks.length > 0) {
-      detailPanel.appendChild(provenanceBar({ checks: sel.checks }));
-    }
   }
 
   render();

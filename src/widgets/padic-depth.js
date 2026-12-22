@@ -59,7 +59,7 @@ export function createPadicDepthWidget() {
     const plotH = H - padT - padB;
     const maxL = 6.0;
     const ceil = Math.LN2;
-    const maxY = 0.8;
+    const maxY = 0.90;
 
     const toX = (lv) => padL + (lv / maxL) * plotW;
     const toY = (v) => padT + (1 - v / maxY) * plotH;
@@ -98,11 +98,15 @@ export function createPadicDepthWidget() {
     svg.appendChild(svgEl('line', { x1: cx, y1: padT, x2: cx, y2: H - padB, stroke: '#141824', 'stroke-dasharray': '3 3' }));
     svg.appendChild(svgEl('circle', { cx, cy, r: 4.5, fill: '#1428d4', stroke: '#ffffff', 'stroke-width': 1.5 }));
 
-    svg.appendChild(svgEl('text', { x: padL + 8, y: padT + 14, fill: '#1428d4', 'font-size': 11, 'font-weight': 600 }, `— Loss for diag(1, ${p}^${m}) (nats)`));
-    if (m !== 1) svg.appendChild(svgEl('text', { x: padL + 8, y: padT + 29, fill: '#6b7488', 'font-size': 10 }, `--- Baseline m = 1`));
-
     mVal.textContent = `m = ${m}`;
     lVal.textContent = `λ = ${lambda.toFixed(1)}`;
+
+    legendEl.innerHTML = '';
+    legendEl.appendChild(el('span', { class: 'plot-legend-item' }, [el('span', { class: 'plot-swatch', style: 'background:#1428d4;' }), `Loss for diag(1, ${p}^${m}) (nats)`]));
+    legendEl.appendChild(el('span', { class: 'plot-legend-item' }, [el('span', { class: 'plot-swatch is-dashed', style: 'border-color:#d94b2b;' }), 'Ceiling ln 2 (rank mod p = 1)']));
+    if (m !== 1) {
+      legendEl.appendChild(el('span', { class: 'plot-legend-item' }, [el('span', { class: 'plot-swatch is-dashed', style: 'border-color:#9aa6bf;' }), 'Baseline m = 1']));
+    }
 
     statsRow.innerHTML = '';
     for (const [lbl, val] of [
@@ -119,6 +123,8 @@ export function createPadicDepthWidget() {
     }
   }
 
+  const legendEl = el('div', { class: 'plot-legend' });
+  card.appendChild(legendEl);
   card.appendChild(svg);
   card.appendChild(
     el('div', { class: 'controls-row' }, [

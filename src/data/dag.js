@@ -32,7 +32,6 @@ export const GRADE_META = {
 };
 
 export const DAG_NODES = [
-  // Column 0: Axioms & Primitives
   {
     id: 'axioms',
     col: 0,
@@ -43,8 +42,8 @@ export const DAG_NODES = [
     grade: 'derived',
     lean: 'Spec / Price.lean (TP synthetic)',
     checks: ['C3', 'C12'],
-    statement: 'Spectral point F is monotone under restriction, multiplicative under (x), additive under (+), with F(1)=1. Cost H = log2 F obeys the soft-max sum rule.',
-    note: 'Lean uses a synthetic supply predicate TP (TP L 0 0 >= 0) instead of general spectral functionals where H(0) = -inf.',
+    statement: 'Spectral point F is monotone under restriction, multiplicative under ⊗, additive under ⊕, with F(1) = 1. Cost H = log₂ F obeys the soft-max sum rule.',
+    note: 'Lean uses a synthetic supply predicate TP (TP L 0 0 ≥ 0) instead of general spectral functionals where H(0) = −∞.',
   },
   {
     id: 'exterior',
@@ -56,8 +55,8 @@ export const DAG_NODES = [
     grade: 'derived',
     lean: 'Price geometry (finite dim)',
     checks: ['C8'],
-    statement: 'D_j L_i + L_i D_j = delta_{ij} I over Z yields single-index wire interpolation and joint convexity of H(T; x) in placement x.',
-    note: 'Exact integer matrix identity verified in C8 on /\\ Z^4.',
+    statement: 'Dⱼ Lᵢ + Lᵢ Dⱼ = δᵢⱼ I over ℤ yields single-index wire interpolation and joint convexity of H(T; x) in placement x.',
+    note: 'Exact integer matrix identity verified in C8 on ∧ℤ⁴.',
   },
   {
     id: 'fermions',
@@ -69,22 +68,21 @@ export const DAG_NODES = [
     grade: 'reconstructed',
     lean: 'none',
     checks: ['C14'],
-    statement: 'Normal-ordered vertex operators split E_{X} (x) E_{Y} = T_+ + T_- across orthogonal cuts with energy bound sqrt(t^2 + u^2 +- delta).',
-    note: 'State-count constant c = pi / (sqrt(3) ln 2) ~ 2.6168 verified via exact Fock DP in C14. Attributed in source to Claude (Anthropic) & Khoruzhii.',
+    statement: 'Normal-ordered vertex operators split E_X ⊗ E_Y = T₊ + T₋ across orthogonal cuts with energy bound √(t² + u² ± δ).',
+    note: 'State-count constant c = π/(√3 ln 2) ≈ 2.6168 verified via exact Fock DP in C14. Attributed in source to Claude (Anthropic) & Khoruzhii.',
   },
-  // Column 1: Forced Geometry
   {
     id: 'l2_cat0',
     col: 1,
     row: 1,
-    title: 'l^2 Norm & CAT(0) Geometry',
+    title: 'ℓ² Norm & CAT(0) Geometry',
     paper: 'Euclidean',
     ref: 'Euclidean §4.2–4.3 (Lem 4.2, Thm 4.3)',
     grade: 'derived',
     lean: 'WireGeometry / CAT(0) chart',
     checks: ['C5', 'C10', 'C13'],
-    statement: 'Dual parallelogram inequality forces any spectral plane norm to be Euclidean (p=2) and embeds every spectral space into a Hadamard CAT(0) space.',
-    note: 'C5 confirms p != 2 violates the crossing bound; C10 checks CAT(0) CN inequality.',
+    statement: 'Dual parallelogram inequality forces any spectral plane norm to be Euclidean (p = 2) and embeds every spectral space into a Hadamard CAT(0) space.',
+    note: 'C5 confirms p ≠ 2 violates the crossing bound; C10 checks CAT(0) CN inequality.',
   },
   {
     id: 'behrend',
@@ -96,8 +94,8 @@ export const DAG_NODES = [
     grade: 'derived',
     lean: 'Price/Width.lean (finite dim)',
     checks: ['C1', 'C12'],
-    statement: '3-AP-free Behrend sets construct Delta_3 from three wires at half perimeter; Gaussian smoothing density extends triangles to all polytopes.',
-    note: 'C12 verifies explicit restriction from 3 wires to Delta(N |B|); C1 verifies angular vs perimeter.',
+    statement: '3-AP-free Behrend sets construct Δ₃ from three wires at half perimeter; Gaussian smoothing density extends triangles to all polytopes.',
+    note: 'C12 verifies explicit restriction from 3 wires to Δ(N|B|); C1 verifies angular vs. perimeter.',
   },
   {
     id: 'single_cut',
@@ -109,10 +107,9 @@ export const DAG_NODES = [
     grade: 'derived',
     lean: 'BlockSpec / rank shadow',
     checks: ['C6'],
-    statement: 'For Y = Z + G + E across a cut of rank r, setting s = rank(I_r - E_0) >= (1-eps^2)r bounds rank(Z) >= (1-eps^2)r * (q - log2(1 + eps/sqrt(1-eps^2)))/(q+b).',
+    statement: 'For Y = Z + G + E across a cut of rank r, setting s = rank(Iᵣ − E₀) ≥ (1 − ε²)r bounds rank(Z) ≥ (1 − ε²)r · (q − log₂(1 + ε/√(1−ε²)))/(q + b).',
     note: 'Fixes the missing definition of s in earlier summaries; tightness example verified in C6.',
   },
-  // Column 2: Flat Law & Existence
   {
     id: 'flat_law',
     col: 2,
@@ -123,8 +120,8 @@ export const DAG_NODES = [
     grade: 'derived',
     lean: 'Price/Width.lean (finite dim)',
     checks: ['C1', 'C4', 'C13'],
-    statement: 'On any spectral flat R^D, the forced bit price of Delta_V is the normalized mean width W(V) = sqrt(2*pi) E[max <g, v>] (half perimeter in R^2).',
-    note: 'C4 proves naive cut integrals fail on general sums of wires even though they agree on Delta_V.',
+    statement: 'On any spectral flat ℝᴰ, the forced bit price of Δ_V is the normalized mean width W(V) = √(2π) 𝔼[max⟨g, v⟩] (half perimeter in ℝ²).',
+    note: 'C4 proves naive cut integrals fail on general sums of wires even though they agree on Δ_V.',
   },
   {
     id: 'flat_exists',
@@ -149,10 +146,9 @@ export const DAG_NODES = [
     grade: 'derived',
     lean: 'none',
     checks: ['C2'],
-    statement: 'Little Coppersmith–Winograd U_d mimics Delta_3(d) on every cut (rank d) while costing <= log2(d-1) + (3/2)log2(3) < (3/2)log2(d) for d >= 25.',
+    statement: 'Little Coppersmith–Winograd U_d mimics Δ₃(d) on every cut (rank d) while costing ≤ log₂(d−1) + (3/2)log₂ 3 < (3/2)log₂ d for d ≥ 25.',
     note: 'Located in ATG §1.1 (not the Euclidean paper). Exact crossover checked in C2.',
   },
-  // Column 3: Modular Two-Error Layer
   {
     id: 'mod_flats',
     col: 3,
@@ -163,8 +159,8 @@ export const DAG_NODES = [
     grade: 'reported',
     lean: 'Bypassed via Grid.lean',
     checks: [],
-    statement: 'Constructs flats for the modular dyadic order <=_M by re-running compression, permutation routing, and diagonalisation with precision tracking.',
-    note: 'Lean bypasses full modular flats in ℝ^k by directly constructing an R x R triangular grid amplifier in Grid.lean / Final.lean.',
+    statement: 'Constructs flats for the modular dyadic order ⪯_M by re-running compression, permutation routing, and diagonalisation with precision tracking.',
+    note: 'Lean bypasses full modular flats in ℝᵏ by directly constructing an R × R triangular grid amplifier in Grid.lean / Final.lean.',
   },
   {
     id: 'fine_bound',
@@ -176,10 +172,9 @@ export const DAG_NODES = [
     grade: 'followed',
     lean: 'Spec.lean (RobustPrice)',
     checks: ['C7'],
-    statement: 'For Y = Z + L + G with Z in D^{-B}Z, G in D^Q Z, ||L||_F = eps||Y||_F, theta(w - P_k(Z)) <= alpha K_L + beta K_G + Delta(S) h(theta, alpha, beta).',
-    note: 'Spec.lean docstring mislabels this as "Theorem 6.4 of the robust Euclidean paper". Lean formalizes an asymptotic version for wire/triple targets.',
+    statement: 'For Y = Z + L + G with Z ∈ D⁻ᴮℤ, G ∈ D^Qℤ, ‖L‖_F = ε‖Y‖_F, θ(w − ℘ₖ(Z)) ≤ α K_L + β K_G + Δ(S) h(θ, α, β).',
+    note: 'Spec.lean docstring mislabels this as “Theorem 6.4 of the robust Euclidean paper”. Lean formalizes an asymptotic version for wire/triple targets.',
   },
-  // Column 4: Arithmetic Transfer
   {
     id: 'banaszczyk',
     col: 4,
@@ -190,8 +185,8 @@ export const DAG_NODES = [
     grade: 'followed',
     lean: 'TransferLaws (shadow)',
     checks: ['C16'],
-    statement: 'When sum_v d_v r_v >= log2(r |disc K|^{1/r}), there exists xi in K inside every prescribed local ball of radius 2^{r_v}.',
-    note: 'Dual lattice shortest vector lambda_1(L*) >= r forces covering radius < 1.',
+    statement: 'When ∑ᵥ dᵥ rᵥ ≥ log₂(r |disc K|^{1/r}), there exists ξ ∈ K inside every prescribed local ball of radius 2^{rᵥ}.',
+    note: 'Dual lattice shortest vector λ₁(L*) ≥ r forces covering radius < 1.',
   },
   {
     id: 'arch_transfer',
@@ -203,8 +198,8 @@ export const DAG_NODES = [
     grade: 'followed',
     lean: 'TransferLaws / Schanuel Proof.lean',
     checks: ['C11', 'C15'],
-    statement: 'Rules out algebraic tensors T near X at one embedding iota while rho Q >= H_size / g^4 cheaper elsewhere, via T^{otimes t} + Tr(xi U).',
-    note: 'Thm 16.5 gives the single-flattening variant bypassing modular flats entirely. C11 verifies the g < 1/sqrt(15) budget cutoff.',
+    statement: 'Rules out algebraic tensors T near X at one embedding ι while ρQ ≥ H_size / g⁴ cheaper elsewhere, via T^⊗t + Tr(ξU).',
+    note: 'Thm 16.5 gives the single-flattening variant bypassing modular flats entirely. C11 verifies the g < 1/√15 budget cutoff.',
   },
   {
     id: 'padic_transfer',
@@ -216,10 +211,9 @@ export const DAG_NODES = [
     grade: 'followed',
     lean: 'PadicLogarithms / Transfer',
     checks: [],
-    statement: 'Extends transfer to finite places v | p by lifting polynomial relations with Banaszczyk and recovering coefficients via complex interpolation on polydiscs.',
+    statement: 'Extends transfer to finite places v ∣ p by lifting polynomial relations with Banaszczyk and recovering coefficients via complex interpolation on polydiscs.',
     note: 'Cor 16.8 covers one flattening; Cor 16.9 covers points on a line.',
   },
-  // Column 5: Adelic & Simultaneous
   {
     id: 'adelic_comp',
     col: 5,
@@ -230,7 +224,7 @@ export const DAG_NODES = [
     grade: 'reported',
     lean: 'none (382.md:24)',
     checks: ['C18'],
-    statement: 'Over totally imaginary K, local laws P_v satisfy P_v <= H + lambda ln F_v and sum_v n_v (E[P_v(T)] - H(T)) >= 0, with +lambda/2 direct-sum shift at infinity.',
+    statement: 'Over totally imaginary K, local laws Pᵥ satisfy Pᵥ ≤ H + λ ln Fᵥ and ∑ᵥ nᵥ (𝔼[Pᵥ(T)] − H(T)) ≥ 0, with +λ/2 direct-sum shift at infinity.',
     note: 'Switches to natural log (ln). 382.md explicitly notes adelic Hodge filtration comparison is unformalized.',
   },
   {
@@ -243,22 +237,21 @@ export const DAG_NODES = [
     grade: 'reported',
     lean: 'none',
     checks: ['C9'],
-    statement: 'Produces one global H on Qbar and one finite-place law (v, P_1) per prime p working for ALL integral tensors and ALL scales lambda > 0 simultaneously.',
+    statement: 'Produces one global H on ℚ̄ and one finite-place law (v, P₁) per prime p working for ALL integral tensors and ALL scales λ > 0 simultaneously.',
     note: 'Matrix special case (Simultaneous §1) verified in C9 with Bost–Chen rank sharpening.',
   },
-  // Column 6: Asides & Downstream
   {
     id: 'mm94_aside',
     col: 5,
     row: 2,
-    title: 'Aside: omega = 9/4 Tripod',
+    title: 'Aside: ω = 9/4 Tripod',
     paper: 'MM 9/4',
     ref: 'MM 9/4 §1.3 (prop:tripod)',
     grade: 'reported',
     lean: 'MatrixExponent.lean (Nov 24)',
     checks: ['C17'],
     statement: 'Uses a non-Euclidean CAT(0) tripod (ratio 6/(8/3) = 9/4) rather than Euclidean flats, because Euclidean triangles cap at perimeter/W = 2.',
-    note: 'Independent complexity application; does not enter the ATG -> Adelic -> Number Theory chain.',
+    note: 'Independent complexity application; does not enter the ATG → Adelic → Number Theory chain.',
   },
   {
     id: 'downstream',

@@ -173,10 +173,10 @@ export const CHECKS = [
   },
   {
     id: 'C2',
-    title: 'Little Coppersmith–Winograd cut-rank decoy & d >= 25 threshold',
+    title: 'Little Coppersmith–Winograd cut-rank decoy & d ≥ 25 threshold',
     paper: 'ATG §1.1',
     theoremRef: 'atg/main.tex:310-335',
-    claim: 'U_d has rank d across all three cuts (matching Delta_3(d)), yet P(U_d) <= log2(d-1) + (3/2)log2(3) < (3/2)log2(d) for all d >= 25.',
+    claim: 'U_d has rank d across all three cuts (matching Δ₃(d)), yet ℘(U_d) ≤ log₂(d−1) + (3/2)log₂(3) < (3/2)log₂(d) for all d ≥ 25.',
     formula: '\\operatorname{rank}_\\text{cut}(U_d) = d,\\quad \\mathcal{P}(U_d) \\le \\log_2(d-1) + \\tfrac{3}{2}\\log_2 3 < \\tfrac{3}{2}\\log_2 d\\ (d\\ge 25)',
     codeSummary: 'Builds explicit 3-tensors U_d for d=3..12, verifies all 3 flattening ranks equal d, and checks crossover at d=25.',
     run() {
@@ -264,10 +264,10 @@ export const CHECKS = [
   },
   {
     id: 'C5',
-    title: 'Dual parallelogram crossing identity singles out l^2 (Euclidean norm)',
+    title: 'Dual parallelogram crossing identity singles out ℓ² (Euclidean norm)',
     paper: 'Euclidean §4.2',
     theoremRef: 'Lemma 4.2 (lem:norm), Eq. (4.2)',
-    claim: '||tf + ug||_*^2 + ||tf - ug||_*^2 <= 2(t^2 + u^2) for unit dual vectors holds iff the norm is Euclidean (p = 2).',
+    claim: '‖tf + ug‖_*² + ‖tf − ug‖_*² ≤ 2(t² + u²) for unit dual vectors holds iff the norm is Euclidean (p = 2).',
     formula: '\\|tf + ug\\|_*^2 + \\|tf - ug\\|_*^2 \\le 2(t^2 + u^2) \\iff p = 2',
     codeSummary: 'Samples unit dual vectors in l^p (p=1, 1.5, 2, 3, inf): finds worst-case violation > 0 for all p != 2 and 0 for p = 2.',
     run() {
@@ -371,10 +371,10 @@ export const CHECKS = [
   },
   {
     id: 'C8',
-    title: 'Exterior algebra anticommutation D_j L_i + L_i D_j = delta_{ij} I over Z',
+    title: 'Exterior algebra anticommutation Dⱼ Lᵢ + Lᵢ Dⱼ = δᵢⱼ I over ℤ',
     paper: 'Euclidean §3.2',
     theoremRef: 'Eq. (3.2) (eq:wire-exterior)',
-    claim: 'Left multiplication L_i and contraction D_j on exterior algebra /\\ Z^n satisfy D_j L_i + L_i D_j = delta_{ij} I and L_i L_j + L_j L_i = 0 exactly over Z.',
+    claim: 'Left multiplication Lᵢ and contraction Dⱼ on exterior algebra ∧ℤⁿ satisfy Dⱼ Lᵢ + Lᵢ Dⱼ = δᵢⱼ I and Lᵢ Lⱼ + Lⱼ Lᵢ = 0 exactly over ℤ.',
     formula: 'D_j L_i + L_i D_j = \\delta_{ij} I,\\qquad L_i L_j + L_j L_i = 0',
     codeSummary: 'Constructs exact 16x16 matrices on /\\ Z^4 and verifies all 16 pairs (i, j) entrywise.',
     run() {
@@ -457,7 +457,7 @@ export const CHECKS = [
   },
   {
     id: 'C10',
-    title: 'CAT(0) CN-inequality holds on R^2 & tripod, fails on l1 plane',
+    title: 'CAT(0) CN-inequality holds on ℝ² & tripod, fails on ℓ¹ plane',
     paper: 'Euclidean §4.3',
     theoremRef: 'Lemma 4.4 (lem:catzero)',
     claim: 'CAT(0) CN-inequality d(x,m)^2 <= 0.5 d(x,y)^2 + 0.5 d(x,z)^2 - 0.25 d(y,z)^2 holds in R^2 and on metric tripods, but fails in l1.',
@@ -498,7 +498,7 @@ export const CHECKS = [
   },
   {
     id: 'C11',
-    title: 'Covering budget threshold g < 1/sqrt(15)',
+    title: 'Covering budget threshold g < 1/√15',
     paper: 'ATG §16.3',
     theoremRef: 'Theorem 16.4 (thm:archimedean-transfer)',
     claim: 'Under rho*Q = mult * H / g^4, the normalized trace-covering budget mult/(3g^2) - 5 is positive iff g < sqrt(mult/15) (0.2582 at mult=1).',
@@ -597,7 +597,7 @@ export const CHECKS = [
   },
   {
     id: 'C13',
-    title: 'Metric bracket: diameter <= W(S) <= Steiner tree length',
+    title: 'Metric bracket: diameter ≤ W(S) ≤ Steiner tree length',
     paper: 'Euclidean §2.2, §5.2',
     theoremRef: 'prices.tex & ew.tex',
     claim: 'For every finite point set S in R^2, diam(S) <= W(S) <= L_Steiner(S).',
@@ -632,7 +632,7 @@ export const CHECKS = [
   },
   {
     id: 'C14',
-    title: 'Free-fermion Fock state count & asymptotic constant c = pi/(sqrt(3) ln 2)',
+    title: 'Free-fermion Fock state count & constant c = π/(√3 ln 2)',
     paper: 'Euclidean §4.1 & crossing-appendix',
     theoremRef: 'crossing-appendix.tex:143-174',
     claim: 'Exact Fock state count D(H) of subsets I subset Z_{>=0} with sum (i+1/2) <= H grows as 2^{c*sqrt(H)+o(sqrt(H))} with c = pi/(sqrt(3)*ln 2).',
@@ -669,7 +669,7 @@ export const CHECKS = [
   },
   {
     id: 'C15',
-    title: 'Scalar Liouville shadow rho*Q <= 2*M via product formula',
+    title: 'Scalar Liouville shadow ρQ ≤ 2M via product formula',
     paper: 'ATG §1.3 & §16',
     theoremRef: 'atg/main.tex §1.3',
     claim: 'If c in K^x has logarithmic height <= M and is 2^{-Q}-small on archimedean places of weight rho, then 0 <= -rho*Q + (1-rho)*M + M => rho*Q <= 2*M.',
@@ -698,7 +698,7 @@ export const CHECKS = [
   },
   {
     id: 'C16',
-    title: 'Banaszczyk covering lemma norm threshold on Q(sqrt(d))',
+    title: 'Banaszczyk covering lemma norm threshold on ℚ(√d)',
     paper: 'ATG §16.2',
     theoremRef: 'Lemma 16.3 (lem:cover)',
     claim: 'When sum_v d_v r_v >= log2(r * |disc K|^{1/r}), dual lattice lambda_1(L*) >= r and covering radius <= r/(2*lambda_1) < 1.',
@@ -750,7 +750,7 @@ export const CHECKS = [
   },
   {
     id: 'C18',
-    title: 'Adelic archimedean lambda/2 correction & parity-check norm drop',
+    title: 'Adelic archimedean λ/2 correction & parity-check norm drop',
     paper: 'Adelic §A.1 & Lem A.11',
     theoremRef: 'adelic/main.tex:453-461, 1683-1838',
     claim: 'F_infty(Delta_S(q)) = sqrt(q) shifts P_infty(Delta_S(q)) by (lambda/2) ln q, and k random binary parity checks reduce expected ||v||_2^2 by 2^{-k}.',

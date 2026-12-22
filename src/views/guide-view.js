@@ -237,7 +237,7 @@ export function renderGuideView({ navigate }) {
     el('div', { class: 'theorem-box' }, [
       el('div', { class: 'theorem-box-title' }, 'Theorem 5.3 · The Flat Law (Euclidean §5.2)'),
       el('div', {
-        html: '\\[\\delta(V) = W(V) = \\sqrt{2\\pi}\\,\\mathbb{E}_{g\\sim N(0,I_D)}\\max_{v\\in V}\\langle g, v\\rangle = \\frac{\\operatorname{perim}(\\operatorname{conv} V)}{2}\\quad (V\\subset \\mathbb{R}^2).\\]',
+        html: '\\[\\begin{aligned} \\delta(V) = W(V) &= \\sqrt{2\\pi}\\,\\mathbb{E}_{g\\sim N(0,I_D)}\\max_{v\\in V}\\langle g, v\\rangle \\\\ &= \\frac{\\operatorname{perim}(\\operatorname{conv} V)}{2} \\qquad (V\\subset \\mathbb{R}^2). \\end{aligned}\\]',
       }),
       el('p', { style: 'margin: 0;' }, [
         'Every nonempty finite set ',
