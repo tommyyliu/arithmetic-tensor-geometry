@@ -71,7 +71,7 @@ export function createFermionLabWidget() {
         el('span', { style: 'font-family:var(--font-mono); font-weight:700;' }, '+'),
         renderMatrixBox(`T₋ (E+H−s = ${(1.5 + 2.5 - shiftS).toFixed(1)})`, res.Tminus, 'var(--coral)'),
         el('span', { style: 'font-family:var(--font-mono); font-weight:700;' }, '='),
-        renderMatrixBox(`C_{${i},${j}}·Id = ${res.expectedC}·I`, 'var(--teal)', res.sumMat),
+        renderMatrixBox(`C_{${i},${j}}·Id = ${res.expectedC}·I`, res.sumMat, 'var(--teal)'),
       ])
     );
 
