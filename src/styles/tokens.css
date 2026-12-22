@@ -1,0 +1,43 @@
+:root {
+  /* Surfaces */
+  --bg-page: #fcfbf8;
+  --bg-alt: #f3f5fa;
+  --bg-card: #ffffff;
+  --bg-figure: #f0f4fb;
+  --bg-cobalt: #1428d4;
+  --bg-cobalt-deep: #0e1da3;
+  --bg-cobalt-panel: rgba(11, 21, 118, 0.44);
+
+  /* Ink & borders */
+  --ink: #141824;
+  --ink-muted: #4b556b;
+  --ink-soft: #6b7488;
+  --ink-on-cobalt: #f7f9ff;
+  --ink-on-cobalt-muted: #cdd7ff;
+  --border: #dde3ef;
+  --border-strong: #c3cde0;
+
+  /* Semantic accents */
+  --accent: #1428d4;
+  --accent-soft: #e7ecff;
+  --coral: #d94b2b;
+  --coral-bright: #ff7959;
+  --coral-soft: #fdf0ec;
+  --teal: #127a66;
+  --teal-soft: #e7f5f1;
+  --amber: #a85c0a;
+  --amber-soft: #fef4e4;
+
+  /* Typography */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout */
+  --container-max: 1180px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 3px rgba(20, 24, 36, 0.05);
+  --shadow-md: 0 8px 28px rgba(20, 24, 36, 0.08);
+}
