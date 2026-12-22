@@ -1,0 +1,25 @@
+{
+  "name": "arithmetic-tensor-geometry",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive guide, pedagogical breakdown, and executable verification suite for arithmetic tensor geometry (openai/math@25d68c071b48).",
+  "scripts": {
+    "checks": "node checks/run-checks.mjs",
+    "test": "node --test checks/checks.test.mjs",
+    "dev": "npm run checks && vite",
+    "build": "npm run checks && vite build",
+    "preview": "vite preview",
+    "build:singlefile": "npm run checks && BUILD_SINGLEFILE=1 vite build --outDir dist-singlefile"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.0.0",
+    "@fontsource/jetbrains-mono": "^5.0.0",
+    "@fontsource/newsreader": "^5.0.0",
+    "katex": "^0.16.11"
+  },
+  "devDependencies": {
+    "vite": "^8.0.0",
+    "vite-plugin-singlefile": "^2.0.0"
+  }
+}

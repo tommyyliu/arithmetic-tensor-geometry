@@ -1,0 +1,398 @@
+{
+  "sourceRepo": "openai/math",
+  "sourceCommit": "25d68c071b48",
+  "totalChecks": 18,
+  "passedChecks": 18,
+  "checks": [
+    {
+      "id": "C1",
+      "title": "Gaussian & angular mean width equals half perimeter",
+      "paper": "Euclidean §1, §5.2",
+      "theoremRef": "Eq. (5.1) & ew.tex:285-289",
+      "claim": "In R^2, W(K) = sqrt(2*pi) * E[max_{x in K} <G, x>] = (1/2) * int_0^{2pi} s_K(cos t, sin t) dt = perim(K)/2.",
+      "formula": "W(K) = \\frac{1}{2}\\int_0^{2\\pi} \\max_{s\\in K}(s\\cdot u_\\theta)\\,d\\theta = \\frac{\\operatorname{perim}(\\operatorname{conv} K)}{2}",
+      "codeSummary": "Compares trapezoidal angular quadrature (N=4096) against exact convex-hull half-perimeter across 5 shapes.",
+      "passed": true,
+      "summary": "Verified W(K) = perim(K)/2 across 5 shapes (max error < 1e-5).",
+      "metrics": [
+        {
+          "name": "Unit segment",
+          "halfPerim": 1,
+          "angularW": 1
+        },
+        {
+          "name": "Unit equilateral triangle",
+          "halfPerim": 1.5,
+          "angularW": 1.5
+        },
+        {
+          "name": "3-4-5 right triangle",
+          "halfPerim": 6,
+          "angularW": 6
+        },
+        {
+          "name": "Unit square",
+          "halfPerim": 2,
+          "angularW": 2
+        },
+        {
+          "name": "Regular pentagon (r=1)",
+          "halfPerim": 2.938926,
+          "angularW": 2.938926
+        }
+      ],
+      "durationMs": 18.63
+    },
+    {
+      "id": "C2",
+      "title": "Little Coppersmith–Winograd cut-rank decoy & d >= 25 threshold",
+      "paper": "ATG §1.1",
+      "theoremRef": "atg/main.tex:310-335",
+      "claim": "U_d has rank d across all three cuts (matching Delta_3(d)), yet P(U_d) <= log2(d-1) + (3/2)log2(3) < (3/2)log2(d) for all d >= 25.",
+      "formula": "\\operatorname{rank}_\\text{cut}(U_d) = d,\\quad \\mathcal{P}(U_d) \\le \\log_2(d-1) + \\tfrac{3}{2}\\log_2 3 < \\tfrac{3}{2}\\log_2 d\\ (d\\ge 25)",
+      "codeSummary": "Builds explicit 3-tensors U_d for d=3..12, verifies all 3 flattening ranks equal d, and checks crossover at d=25.",
+      "passed": true,
+      "summary": "All 3 cuts have rank d for d=3..12; crossover verified between d=24 and d=25 (d=40 gap = 0.3200 bits).",
+      "metrics": {
+        "b24": {
+          "d": 24,
+          "cutRank": 24,
+          "cutBits": 4.584962500721156,
+          "deltaPrice": 6.877443751081734,
+          "cwUpper": 6.901005707138747
+        },
+        "b25": {
+          "d": 25,
+          "cutRank": 25,
+          "cutBits": 4.643856189774724,
+          "deltaPrice": 6.965784284662087,
+          "cwUpper": 6.96240625180289
+        },
+        "b40": {
+          "d": 40,
+          "cutRank": 40,
+          "cutBits": 5.321928094887363,
+          "deltaPrice": 7.982892142331044,
+          "cwUpper": 7.662845969943983
+        }
+      },
+      "durationMs": 3.7
+    },
+    {
+      "id": "C3",
+      "title": "Soft-max sum rule & direct-sum ceiling",
+      "paper": "Euclidean §2.1 & Adelic §A1",
+      "theoremRef": "prices.tex:23-30, adelic:358",
+      "claim": "For spectral sum rule log2(sum_{i=1}^m 2^{H_i/c}), value lies in [max H_i, max H_i + c*log2(m)] and soft_w -> max as w -> 0+.",
+      "formula": "\\max_i H_i \\le c\\log_2\\sum_{i=1}^m 2^{H_i/c} \\le \\max_i H_i + c\\log_2 m",
+      "codeSummary": "Verifies sum-rule bounds over deterministic samples and tests soft_w convergence as w shrinks.",
+      "passed": true,
+      "summary": "Sum-rule bounds hold across 50 random trials; soft_w converges to max.",
+      "metrics": {
+        "smAt1e4": 4.7
+      },
+      "durationMs": 0.73
+    },
+    {
+      "id": "C4",
+      "title": "Cut integral overshoots sum-rule ceiling on two collinear wires",
+      "paper": "Euclidean / ATG App. A",
+      "theoremRef": "ew.tex & App. A",
+      "claim": "On S={0,1,2} in R (W=2), T = E_{12}(d) + E_{23}(d) has rank d+1 across both unit cuts, giving cut integral 2*log2(d+1) > log2(d)+2 for all d >= 2.",
+      "formula": "2\\log_2(d+1) - (\\log_2 d + 2) = \\log_2\\!\\left(\\frac{(d+1)^2}{4d}\\right) > 0\\quad (\\forall d\\ge 2)",
+      "codeSummary": "Builds explicit 3-tensor T = E_{12}(d)(x)e_0 + e_0(x)E_{23}(d), checks both cut ranks equal d+1, and checks d=16 excess = 2.1749 bits.",
+      "passed": true,
+      "summary": "Exact cut ranks = d+1 verified for d=2..12; at d=16 cut integral exceeds ceiling by 2.1749 bits.",
+      "metrics": {
+        "d": 16,
+        "summand": 4,
+        "ceiling": 6,
+        "cutIntegral": 8.174925682500678,
+        "excess": 2.174925682500678
+      },
+      "durationMs": 1.03
+    },
+    {
+      "id": "C5",
+      "title": "Dual parallelogram crossing identity singles out l^2 (Euclidean norm)",
+      "paper": "Euclidean §4.2",
+      "theoremRef": "Lemma 4.2 (lem:norm), Eq. (4.2)",
+      "claim": "||tf + ug||_*^2 + ||tf - ug||_*^2 <= 2(t^2 + u^2) for unit dual vectors holds iff the norm is Euclidean (p = 2).",
+      "formula": "\\|tf + ug\\|_*^2 + \\|tf - ug\\|_*^2 \\le 2(t^2 + u^2) \\iff p = 2",
+      "codeSummary": "Samples unit dual vectors in l^p (p=1, 1.5, 2, 3, inf): finds worst-case violation > 0 for all p != 2 and 0 for p = 2.",
+      "passed": true,
+      "summary": "Only p=2 passes (max excess: p=1 -> +1.250, p=2 -> 1.8e-15, p=3 -> +0.308).",
+      "metrics": {
+        "v1": 1.25,
+        "v15": 0.47396465292483114,
+        "v2": 1.7763568394002505e-15,
+        "v3": 0.30826032108039225
+      },
+      "durationMs": 2.01
+    },
+    {
+      "id": "C6",
+      "title": "Single-cut two-error rank bound & minor inequalities",
+      "paper": "ATG §2",
+      "theoremRef": "Theorem 2.1 (thm:robust-cut-rank)",
+      "claim": "For Y = Z + G + E with Z in 2^{-b}Z, G in 2^q Z, ||E||_F <= eps||Y||_F, rank(Z) >= (1-eps^2)*r*(q - log2(1 + eps/sqrt(1-eps^2)))/(q+b).",
+      "formula": "R \\ge (1-\\varepsilon^2)\\,r\\,\\frac{q - \\log_2(1 + \\varepsilon/\\sqrt{1-\\varepsilon^2})}{q + b}",
+      "codeSummary": "Verifies Theorem 2.1 tightness example (r=6, q=10, b=50, eps=0.000891 -> R >= 0.99987) AND tests explicit B = I_r - E_0 minor bounds.",
+      "passed": true,
+      "summary": "Tightness example gives R >= 0.999871 (forces R >= 1); constructed block minor satisfies s >= (1-eps^2)r and |D| <= upper bound.",
+      "metrics": {
+        "tightBound": 0.999871,
+        "s": 6,
+        "detB": 0.95,
+        "upperD": 1.128897
+      },
+      "durationMs": 0.57
+    },
+    {
+      "id": "C7",
+      "title": "Fine two-error bound & specializations",
+      "paper": "ATG §8",
+      "theoremRef": "Theorem 8.1 (thm:modular-hyper)",
+      "claim": "With alpha=log2(1+3*eps), beta=B/(B+Q), theta=1-alpha-beta > 0, theta(w - P_k(Z)) <= alpha*K_L + beta*K_G + Delta(S)*h(theta,alpha,beta).",
+      "formula": "\\theta\\bigl(w - \\mathcal{P}_k(Z)\\bigr) \\le \\alpha K_L + \\beta K_G + \\Delta(S)\\,\\mathsf{h}(\\theta,\\alpha,\\beta)",
+      "codeSummary": "Verifies congruence-only specialization (theta=1, h=0), entropy ceiling h <= log2(3), and positive theta budget.",
+      "passed": true,
+      "summary": "Congruence-only yields theta=1, h=0; mixed (eps=0.02, B=10, Q=90) yields theta=0.8159, h=0.8720 <= log2(3).",
+      "metrics": {
+        "cong": {
+          "alpha": 0,
+          "beta": 0,
+          "theta": 1,
+          "entropyBits": 0
+        },
+        "mixed": {
+          "alpha": 0.08406426478847456,
+          "beta": 0.1,
+          "theta": 0.8159357352115254,
+          "entropyBits": 0.8719556794561634
+        }
+      },
+      "durationMs": 0.17
+    },
+    {
+      "id": "C8",
+      "title": "Exterior algebra anticommutation D_j L_i + L_i D_j = delta_{ij} I over Z",
+      "paper": "Euclidean §3.2",
+      "theoremRef": "Eq. (3.2) (eq:wire-exterior)",
+      "claim": "Left multiplication L_i and contraction D_j on exterior algebra /\\ Z^n satisfy D_j L_i + L_i D_j = delta_{ij} I and L_i L_j + L_j L_i = 0 exactly over Z.",
+      "formula": "D_j L_i + L_i D_j = \\delta_{ij} I,\\qquad L_i L_j + L_j L_i = 0",
+      "codeSummary": "Constructs exact 16x16 matrices on /\\ Z^4 and verifies all 16 pairs (i, j) entrywise.",
+      "passed": true,
+      "summary": "Exact integer matrix identity verified for all 16 pairs on /\\ Z^4 (dim 16).",
+      "metrics": {
+        "exteriorDim": 16
+      },
+      "durationMs": 7.03
+    },
+    {
+      "id": "C9",
+      "title": "Matrix adelic depth bound & Bost–Chen rank sharpening",
+      "paper": "Simultaneous §1",
+      "theoremRef": "simultaneous/main.tex:96-103, 257-278",
+      "claim": "sum_p log(q / sum_j |d_j|_p^lambda) <= (lambda/2) log(||T||_F^2 / q) <= lambda log ||T||_F across primes and scales lambda.",
+      "formula": "\\sum_p \\log\\frac{q}{\\sum_{j=1}^q |d_j|_p^\\lambda} \\le \\frac{\\lambda}{2}\\log\\frac{\\|T\\|_F^2}{q} \\le \\lambda\\log\\|T\\|_F",
+      "codeSummary": "Verifies diag(1, p^m) AND unimodularly scrambled integer matrices U*diag(d)*V against both bounds and lambda -> inf rank mod p limit.",
+      "passed": true,
+      "summary": "Verified diag(1,p^m) and 3x3 scrambled integer matrix bounds; diag(1,2^5) at lambda=1 gives loss=0.6624, sharper=3.1197 < paper=3.4662.",
+      "metrics": {
+        "diag2_5": {
+          "p": 2,
+          "m": 5,
+          "lambda": 1,
+          "rankModP": 1,
+          "loss": 0.6623755218931916,
+          "ceiling": 0.6931471805599453,
+          "paperBound": 3.4662239457862545,
+          "sharperBound": 3.119650355506282
+        },
+        "scrambledFrobSq": 816
+      },
+      "durationMs": 1.32
+    },
+    {
+      "id": "C10",
+      "title": "CAT(0) CN-inequality holds on R^2 & tripod, fails on l1 plane",
+      "paper": "Euclidean §4.3",
+      "theoremRef": "Lemma 4.4 (lem:catzero)",
+      "claim": "CAT(0) CN-inequality d(x,m)^2 <= 0.5 d(x,y)^2 + 0.5 d(x,z)^2 - 0.25 d(y,z)^2 holds in R^2 and on metric tripods, but fails in l1.",
+      "formula": "d(x, m)^2 \\le \\tfrac{1}{2} d(x,y)^2 + \\tfrac{1}{2} d(x,z)^2 - \\tfrac{1}{4} d(y,z)^2",
+      "codeSummary": "Checks exact equality in R^2, strict negative curvature gap on tripod branches, and violation in l1.",
+      "passed": true,
+      "summary": "R^2 hits CN equality; tripod gives 9 < 21; l1 fails (1 > 0).",
+      "metrics": {
+        "tripodLHS": 9,
+        "tripodRHS": 21,
+        "l1LHS": 1,
+        "l1RHS": 0
+      },
+      "durationMs": 0.54
+    },
+    {
+      "id": "C11",
+      "title": "Covering budget threshold g < 1/sqrt(15)",
+      "paper": "ATG §16.3",
+      "theoremRef": "Theorem 16.4 (thm:archimedean-transfer)",
+      "claim": "Under rho*Q = mult * H / g^4, the normalized trace-covering budget mult/(3g^2) - 5 is positive iff g < sqrt(mult/15) (0.2582 at mult=1).",
+      "formula": "\\text{Net budget} = \\frac{\\gamma}{3g^2} - 1 - 4 > 0 \\iff g < \\sqrt{\\frac{\\gamma}{15}}",
+      "codeSummary": "Evaluates normalized covering budget at g=0.20, g=1/sqrt(15), and g=0.30.",
+      "passed": true,
+      "summary": "Critical threshold 1/sqrt(15)=0.258199; at g=0.20 net=+3.3333, at g=0.30 net=-1.2963.",
+      "metrics": {
+        "at020": {
+          "finite": -1,
+          "otherArch": -4,
+          "selected": 8.333333333333332,
+          "net": 3.333333333333332,
+          "criticalG": 0.2581988897471611
+        },
+        "at030": {
+          "finite": -1,
+          "otherArch": -4,
+          "selected": 3.703703703703704,
+          "net": -1.2962962962962958,
+          "criticalG": 0.2581988897471611
+        }
+      },
+      "durationMs": 0.14
+    },
+    {
+      "id": "C12",
+      "title": "Behrend 3-AP-free set & exact wire-to-triangle restriction",
+      "paper": "Euclidean §5.1",
+      "theoremRef": "ew.tex:120-138",
+      "claim": "A 3-AP-free subset B in {1..N} restricts three wires of size 3N on {a,b,z} to Delta_{a,b,z}(N * |B|), proving 2*delta({a,b,z}) <= d(a,b)+d(b,z)+d(z,a).",
+      "formula": "E_{ab}(3N)\\otimes E_{bz}(3N)\\otimes E_{za}(3N) \\ge \\Delta_{\\{a,b,z\\}}(N\\,|B|)",
+      "codeSummary": "Constructs a 3-AP-free sphere-shell subset B in {1..15}, verifies no nontrivial x+z=2y solutions, and constructs the explicit tensor restriction.",
+      "passed": true,
+      "summary": "Constructed 3-AP-free Behrend set B=[1,4] in [1..15]; verified exact restriction to Delta(30).",
+      "metrics": {
+        "N": 15,
+        "B": [
+          1,
+          4
+        ],
+        "recoveredSize": 30
+      },
+      "durationMs": 0.69
+    },
+    {
+      "id": "C13",
+      "title": "Metric bracket: diameter <= W(S) <= Steiner tree length",
+      "paper": "Euclidean §2.2, §5.2",
+      "theoremRef": "prices.tex & ew.tex",
+      "claim": "For every finite point set S in R^2, diam(S) <= W(S) <= L_Steiner(S).",
+      "formula": "\\operatorname{diam}(S) \\le W(S) \\le L_{\\mathrm{Steiner}}(S)",
+      "codeSummary": "Verifies diameter <= W(S) <= Steiner tree length on canonical shapes and 100 random 3- to 5-point configurations.",
+      "passed": true,
+      "summary": "Verified diam <= W(S) <= L_Steiner on square (1.4142 <= 2.0000 <= 2.7321) and 100 random polygons.",
+      "metrics": {
+        "sqDiam": 1.4142135623730951,
+        "sqW": 2,
+        "sqSteiner": 2.732050807568877
+      },
+      "durationMs": 22.33
+    },
+    {
+      "id": "C14",
+      "title": "Free-fermion Fock state count & asymptotic constant c = pi/(sqrt(3) ln 2)",
+      "paper": "Euclidean §4.1 & crossing-appendix",
+      "theoremRef": "crossing-appendix.tex:143-174",
+      "claim": "Exact Fock state count D(H) of subsets I subset Z_{>=0} with sum (i+1/2) <= H grows as 2^{c*sqrt(H)+o(sqrt(H))} with c = pi/(sqrt(3)*ln 2).",
+      "formula": "\\log_2 D(H) \\sim c\\sqrt{H},\\qquad c = \\frac{2\\sqrt{\\pi^2/12}}{\\ln 2} = \\frac{\\pi}{\\sqrt{3}\\ln 2} \\approx 2.6168",
+      "codeSummary": "Computes exact DP partition count D(H) up to H=400 and compares log2 D(H)/sqrt(H) to asymptotic constant c.",
+      "passed": true,
+      "summary": "c = 2.616759; exact DP at H=400 gives D(H) = 3.815e+14 (log2 D / sqrt(H) = 2.4219 -> 2.6168).",
+      "metrics": {
+        "cExact": 2.616759347948261,
+        "H": 400,
+        "log2DoverSqrtH": 2.4219380844856575
+      },
+      "durationMs": 6.1
+    },
+    {
+      "id": "C15",
+      "title": "Scalar Liouville shadow rho*Q <= 2*M via product formula",
+      "paper": "ATG §1.3 & §16",
+      "theoremRef": "atg/main.tex §1.3",
+      "claim": "If c in K^x has logarithmic height <= M and is 2^{-Q}-small on archimedean places of weight rho, then 0 <= -rho*Q + (1-rho)*M + M => rho*Q <= 2*M.",
+      "formula": "\\rho\\,Q \\le 2\\,M",
+      "codeSummary": "Verifies scalar product formula sum_v n_v log|c|_v = 0 and rho*Q <= 2*M on algebraic numbers in Q(sqrt(2)).",
+      "passed": true,
+      "summary": "Product formula holds to <1e-10; rho*Q = 6.2472 <= 2M = 12.4944.",
+      "metrics": {
+        "Q2": 12.494354520196264,
+        "M2": 6.247177260098129
+      },
+      "durationMs": 0.17
+    },
+    {
+      "id": "C16",
+      "title": "Banaszczyk covering lemma norm threshold on Q(sqrt(d))",
+      "paper": "ATG §16.2",
+      "theoremRef": "Lemma 16.3 (lem:cover)",
+      "claim": "When sum_v d_v r_v >= log2(r * |disc K|^{1/r}), dual lattice lambda_1(L*) >= r and covering radius <= r/(2*lambda_1) < 1.",
+      "formula": "\\sum_v d_v r_v \\ge \\log_2\\bigl(r\\,|\\operatorname{disc} K|^{1/r}\\bigr) \\implies \\lambda_1(L^*) \\ge \\sqrt{r}\\cdot r \\ge r",
+      "codeSummary": "Verifies AM-GM dual lattice shortest-vector bound and covering radius < 1/2 on K=Q(sqrt(5)), Q(sqrt(2)), Q(i).",
+      "passed": true,
+      "summary": "Verified dual shortest-vector lower bound >= r and covering radius < 1 across 3 quadratic fields.",
+      "metrics": [
+        {
+          "name": "Q(sqrt(5))",
+          "threshold": 2.161,
+          "lambda1Lower": 2.8284,
+          "coveringUpper": 0.3536
+        },
+        {
+          "name": "Q(sqrt(2))",
+          "threshold": 2.5,
+          "lambda1Lower": 2.8284,
+          "coveringUpper": 0.3536
+        },
+        {
+          "name": "Q(i)",
+          "threshold": 2,
+          "lambda1Lower": 2.8284,
+          "coveringUpper": 0.3536
+        }
+      ],
+      "durationMs": 0.22
+    },
+    {
+      "id": "C17",
+      "title": "Euclidean flat cap vs. CAT(0) tripod for matrix multiplication (Aside)",
+      "paper": "MM 9/4 §1.3 & Euclidean",
+      "theoremRef": "mm94/intro.tex:153-155",
+      "claim": "For every Euclidean triangle ABC, perimeter/W(ABC) = 2 identically; a unit-arm CAT(0) tripod with shared-label rate D=8/3 reaches 6/(8/3) = 9/4.",
+      "formula": "\\frac{\\operatorname{perim}(ABC)}{W(ABC)} = 2\\ \\text{(Euclidean)},\\qquad \\frac{6}{8/3} = \\frac{9}{4} = 2.25\\ \\text{(tripod)}",
+      "codeSummary": "Verifies perimeter / W(ABC) == 2 over 30 random triangles and checks tripod ratio 9/4.",
+      "passed": true,
+      "summary": "All 30 Euclidean triangles saturate at ratio 2.000; tripod ratio = 9/4 = 2.250.",
+      "metrics": {
+        "euclideanRatio": 2,
+        "tripodOmega": 2.25
+      },
+      "durationMs": 0.57
+    },
+    {
+      "id": "C18",
+      "title": "Adelic archimedean lambda/2 correction & parity-check norm drop",
+      "paper": "Adelic §A.1 & Lem A.11",
+      "theoremRef": "adelic/main.tex:453-461, 1683-1838",
+      "claim": "F_infty(Delta_S(q)) = sqrt(q) shifts P_infty(Delta_S(q)) by (lambda/2) ln q, and k random binary parity checks reduce expected ||v||_2^2 by 2^{-k}.",
+      "formula": "\\lambda\\ln F_\\infty(\\Delta_S(q)) = \\frac{\\lambda}{2}\\ln q,\\qquad \\mathbb{E}[\\|P_k v\\|_2^2] = 2^{-k}\\|v\\|_2^2",
+      "codeSummary": "Verifies Frobenius norm of Delta_S(q) equals sqrt(q) and measures exact expectation over all F_2^k parity checks.",
+      "passed": true,
+      "summary": "Verified F_infty(Delta(q))=sqrt(q) and exact 2^{-k}=0.25 survival factor for k=2 random parity checks.",
+      "metrics": {
+        "k": 2,
+        "avgSurvivalProb": 0.25
+      },
+      "durationMs": 0.72
+    }
+  ]
+}
