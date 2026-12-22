@@ -453,3 +453,408 @@ export function matrixAdelicDiagStats({ p, m, lambda }) {
     sharperBound,
   };
 }
+
+/**
+ * Binomial coefficient C(n, k) for integers (returns 0 if k < 0 or k > n).
+ */
+export function binom(n, k) {
+  if (k < 0 || k > n) return 0;
+  let kk = Math.min(k, n - k);
+  let res = 1;
+  for (let i = 1; i <= kk; i++) {
+    res = (res * (n - kk + i)) / i;
+  }
+  return Math.round(res);
+}
+
+/**
+ * Generalized binomial coefficient C(b, j) = b(b-1)...(b-j+1)/j! for ANY integer b (including negative).
+ */
+export function binomGen(b, j) {
+  if (j < 0) return 0;
+  if (j === 0) return 1;
+  let num = 1;
+  let den = 1;
+  for (let i = 0; i < j; i++) {
+    num *= b - i;
+    den *= i + 1;
+  }
+  return Math.round(num / den);
+}
+
+/**
+ * Exact integer matrix determinant via BigInt Bareiss algorithm (zero floating-point drift).
+ */
+export function detInt(matrix) {
+  const n = matrix.length;
+  const m = matrix.map((row) => row.map((v) => BigInt(v)));
+  let sign = 1n;
+  let prevPivot = 1n;
+  for (let k = 0; k < n - 1; k++) {
+    if (m[k][k] === 0n) {
+      let swap = -1;
+      for (let i = k + 1; i < n; i++) {
+        if (m[i][k] !== 0n) {
+          swap = i;
+          break;
+        }
+      }
+      if (swap === -1) return 0n;
+      [m[k], m[swap]] = [m[swap], m[k]];
+      sign = -sign;
+    }
+    const piv = m[k][k];
+    for (let i = k + 1; i < n; i++) {
+      for (let j = k + 1; j < n; j++) {
+        m[i][j] = (m[i][j] * piv - m[i][k] * m[k][j]) / prevPivot;
+      }
+      m[i][k] = 0n;
+    }
+    prevPivot = piv;
+  }
+  return sign * m[n - 1][n - 1];
+}
+
+/**
+ * Lab 1: 2x2 rank-1 denominator impostor (I_2 = Z + G + L).
+ * Z = [[1, 1/(k*2^q)], [k*2^q, 1]], G = [[0, 0], [-k*2^q, 0]], L = [[0, -1/(k*2^q)], [0, 0]].
+ */
+export function impostor2x2({ q, k = 1 }) {
+  const kk = Math.max(1, Math.round(k));
+  const pow2q = Math.pow(2, q);
+  const r = kk * pow2q;
+  const s = 1 / r;
+  // Minimum b such that s = 1 / (k * 2^q) belongs to 2^{-b} Z: possible iff k is a power of 2!
+  const isPow2 = (kk & (kk - 1)) === 0;
+  const mPow = isPow2 ? Math.round(Math.log2(kk)) : null;
+  const minB = isPow2 ? q + mPow : Infinity;
+  const epsFrob = Math.abs(s) / Math.SQRT2; // ||L||_F / ||I_2||_F
+  const bound = twoErrorSingleCutBound({ r: 2, q, b: isPow2 ? minB : q + 40, eps: epsFrob });
+  return {
+    q,
+    k: kk,
+    r,
+    s,
+    isDyadic: isPow2,
+    minB,
+    epsFrob,
+    detZ: 1 - r * s,
+    cutBound: bound,
+  };
+}
+
+/**
+ * Lab 2: Build the exact crossing-appendix.tex pairing block C_{IJ} for fixed particle number m
+ * and energy cutoff H (sets I subset Z_{>=0}, |I|=m, sum_{i in I}(i + 1/2) <= H).
+ */
+export function buildCrossingBlock(m, H) {
+  const states = [];
+  const dfs = (start, chosen, sumHalf) => {
+    if (chosen.length === m) {
+      if (sumHalf <= H + 1e-9) states.push([...chosen]);
+      return;
+    }
+    const maxNext = Math.floor(H - sumHalf - 0.5 + 1e-9);
+    for (let i = start; i <= maxNext; i++) {
+      chosen.push(i);
+      dfs(i + 1, chosen, sumHalf + i + 0.5);
+      chosen.pop();
+    }
+  };
+  dfs(0, [], 0);
+
+  const n = states.length;
+  const C = Array.from({ length: n }, (_, a) => {
+    const I = states[a];
+    const signExp = (m * (m - 1)) / 2 + I.reduce((acc, x) => acc + x, 0);
+    const sgn = signExp % 2 === 0 ? 1 : -1;
+    return Array.from({ length: n }, (_, b) => {
+      const J = states[b];
+      const mat = I.map((i) => J.map((j) => binom(i + j, i)));
+      return sgn * Number(detInt(mat));
+    });
+  });
+
+  // Also build P^{[m]} (unit lower triangular Vandermonde minor matrix)
+  const P = Array.from({ length: n }, (_, a) => {
+    const I = states[a];
+    return Array.from({ length: n }, (_, b) => {
+      const L = states[b];
+      const mat = I.map((i) => L.map((l) => binom(i, l)));
+      return Number(detInt(mat));
+    });
+  });
+
+  return { states, C, P, detC: n > 0 ? Number(detInt(C)) : 1 };
+}
+
+/**
+ * Lab 2: Explicit 1-particle crossing-appendix.tex operator expansion on Fock space /\ Z^N.
+ * Verifies [z^{-s-1} w^s] (z-w)^L (psi_i(z) psi_j(w) + psi_j(w) psi_i(z)) = C_{ij} Id
+ * for m = 1, single-mode sets I={i}, J={j} with exact energy-bounded intermediate factors!
+ */
+export function buildFermionModeCrossing(i, j, H, E, s, N = 6) {
+  // List all Fock states (bitmasks) of energy <= max(E, H, E+H+|s|) using modes 0..N-1
+  const allMasks = [];
+  for (let mask = 0; mask < 1 << N; mask++) {
+    let e = 0;
+    for (let k = 0; k < N; k++) if (mask & (1 << k)) e += k + 0.5;
+    allMasks.push({ mask, e });
+  }
+  const basis = allMasks.filter((st) => st.e <= E + 1e-9).map((st) => st.mask);
+  const dim = basis.length;
+  const idxOf = new Map(allMasks.map((st, idx) => [st.mask, idx]));
+
+  // Coefficient matrix of [z^b] psi_i(z) on full truncated Fock space
+  const psiCoeff = (diffIdx, b) => {
+    const mat = new Map(); // fromMask -> Map(toMask -> coeff)
+    for (const { mask } of allMasks) {
+      const row = new Map();
+      // Creation: c_k z^k -> diff z^{k-diffIdx}, coeff = binomGen(k, diffIdx)
+      const kC = b + diffIdx;
+      if (kC >= 0 && kC < N && (mask & (1 << kC)) === 0) {
+        let below = 0;
+        for (let t = 0; t < kC; t++) if (mask & (1 << t)) below++;
+        const sgn = below % 2 === 0 ? 1 : -1;
+        const c = sgn * binomGen(kC, diffIdx);
+        if (c !== 0) row.set(mask | (1 << kC), (row.get(mask | (1 << kC)) || 0) + c);
+      }
+      // Deletion: a_k z^{-k-1} -> diff z^{-k-1-diffIdx}, so -k-1-diffIdx = b => k = -b-1-diffIdx
+      const kA = -b - 1 - diffIdx;
+      if (kA >= 0 && kA < N && (mask & (1 << kA)) !== 0) {
+        let below = 0;
+        for (let t = 0; t < kA; t++) if (mask & (1 << t)) below++;
+        const sgn = below % 2 === 0 ? 1 : -1;
+        const c = sgn * binomGen(-kA - 1, diffIdx);
+        if (c !== 0) row.set(mask ^ (1 << kA), (row.get(mask ^ (1 << kA)) || 0) + c);
+      }
+      if (row.size > 0) mat.set(mask, row);
+    }
+    return mat;
+  };
+
+  const L = i + j; // h({i}) + h({j}) - 1 = (i + 0.5) + (j + 0.5) - 1 = i + j
+  const applySeq = (mat2, mat1, mask) => {
+    const out = new Map();
+    const r1 = mat1.get(mask);
+    if (!r1) return out;
+    for (const [mid, c1] of r1.entries()) {
+      const r2 = mat2.get(mid);
+      if (!r2) continue;
+      for (const [fin, c2] of r2.entries()) {
+        out.set(fin, (out.get(fin) || 0) + c1 * c2);
+      }
+    }
+    return out;
+  };
+
+  const Tplus = Array.from({ length: dim }, () => new Array(dim).fill(0));
+  const Tminus = Array.from({ length: dim }, () => new Array(dim).fill(0));
+  const midPlus = new Set();
+  const midMinus = new Set();
+
+  for (let a = 0; a <= L; a++) {
+    const mult = (a % 2 === 0 ? 1 : -1) * binom(L, a); // coeff of z^{L-a} w^a in (z-w)^L
+    // Term 1: [z^{-s-1-(L-a)}] psi_i(z) * [w^{s-a}] psi_j(w)
+    const pI1 = psiCoeff(i, -s - 1 - (L - a));
+    const pJ1 = psiCoeff(j, s - a);
+    // Term 2: + [w^{s-a}] psi_j(w) * [z^{-s-1-(L-a)}] psi_i(z) (since -(-1)^{1^2} = +1)
+    for (let bi = 0; bi < dim; bi++) {
+      const beta = basis[bi];
+      const m1 = pJ1.get(beta);
+      if (m1) for (const mid of m1.keys()) midPlus.add(`${a}:${mid}`);
+      const out1 = applySeq(pI1, pJ1, beta);
+      for (let ai = 0; ai < dim; ai++) {
+        const alpha = basis[ai];
+        const v1 = out1.get(alpha) || 0;
+        if (v1 !== 0) Tplus[ai][bi] += mult * v1;
+      }
+
+      const m2 = pI1.get(beta);
+      if (m2) for (const mid of m2.keys()) midMinus.add(`${a}:${mid}`);
+      const out2 = applySeq(pJ1, pI1, beta);
+      for (let ai = 0; ai < dim; ai++) {
+        const alpha = basis[ai];
+        const v2 = out2.get(alpha) || 0;
+        if (v2 !== 0) Tminus[ai][bi] += mult * v2;
+      }
+    }
+  }
+
+  const expectedC = (i % 2 === 0 ? 1 : -1) * binom(i + j, i);
+  const sumMat = Tplus.map((row, r) => row.map((v, c) => v + Tminus[r][c]));
+  void idxOf;
+  return {
+    i,
+    j,
+    L,
+    expectedC,
+    basisDim: dim,
+    Tplus,
+    Tminus,
+    sumMat,
+    intermediateCountPlus: midPlus.size,
+    intermediateCountMinus: midMinus.size,
+    boundPlus: (L + 1) * allMasks.filter((st) => st.e <= E + H + s + 1e-9).length,
+    boundMinus: (L + 1) * allMasks.filter((st) => st.e <= E + H - s + 1e-9).length,
+  };
+}
+
+/**
+ * Lab 3: Exact Grid.lean discrete integration on an R x R triangular parallelogram over Z (or mod m).
+ * Implements Grid.lean:211-235 verbatim:
+ *   u(a, b) = F_h(b + 1) - F_v(a) - F_d(R + b - a)  (shifted by -u(0,0))
+ *   v(x, y) = F_h(y)     - F_v(x) - F_d(R + y - x)  (shifted by -u(0,0))
+ * Guarantees u(c) - v(opp(c, s)) = w(line(c, s)) on EVERY edge!
+ */
+export function integrateTriangularGrid(R, { h, v, upper, lower }, mod = 0) {
+  const norm = (x) => (mod > 0 ? ((x % mod) + mod) % mod : x);
+  const fH = (idx) => (idx >= 0 && idx < R ? norm(h[idx] ?? 0) : 0);
+  const fV = (idx) => (idx >= 0 && idx < R ? norm(v[idx] ?? 0) : 0);
+  // In Grid.lean: lower diagonal has idx k in 0..R-1 (length k); upper diagonal has idx R+k for k in 0..R-1 (length R-k).
+  const fD = (idx) => {
+    if (idx >= 0 && idx < R) return norm(lower[idx] ?? 0);
+    if (idx >= R && idx < 2 * R) return norm(upper[idx - R] ?? 0);
+    return 0;
+  };
+  const prefix = (fn, n) => {
+    let s = 0;
+    for (let i = 0; i < n; i++) s += fn(i);
+    return s;
+  };
+  const uRaw = (a, b) => prefix(fH, b + 1) - prefix(fV, a) - prefix(fD, R + b - a);
+  const vRaw = (x, y) => prefix(fH, y) - prefix(fV, x) - prefix(fD, R + y - x);
+  const origin = uRaw(0, 0);
+
+  const up = Array.from({ length: R }, (_, a) =>
+    Array.from({ length: R }, (_, b) => norm(uRaw(a, b) - origin))
+  );
+  const down = Array.from({ length: R + 1 }, (_, x) =>
+    Array.from({ length: R + 1 }, (_, y) => norm(vRaw(x, y) - origin))
+  );
+
+  // Verify every single edge difference u(c) - v(opp(c, s)) === f(s, intercept(c, s))
+  let maxErr = 0;
+  const edgeChecks = [];
+  for (let a = 0; a < R; a++) {
+    for (let b = 0; b < R; b++) {
+      const uc = up[a][b];
+      const tests = [
+        ['h', down[a][b], fH(b)],
+        ['v', down[a + 1][b + 1], fV(a)],
+        ['d', down[a][b + 1], fD(R + b - a)],
+      ];
+      for (const [side, vn, target] of tests) {
+        const diff = norm(uc - vn);
+        const err = Math.abs(diff - target);
+        maxErr = Math.max(maxErr, err);
+        edgeChecks.push({ a, b, side, uc, vn, diff, target, ok: err === 0 });
+      }
+    }
+  }
+  return { R, up, down, maxErr, edgeCount: edgeChecks.length, edgeChecks };
+}
+
+/**
+ * Lab 3: Exact signed-permutation Gram average E[(VQ)^* (VQ)] = (||V||_F^2 / D) I
+ * for a 2-column complex/real matrix V (enumerates all 2^2 * 2! = 8 signed permutations!).
+ */
+export function signedPermGram2(V) {
+  const rows = V.length;
+  const g = [
+    [0, 0],
+    [0, 0],
+  ];
+  const signs = [
+    [1, 1],
+    [1, -1],
+    [-1, 1],
+    [-1, -1],
+  ];
+  const perms = [
+    [0, 1],
+    [1, 0],
+  ];
+  const total = signs.length * perms.length;
+  for (const sgn of signs) {
+    for (const perm of perms) {
+      // VQ[:, j] = sgn[j] * V[:, perm[j]]
+      for (let a = 0; a < 2; a++) {
+        for (let b = 0; b < 2; b++) {
+          let dot = 0;
+          for (let r = 0; r < rows; r++) dot += sgn[a] * V[r][perm[a]] * (sgn[b] * V[r][perm[b]]);
+          g[a][b] += dot / total;
+        }
+      }
+    }
+  }
+  const frobSq = V.reduce((acc, row) => acc + row[0] * row[0] + row[1] * row[1], 0);
+  return { avgGram: g, frobSq, expectedDiag: frobSq / 2 };
+}
+
+/**
+ * Lab 4: Exact Lagrange interpolation of the Laurent truncation functional from Lemma 16.2!
+ * Given coefficients coeffs[e + ds] for exponents e in [-ds, ds], truncates powers < -b
+ * and evaluates at z = 2, verifying that the SAME linear weights lambda_k applied to
+ * (2ds + 1) full evaluations W(x_k) reproduce Z_0 identically.
+ */
+export function laurentTruncateLagrange(coeffs, ds, b) {
+  const deg = 2 * ds; // z^{ds} W(z) has degree <= deg
+  const evalW = (x) => {
+    let val = 0;
+    for (let idx = 0; idx <= deg; idx++) {
+      const e = idx - ds;
+      val += coeffs[idx] * Math.pow(x, e);
+    }
+    return val;
+  };
+  let truncatedAt2 = 0;
+  for (let idx = 0; idx <= deg; idx++) {
+    const e = idx - ds;
+    if (e >= -b) truncatedAt2 += coeffs[idx] * Math.pow(2, e);
+  }
+  const fullAt2 = evalW(2);
+  const nodes = Array.from({ length: deg + 1 }, (_, k) => k + 1); // x_k = 1, 2, ..., deg+1 (distinct, nonzero)
+  // Solve linear system via Vandermonde weights: lambda_k = Phi(L_k(z)) where L_k(z) is Lagrange basis poly of z^{ds} W(z)
+  const weights = nodes.map((xk, k) => {
+    // Expand poly Q_k(z) = prod_{j != k} (z - x_j) / (x_k - x_j)
+    let poly = [1];
+    let denom = 1;
+    for (let j = 0; j < nodes.length; j++) {
+      if (j === k) continue;
+      const xj = nodes[j];
+      denom *= xk - xj;
+      const next = new Array(poly.length + 1).fill(0);
+      for (let t = 0; t < poly.length; t++) {
+        next[t] -= poly[t] * xj;
+        next[t + 1] += poly[t];
+      }
+      poly = next;
+    }
+    // Evaluate linear functional "truncate exponents < -b, evaluate at 2" on z^{-ds} Q_k(z) / denom,
+    // scaled by x_k^{ds} since W(x_k) = x_k^{-ds} P(x_k)
+    let fk = 0;
+    for (let t = 0; t < poly.length; t++) {
+      const e = t - ds;
+      if (e >= -b) fk += poly[t] * Math.pow(2, e);
+    }
+    return (fk / denom) * Math.pow(xk, ds);
+  });
+
+  const reconstructed = weights.reduce((acc, w, k) => acc + w * evalW(nodes[k]), 0);
+  return { nodes, weights, fullAt2, truncatedAt2, tailError: Math.abs(fullAt2 - truncatedAt2), reconstructed };
+}
+
+/**
+ * Lab 5: Slice-rank arithmetic lower bound (ATG / perelmanai Ch. 12 Thm 12.2):
+ * For Y = Delta_{ABC}(d) = Z + G + L with t = log2(1 + 3*||L||_F / sqrt(d)) + b/(b+q) < 1,
+ * sr(Z) >= (1/27) * d^{1/2 - 9t/2}.
+ */
+export function sliceRankBoundStats({ d, eps, b, q }) {
+  const t = Math.log2(1 + 3 * eps) + (b + q > 0 ? b / (b + q) : 0);
+  const expSharp = 0.5 - 4.5 * t;
+  const expNaive = (1 - 3 * t) / 3;
+  const sharpBound = t < 1 ? (1 / 27) * Math.pow(d, expSharp) : 0;
+  const naiveBound = t < 1 / 3 ? (1 / 3) * Math.pow(d, expNaive) : 0;
+  return { d, eps, b, q, t, expSharp, expNaive, sharpBound, naiveBound };
+}

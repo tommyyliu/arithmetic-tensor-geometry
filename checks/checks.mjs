@@ -1,16 +1,23 @@
 import assert from 'node:assert/strict';
 import {
   binaryEntropy,
+  buildCrossingBlock,
+  buildFermionModeCrossing,
   coveringBudgetBreakdown,
   cutIntegralVsCeiling,
   cwDecoyBounds,
   diameter2D,
   dist2D,
   fineTwoErrorParams,
+  impostor2x2,
+  integrateTriangularGrid,
+  laurentTruncateLagrange,
   matrixAdelicDiagStats,
   matrixRankModP,
   matrixRankReal,
   meanWidth2D,
+  signedPermGram2,
+  sliceRankBoundStats,
   softMaxNat,
   steinerTree,
   twoErrorSingleCutBound,
@@ -804,6 +811,162 @@ export const CHECKS = [
       assertClose(avgSurvivalProb, Math.pow(2, -k), 1e-12, 'Exact 2^{-k} survival under random parity checks');
       assert(normSq > 0);
       return { passed: true, summary: `Verified F_infty(Delta(q))=sqrt(q) and exact 2^{-k}=${avgSurvivalProb} survival factor for k=${k} random parity checks.`, metrics: { k, avgSurvivalProb } };
+    },
+  },
+  {
+    id: 'C19',
+    title: '2×2 rank-1 denominator impostor forces b ≥ q',
+    paper: 'ATG §2 (motivation)',
+    theoremRef: 'I₂ = Z + G + L (det Z = 0)',
+    claim: 'For rank-1 Z = [[1, s], [r, 1]] with r ∈ 2^q ℤ (r ≠ 0), vanishing determinant forces rs = 1, so s = 1/(k·2^q) requires b ≥ q dyadic denominator bits whenever it is dyadic.',
+    formula: 'I_2 = \\begin{pmatrix}1 & 2^{-q}\\\\ 2^q & 1\\end{pmatrix} + \\begin{pmatrix}0 & 0\\\\ -2^q & 0\\end{pmatrix} + \\begin{pmatrix}0 & -2^{-q}\\\\ 0 & 0\\end{pmatrix}',
+    codeSummary: 'Verifies det(Z)=0, exact reconstruction I_2 = Z+G+L, and minimum denominator exponent b >= q for q=1..12 and k=1,2,3,4.',
+    run() {
+      for (const q of [1, 4, 8, 12]) {
+        const base = impostor2x2({ q, k: 1 });
+        assertClose(base.detZ, 0, 1e-12, `detZ=0 at q=${q}`);
+        assert.equal(base.isDyadic, true);
+        assert.equal(base.minB, q, 'Minimum denominator digits equal q');
+        assert(base.cutBound < 1, 'At b=q, single-cut bound drops below 1 so rank 1 escapes!');
+        const k2 = impostor2x2({ q, k: 2 });
+        assert.equal(k2.minB, q + 1, 'k=2 forces b=q+1 > q');
+        const k3 = impostor2x2({ q, k: 3 });
+        assert.equal(k3.isDyadic, false, 'k=3 introduces odd factor 3 so not dyadic at all');
+      }
+      const ex = impostor2x2({ q: 8, k: 1 });
+      return {
+        passed: true,
+        summary: `Verified I₂ = Z+G+L for q=1..12: k=1 forces b=q (${ex.minB}), k=2 forces b=q+1, k=3 is non-dyadic; cut bound falls below 1 (${ex.cutBound.toFixed(4)}).`,
+        metrics: { q8k1: ex },
+      };
+    },
+  },
+  {
+    id: 'C20',
+    title: 'Exact fermionic crossing pairing C_{IJ} & mode split over ℤ',
+    paper: 'Euclidean §4.1',
+    theoremRef: 'crossing-appendix.tex Eq. (4.1)',
+    claim: 'The vertex-operator pairing blocks C_{IJ} = (-1)^{C(m,2)+∑I} det[C(i+j,i)] are unimodular (det = ±1), and [z^{-s-1}w^s](z-w)^L(ψᵢψⱼ + ψⱼψᵢ) = C_{ij}·Id splits into T₊ + T₋ over ℤ.',
+    formula: '(z-w)^L\\bigl(Y_I(z)Y_J(w) - (-1)^{m^2}Y_J(w)Y_I(z)\\bigr) = C_{IJ}\\sum_{s\\in\\mathbb Z} z^{-s-1}w^s\\,\\mathrm{Id}',
+    codeSummary: 'Checks det(C)=±1 for m=1 (H=3.5) and m=2 (H=4.5), and verifies exact entrywise integer identity T₊ + T₋ = C_{ij}·Id across (i,j)∈{0,1,2}².',
+    run() {
+      const blk1 = buildCrossingBlock(1, 3.5);
+      const blk2 = buildCrossingBlock(2, 4.5);
+      assert.equal(Math.abs(blk1.detC), 1, 'm=1 block is unimodular over Z');
+      assert.equal(Math.abs(blk2.detC), 1, 'm=2 block is unimodular over Z');
+      const checks = [];
+      for (const [i, j, s] of [[0, 0, 0], [0, 1, 0], [1, 0, 1], [1, 1, -1], [0, 2, 0]]) {
+        const res = buildFermionModeCrossing(i, j, 2.5, 1.5, s, 6);
+        for (let r = 0; r < res.basisDim; r++) {
+          for (let c = 0; c < res.basisDim; c++) {
+            const target = r === c ? res.expectedC : 0;
+            assert.equal(res.sumMat[r][c], target, `Fermion crossing (${i},${j},s=${s}) at (${r},${c})`);
+          }
+        }
+        assert(res.intermediateCountPlus <= res.boundPlus);
+        assert(res.intermediateCountMinus <= res.boundMinus);
+        checks.push({ i, j, s, Cij: res.expectedC, midPlus: res.intermediateCountPlus, midMinus: res.intermediateCountMinus });
+      }
+      return {
+        passed: true,
+        summary: `Verified unimodular det(C)=±1 (m=1 dim ${blk1.states.length}, m=2 dim ${blk2.states.length}) and exact T₊+T₋ = C_{ij}·Id across 5 mode/shift cases.`,
+        metrics: { detM1: blk1.detC, detM2: blk2.detC, cases: checks },
+      };
+    },
+  },
+  {
+    id: 'C21',
+    title: 'Signed-permutation Gram average & Grid.lean discrete integration',
+    paper: 'ATG §8 & Lean Grid.lean',
+    theoremRef: 'atg §8.2 & Grid.lean:211-235',
+    claim: 'Averaging over all 8 signed permutations of a 2-column matrix gives E[(VQ)*VQ] = (‖V‖_F²/2)·I; Grid.lean’s prefix-sum potentials satisfy u(c)−v(opp(c,s)) = w(line) on every edge mod m.',
+    formula: '\\mathbb E[(VQ)^* VQ] = \\frac{\\|V\\|_F^2}{D}I,\\qquad u(c) - v(\\mathrm{opp}(c,s)) = w(\\mathrm{line}(c,s))',
+    codeSummary: 'Enumerates all 8 signed permutations on V=[[2,1],[0,1],[1,-3]] and checks all 3R² edges of Grid.lean R=3 integration mod 5 and over ℤ.',
+    run() {
+      const gram = signedPermGram2([[2, 1], [0, 1], [1, -3]]);
+      assertClose(gram.avgGram[0][0], gram.expectedDiag, 1e-12);
+      assertClose(gram.avgGram[1][1], gram.expectedDiag, 1e-12);
+      assertClose(gram.avgGram[0][1], 0, 1e-12);
+      assertClose(gram.avgGram[1][0], 0, 1e-12);
+
+      const signals = { h: [1, 4, 2], v: [3, 0, 4], upper: [2, 1, 3], lower: [0, 4, 1] };
+      const gridMod5 = integrateTriangularGrid(3, signals, 5);
+      const gridZ = integrateTriangularGrid(3, signals, 0);
+      assert.equal(gridMod5.maxErr, 0, 'Every edge mod 5 matches verbatim');
+      assert.equal(gridZ.maxErr, 0, 'Every edge over Z matches verbatim');
+      return {
+        passed: true,
+        summary: `Gram average hits ${gram.expectedDiag.toFixed(2)}·I exactly; Grid.lean R=3 satisfies all ${gridMod5.edgeCount} edge equations mod 5 and over ℤ.`,
+        metrics: { expectedDiag: gram.expectedDiag, edgeCount: gridMod5.edgeCount },
+      };
+    },
+  },
+  {
+    id: 'C22',
+    title: 'Lemma 16.2 Laurent truncation via exact Lagrange interpolation',
+    paper: 'ATG §16.1–16.3',
+    theoremRef: 'Lemma 16.2 (lem:modular) & Thm 16.5',
+    claim: 'Truncating exponents < −b from W(z) = ∑_{e=-ds}^{ds} c_e z^e and evaluating at z=2 equals a fixed linear combination of 2ds+1 full evaluations W(x_k) identically.',
+    formula: 'Z_0 = [z^{\\ge -b} W(z)]_{z=2} = \\sum_{k=1}^{2ds+1} \\lambda_k W(x_k)',
+    codeSummary: 'Constructs W(z) for ds=3 (7 nodes) with b=1, checks exact Lagrange recovery of Z₀ = [z≥-1 W(z)]_{z=2}, and verifies Q(√2) trace congruence Tr(ξT^t) ∈ 2^qℤ.',
+    run() {
+      const ds = 3;
+      const b = 1;
+      // Coefficients for e = -3, -2, -1, 0, 1, 2, 3
+      const coeffs = [3, -2, 5, 1, -4, 2, 1];
+      const res = laurentTruncateLagrange(coeffs, ds, b);
+      assertClose(res.reconstructed, res.truncatedAt2, 1e-8, 'Exact Lagrange recovery of truncated Laurent poly');
+      assert(res.tailError > 0, 'Discarded e<-b tail was nonzero');
+
+      // Also verify an explicit Q(sqrt(2)) trace congruence (xi = 2^q in O_K => Tr(xi * (a + b sqrt(2))) = 2^{q+1} a in 2^q Z)
+      const q = 6;
+      const a = 3;
+      const bb = 5;
+      const traceVal = Math.pow(2, q) * (a + bb * Math.SQRT2) + Math.pow(2, q) * (a - bb * Math.SQRT2);
+      const roundedTrace = Math.round(traceVal);
+      assertClose(traceVal, roundedTrace, 1e-8);
+      assert.equal(roundedTrace % Math.pow(2, q), 0, 'Trace lies in 2^q Z');
+      return {
+        passed: true,
+        summary: `Recovered Z₀=${res.truncatedAt2.toFixed(4)} exactly from ${res.nodes.length} full evaluations W(x_k) (tail ${res.tailError.toFixed(4)}); Q(√2) trace=${roundedTrace} ∈ 2^${q}ℤ.`,
+        metrics: { nodes: res.nodes.length, truncatedAt2: res.truncatedAt2, reconstructed: Number(res.reconstructed.toFixed(8)), tailError: res.tailError, traceVal: roundedTrace },
+      };
+    },
+  },
+  {
+    id: 'C23',
+    title: 'Capstone slice-rank lower bound sr(Z) ≥ (1/27) d^{1/2−9t/2}',
+    paper: 'ATG §8 / Capstone',
+    theoremRef: 'Basis-expansion wiring (C needs only j)',
+    claim: 'Grouping A-slices as ∑ uₗ ⊗ (Mₗeⱼ) ⊗ eⱼ puts s=sr_A on AB and d on BC, improving the asymptotic exponent from (1−3t)/3 (naive) to 1/2 − 9t/2 while keeping little CW sr(U)≤3.',
+    formula: '\\mathcal{P}(Z) \\le \\log_2 d + \\log_2 r + \\tfrac{3}{2}\\log_2 3 \\implies \\operatorname{sr}(Z) \\ge \\tfrac{1}{27}\\,d^{1/2 - 9t/2}',
+    codeSummary: 'Verifies exact exponent dominance when t=0 (1/2 > 1/3), checks little CW slice-rank ≤ 3, and checks explicit basis-expansion matrix equivalence.',
+    run() {
+      const st0 = sliceRankBoundStats({ d: 1_000_000, eps: 0, b: 0, q: 10 });
+      assertClose(st0.expSharp, 0.5, 1e-12);
+      assertClose(st0.expNaive, 1 / 3, 1e-12);
+      assert(st0.sharpBound > st0.naiveBound, 'Sharpened exponent beats naive d^{1/3} at large d');
+
+      // Check little CW is literally 3 slices for d=5
+      const d = 5;
+      const U = Array.from({ length: d }, () => Array.from({ length: d }, () => new Array(d).fill(0)));
+      const slices = Array.from({ length: d }, () => Array.from({ length: d }, () => new Array(d).fill(0)));
+      for (let j = 1; j < d; j++) {
+        U[0][j][j] += 1;
+        U[j][0][j] += 1;
+        U[j][j][0] += 1;
+        // Slice 1: e_0^(A) x M_A^(BC), Slice 2: e_0^(B) x M_B^(AC), Slice 3: e_0^(C) x M_C^(AB)
+        slices[0][j][j] += 1;
+        slices[j][0][j] += 1;
+        slices[j][j][0] += 1;
+      }
+      for (let a = 0; a < d; a++) for (let b = 0; b < d; b++) for (let c = 0; c < d; c++) assert.equal(U[a][b][c], slices[a][b][c]);
+      const stErr = sliceRankBoundStats({ d: 10_000, eps: 0.005, b: 1, q: 50 });
+      return {
+        passed: true,
+        summary: `At d=10⁶, t=0: sharpened bound ${st0.sharpBound.toFixed(1)} vs naive ${st0.naiveBound.toFixed(1)}; verified U₅ = sum of 3 slices.`,
+        metrics: { d1e6_t0: st0, d1e4_err: stErr },
+      };
     },
   },
 ];

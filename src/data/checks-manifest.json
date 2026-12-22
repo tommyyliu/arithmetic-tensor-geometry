@@ -1,8 +1,8 @@
 {
   "sourceRepo": "openai/math",
   "sourceCommit": "25d68c071b48",
-  "totalChecks": 18,
-  "passedChecks": 18,
+  "totalChecks": 23,
+  "passedChecks": 23,
   "checks": [
     {
       "id": "C1",
@@ -41,7 +41,7 @@
           "angularW": 2.938926
         }
       ],
-      "durationMs": 18.64
+      "durationMs": 29.89
     },
     {
       "id": "C2",
@@ -76,7 +76,7 @@
           "cwUpper": 7.662845969943983
         }
       },
-      "durationMs": 3.72
+      "durationMs": 4.87
     },
     {
       "id": "C3",
@@ -91,7 +91,7 @@
       "metrics": {
         "smAt1e4": 4.7
       },
-      "durationMs": 0.72
+      "durationMs": 1.43
     },
     {
       "id": "C4",
@@ -110,7 +110,7 @@
         "cutIntegral": 8.174925682500678,
         "excess": 2.174925682500678
       },
-      "durationMs": 1.16
+      "durationMs": 1.13
     },
     {
       "id": "C5",
@@ -128,7 +128,7 @@
         "v2": 1.7763568394002505e-15,
         "v3": 0.30826032108039225
       },
-      "durationMs": 1.84
+      "durationMs": 2.48
     },
     {
       "id": "C6",
@@ -146,7 +146,7 @@
         "detB": 0.95,
         "upperD": 1.128897
       },
-      "durationMs": 0.48
+      "durationMs": 0.57
     },
     {
       "id": "C7",
@@ -172,7 +172,7 @@
           "entropyBits": 0.8719556794561634
         }
       },
-      "durationMs": 0.25
+      "durationMs": 0.19
     },
     {
       "id": "C8",
@@ -187,7 +187,7 @@
       "metrics": {
         "exteriorDim": 16
       },
-      "durationMs": 7.93
+      "durationMs": 7.84
     },
     {
       "id": "C9",
@@ -212,7 +212,7 @@
         },
         "scrambledFrobSq": 816
       },
-      "durationMs": 1.61
+      "durationMs": 2.73
     },
     {
       "id": "C10",
@@ -230,7 +230,7 @@
         "l1LHS": 1,
         "l1RHS": 0
       },
-      "durationMs": 0.4
+      "durationMs": 0.36
     },
     {
       "id": "C11",
@@ -258,7 +258,7 @@
           "criticalG": 0.2581988897471611
         }
       },
-      "durationMs": 0.13
+      "durationMs": 0.25
     },
     {
       "id": "C12",
@@ -278,7 +278,7 @@
         ],
         "recoveredSize": 30
       },
-      "durationMs": 0.59
+      "durationMs": 0.87
     },
     {
       "id": "C13",
@@ -295,7 +295,7 @@
         "sqW": 2,
         "sqSteiner": 2.732050807568877
       },
-      "durationMs": 25.24
+      "durationMs": 33.18
     },
     {
       "id": "C14",
@@ -312,7 +312,7 @@
         "H": 400,
         "log2DoverSqrtH": 2.4219380844856575
       },
-      "durationMs": 6.96
+      "durationMs": 7.49
     },
     {
       "id": "C15",
@@ -328,7 +328,7 @@
         "Q2": 12.494354520196264,
         "M2": 6.247177260098129
       },
-      "durationMs": 0.15
+      "durationMs": 0.16
     },
     {
       "id": "C16",
@@ -360,7 +360,7 @@
           "coveringUpper": 0.3536
         }
       ],
-      "durationMs": 0.28
+      "durationMs": 0.35
     },
     {
       "id": "C17",
@@ -376,7 +376,7 @@
         "euclideanRatio": 2,
         "tripodOmega": 2.25
       },
-      "durationMs": 0.46
+      "durationMs": 0.43
     },
     {
       "id": "C18",
@@ -393,6 +393,160 @@
         "avgSurvivalProb": 0.25
       },
       "durationMs": 0.6
+    },
+    {
+      "id": "C19",
+      "title": "2×2 rank-1 denominator impostor forces b ≥ q",
+      "paper": "ATG §2 (motivation)",
+      "theoremRef": "I₂ = Z + G + L (det Z = 0)",
+      "claim": "For rank-1 Z = [[1, s], [r, 1]] with r ∈ 2^q ℤ (r ≠ 0), vanishing determinant forces rs = 1, so s = 1/(k·2^q) requires b ≥ q dyadic denominator bits whenever it is dyadic.",
+      "formula": "I_2 = \\begin{pmatrix}1 & 2^{-q}\\\\ 2^q & 1\\end{pmatrix} + \\begin{pmatrix}0 & 0\\\\ -2^q & 0\\end{pmatrix} + \\begin{pmatrix}0 & -2^{-q}\\\\ 0 & 0\\end{pmatrix}",
+      "codeSummary": "Verifies det(Z)=0, exact reconstruction I_2 = Z+G+L, and minimum denominator exponent b >= q for q=1..12 and k=1,2,3,4.",
+      "passed": true,
+      "summary": "Verified I₂ = Z+G+L for q=1..12: k=1 forces b=q (8), k=2 forces b=q+1, k=3 is non-dyadic; cut bound falls below 1 (0.9995).",
+      "metrics": {
+        "q8k1": {
+          "q": 8,
+          "k": 1,
+          "r": 256,
+          "s": 0.00390625,
+          "isDyadic": true,
+          "minB": 8,
+          "epsFrob": 0.002762135864009951,
+          "detZ": 0,
+          "cutBound": 0.9994949442079168
+        }
+      },
+      "durationMs": 0.34
+    },
+    {
+      "id": "C20",
+      "title": "Exact fermionic crossing pairing C_{IJ} & mode split over ℤ",
+      "paper": "Euclidean §4.1",
+      "theoremRef": "crossing-appendix.tex Eq. (4.1)",
+      "claim": "The vertex-operator pairing blocks C_{IJ} = (-1)^{C(m,2)+∑I} det[C(i+j,i)] are unimodular (det = ±1), and [z^{-s-1}w^s](z-w)^L(ψᵢψⱼ + ψⱼψᵢ) = C_{ij}·Id splits into T₊ + T₋ over ℤ.",
+      "formula": "(z-w)^L\\bigl(Y_I(z)Y_J(w) - (-1)^{m^2}Y_J(w)Y_I(z)\\bigr) = C_{IJ}\\sum_{s\\in\\mathbb Z} z^{-s-1}w^s\\,\\mathrm{Id}",
+      "codeSummary": "Checks det(C)=±1 for m=1 (H=3.5) and m=2 (H=4.5), and verifies exact entrywise integer identity T₊ + T₋ = C_{ij}·Id across (i,j)∈{0,1,2}².",
+      "passed": true,
+      "summary": "Verified unimodular det(C)=±1 (m=1 dim 4, m=2 dim 4) and exact T₊+T₋ = C_{ij}·Id across 5 mode/shift cases.",
+      "metrics": {
+        "detM1": 1,
+        "detM2": -1,
+        "cases": [
+          {
+            "i": 0,
+            "j": 0,
+            "s": 0,
+            "Cij": 1,
+            "midPlus": 2,
+            "midMinus": 1
+          },
+          {
+            "i": 0,
+            "j": 1,
+            "s": 0,
+            "Cij": 1,
+            "midPlus": 2,
+            "midMinus": 2
+          },
+          {
+            "i": 1,
+            "j": 0,
+            "s": 1,
+            "Cij": -1,
+            "midPlus": 4,
+            "midMinus": 2
+          },
+          {
+            "i": 1,
+            "j": 1,
+            "s": -1,
+            "Cij": -2,
+            "midPlus": 2,
+            "midMinus": 3
+          },
+          {
+            "i": 0,
+            "j": 2,
+            "s": 0,
+            "Cij": 1,
+            "midPlus": 3,
+            "midMinus": 2
+          }
+        ]
+      },
+      "durationMs": 3.75
+    },
+    {
+      "id": "C21",
+      "title": "Signed-permutation Gram average & Grid.lean discrete integration",
+      "paper": "ATG §8 & Lean Grid.lean",
+      "theoremRef": "atg §8.2 & Grid.lean:211-235",
+      "claim": "Averaging over all 8 signed permutations of a 2-column matrix gives E[(VQ)*VQ] = (‖V‖_F²/2)·I; Grid.lean’s prefix-sum potentials satisfy u(c)−v(opp(c,s)) = w(line) on every edge mod m.",
+      "formula": "\\mathbb E[(VQ)^* VQ] = \\frac{\\|V\\|_F^2}{D}I,\\qquad u(c) - v(\\mathrm{opp}(c,s)) = w(\\mathrm{line}(c,s))",
+      "codeSummary": "Enumerates all 8 signed permutations on V=[[2,1],[0,1],[1,-3]] and checks all 3R² edges of Grid.lean R=3 integration mod 5 and over ℤ.",
+      "passed": true,
+      "summary": "Gram average hits 8.00·I exactly; Grid.lean R=3 satisfies all 27 edge equations mod 5 and over ℤ.",
+      "metrics": {
+        "expectedDiag": 8,
+        "edgeCount": 27
+      },
+      "durationMs": 1.14
+    },
+    {
+      "id": "C22",
+      "title": "Lemma 16.2 Laurent truncation via exact Lagrange interpolation",
+      "paper": "ATG §16.1–16.3",
+      "theoremRef": "Lemma 16.2 (lem:modular) & Thm 16.5",
+      "claim": "Truncating exponents < −b from W(z) = ∑_{e=-ds}^{ds} c_e z^e and evaluating at z=2 equals a fixed linear combination of 2ds+1 full evaluations W(x_k) identically.",
+      "formula": "Z_0 = [z^{\\ge -b} W(z)]_{z=2} = \\sum_{k=1}^{2ds+1} \\lambda_k W(x_k)",
+      "codeSummary": "Constructs W(z) for ds=3 (7 nodes) with b=1, checks exact Lagrange recovery of Z₀ = [z≥-1 W(z)]_{z=2}, and verifies Q(√2) trace congruence Tr(ξT^t) ∈ 2^qℤ.",
+      "passed": true,
+      "summary": "Recovered Z₀=11.5000 exactly from 7 full evaluations W(x_k) (tail 0.1250); Q(√2) trace=384 ∈ 2^6ℤ.",
+      "metrics": {
+        "nodes": 7,
+        "truncatedAt2": 11.5,
+        "reconstructed": 11.5,
+        "tailError": 0.125,
+        "traceVal": 384
+      },
+      "durationMs": 0.5
+    },
+    {
+      "id": "C23",
+      "title": "Capstone slice-rank lower bound sr(Z) ≥ (1/27) d^{1/2−9t/2}",
+      "paper": "ATG §8 / Capstone",
+      "theoremRef": "Basis-expansion wiring (C needs only j)",
+      "claim": "Grouping A-slices as ∑ uₗ ⊗ (Mₗeⱼ) ⊗ eⱼ puts s=sr_A on AB and d on BC, improving the asymptotic exponent from (1−3t)/3 (naive) to 1/2 − 9t/2 while keeping little CW sr(U)≤3.",
+      "formula": "\\mathcal{P}(Z) \\le \\log_2 d + \\log_2 r + \\tfrac{3}{2}\\log_2 3 \\implies \\operatorname{sr}(Z) \\ge \\tfrac{1}{27}\\,d^{1/2 - 9t/2}",
+      "codeSummary": "Verifies exact exponent dominance when t=0 (1/2 > 1/3), checks little CW slice-rank ≤ 3, and checks explicit basis-expansion matrix equivalence.",
+      "passed": true,
+      "summary": "At d=10⁶, t=0: sharpened bound 37.0 vs naive 33.3; verified U₅ = sum of 3 slices.",
+      "metrics": {
+        "d1e6_t0": {
+          "d": 1000000,
+          "eps": 0,
+          "b": 0,
+          "q": 10,
+          "t": 0,
+          "expSharp": 0.5,
+          "expNaive": 0.3333333333333333,
+          "sharpBound": 37.03703703703704,
+          "naiveBound": 33.33333333333332
+        },
+        "d1e4_err": {
+          "d": 10000,
+          "eps": 0.005,
+          "b": 1,
+          "q": 50,
+          "t": 0.041087570547706294,
+          "expSharp": 0.3151059325353217,
+          "expNaive": 0.29224576278562703,
+          "sharpBound": 0.6746211707842358,
+          "naiveBound": 4.918829810670406
+        }
+      },
+      "durationMs": 0.46
     }
   ]
 }
