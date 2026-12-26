@@ -1,81 +1,108 @@
 # Chapter 7: Encoding, Explicitness & Adversarial Auditing
 
-You now have the entire general toolkit of Part I: **prices** (Ch. 1), **forced Euclidean / CAT(0) geometry** (Ch. 2), **mean width** (Ch. 3), **two-error robustness** (Ch. 4), **covering + Laurent transfer** (Ch. 5), and **adelic local laws** (Ch. 6).
+You now hold the full general toolkit of Part I: **prices** (Ch. 1), **forced `ℓ²`/`CAT(0)` geometry** (Ch. 2), **mean width** (Ch. 3), **two-error robustness** (Ch. 4), **covering + Laurent transfer** (Ch. 5), and **adelic local laws** (Ch. 6).
 
-Before reading a single proof in Part II, pause and build a **working engineer's handbook**. Why? Because when you confront a new problem—or audit someone else's 120-page preprint—90% of the action happens in **three practical questions**:
-
-1. *How do you encode a problem as a tensor layout so the width budget works in your favor?*
-2. *How explicit is the resulting bound—effective, ineffective, or delegated to another paper?*
-3. *What are the fastest adversarial checks to catch a subtle bug before trusting a single theorem?*
+Before entering Part II's six case studies, turn that theory into a **working engineer's handbook** organized around **four practical checks**:
+1. How do you lay out a problem in `ℝ²` so the width budget works for you?
+2. How explicit is the bound that comes out?
+3. What is the real citation spine behind a preprint?
+4. Which fast adversarial counterexamples catch broken lemmas in seconds?
 
 :::principle The 4-Question Encoding Checklist
-Whenever an author says *"apply arithmetic tensor geometry to problem X,"* immediately ask these four questions in order:
+Whenever an author says *"apply arithmetic tensor geometry to problem X,"* ask these four questions in order:
 
-1. **Where do the parties sit?** Draw the finite point set \(S \subset \mathbb{R}^2\). Remember Ch. 3: collinear relays and interior points are **free** (`W` doesn't increase!), while bumping a point slightly off a line by height \(\eta\) buys independence at tiny cost `O(η)`.
-   - *Slice rank (CS 1):* Equilateral triangle \(\triangle_{ABC}\) of side `1` (`W = 3/2`).
-   - *Leopoldt (CS 3):* Bent `(n+2)`-point path with apex at height \(\eta = U^{-20}\) above `[0, 1]`.
-   - *abc (CS 4):* Flat trapezoid `A=(-1,0), L=(0,t), M=(ℓ,t), T=(ℓ+G,0)` so `W` stays almost `ℓ + G + 1`.
+1. **Where do the parties sit?** Draw \(S \subset \mathbb{R}^2\). Remember Ch. 3: collinear relays and interior points are **free** (`W` unchanged), while nudging a point off a line by height `η` buys independence for `O(η²)` extra width.
+   - *Slice rank (CS 1):* Equilateral triangle (`W = 3/2`).
+   - *Leopoldt (CS 3):* Bent `(n+2)`-point path (`η = U^{-20}` above `[0, 1]`).
+   - *abc (CS 4):* Flat trapezoid `A=(−1,0), L=(0,t), M=(ℓ,t), T=(ℓ+G,0)`.
 
-2. **What is the hidden target tensor \(\Delta\) vs. the cheap upper bound?** Every proof pits a **high-value shared label** (say a matrix product, a diagonal \(\Delta\), or a hidden-position selector `X_m`) against a **low-price covering** (little CW `U_d`, a sum of slice-rank-1 terms, or prime-tailored Witt probes). Check the *exact* exponent gap!
-   - *Classic trap:* Checking cut ranks instead of `W(S)` (remember `U_d` in Ch. 1!).
+2. **What is the hidden target vs. the cheap upper bound?** Pit a **high-value shared label** against a **low-price cover**, and check the *exact* exponent gap (never trust bare cut ranks—remember `U_d` in Ch. 1!).
 
-3. **Which two error regimes are fighting each other, and what caps `b`?** Write down `Y = Z + G + E` explicitly. Name the divisibility parameter `q` (prime modulus or `2^q`), the denominator cap `b` (and check whether Laurent truncation `Lem 16.2` is invoked instead of naive expansion!), and the real/archimedean tolerance `ε` (or `α = log₂(1 + 3ε)`).
-   - *If `b ≥ q`:* Stop reading—Chapter 4's impostor kills the bound!
+3. **Which two error regimes fight each other, and what caps `b`?** Identify `q`, denominator cap `b` (confirming `Lem 16.2` Laurent truncation instead of naive product rounding!), and real tolerance `ε`. If `b ≥ q`, stop reading—Ch. 4's `2×2` impostor destroys the bound!
 
-4. **One prime or all places—and which log base?** Does the proof route through `ATG Thm 1.1/16.4` (`log₂` **bits**, one transfer prime `2`) or through `Adelic Thm A.1` (`ln` **nats**, product formula over all `v` with `+\lambda/2` at infinity)? *Watch out for unit drift:* `abc/main.tex` literally mixes `ln` and `2^α` in `eq. prices:loss`!
+4. **One prime or all places—and which log base?** `ATG Thm 1.1/16.4` uses **`log₂` (bits)** and one auxiliary prime `2`; `Adelic Thm A.1` uses **`ln` (nats)** across all places with `+(λ/2)` at infinity. (*Watch for unit drift:* `abc/main.tex` mixes `ln` and `2^α` in `eq. prices:loss`!)
 :::
 
 ## The Explicitness Ladder
 
-Not every proof using ATG delivers the same kind of output. Here is how sharply the bounds degrade as you climb from pure algebra to effective Diophantine statements:
-
 | Rung | Mechanism | Typical Quantitative Output | Example in Part II |
 | --- | --- | --- | --- |
-| **1 · Exact algebraic** | Direct tensor layout + `ATG §8` (`Lem 16.2` unused) | Polynomial lower bound (e.g., `d^{1/2 - 9t/2}/27`) | Slice rank (CS 1) |
-| **2 · Single-cut / metric** | `CAT(0)` crossing + shared-label upper bound | Exact rational exponent (`9/4` vs `2`) | MM 9/4 tripod (CS 2) |
-| **3 · Effective local / scale count** | `Adelic Thm A.1` + placewise choice (uniform in `[K:ℚ]`) | Explicit multi-exponential count (e.g., `exp(exp(exp(10^{12}/η)))` dyadic scales) | *abc* `Theorem D` (CS 4) |
-| **4 · Ineffective polynomial / compactness** | `ATG Thm 1.1` + `Lem 16.2/16.3` + contradiction or Tychonoff | Ineffective constant or `2^{(log₂ H)^C}` | Leopoldt (CS 3), ERH (CS 5) |
-| **5 · External bridge / delegated** | Preprint delegates core arithmetic bound to another manuscript | Exact theorem imported via `[Est]` / `EffectiveVojta` | *abc* `Thm A`, Schanuel & Odd Zeta (CS 6) |
+| **1 · Exact algebraic** | Direct tensor layout + `ATG §8` (`Lem 16.2` unused) | Polynomial lower bound (e.g. `d^{1/2 − 9t/2}/27`) | Slice rank (CS 1) |
+| **2 · Single-cut / metric** | `CAT(0)` crossing + shared-label upper bound | Exact rational exponent (`9/4` vs. `2`) | MM 9/4 tripod (CS 2) |
+| **3 · Effective local / scale count** | `Adelic Thm A.1` + placewise choice (uniform in `[K:ℚ]`) | Explicit multi-exponential count (`exp(exp(exp(10^{12}/η)))`) | *abc* `Theorem D` (CS 4) |
+| **4 · Ineffective polynomial / compactness** | `ATG Thm 1.1` + `Lem 16.2/16.3` + contradiction/Tychonoff | Ineffective constant or `2^{(log₂ H)^C}` | Leopoldt (CS 3), ERH (CS 5) |
+| **5 · External bridge / delegated** | Preprint delegates core arithmetic bound externally | Imported theorem via `[Est]` / `EffectiveVojta` | *abc* `Thm A`, Schanuel & Odd Zeta (CS 6) |
 
-:::axisswap Comparing `openai/math`'s Real Dependency Graph Against Folklore
-Before reading the primary LaTeX files in `openai/math@25d68c071b48`, it would be natural to assume *every* Dec 2026 preprint directly calls `Adelic Thm A.1`. **That assumption is false!** Auditing the actual `.tex` citations reveals a crisp two-track architecture:
-
+:::axisswap Comparing `openai/math`'s Real Citation Spine Against Folklore
+Auditing the actual `.tex` citations reveals a crisp three-track architecture:
 - **Direct callers of `ATG`:** `leopoldt/main.tex` invokes `ATG Thm 1.1` (planar) directly.
-- **Direct callers of `Adelic Thm A.1`:** `abc/main.tex` (`prices:input`) and `erh/main.tex` (`[ACH] Thm A.1(1)–(3)` upgraded in ERH `Thm 4.2`).
-- **Routed through an external bridge paper:** **Neither** `schanuel/main.tex` **nor** `oddzeta/main.tex` cites `Euclidean`, `ATG`, or `Adelic` directly! Both route *all* tensor/adelic machinery through an external preprint titled *Monodromy and algebraic relations among periods* (`[Est]` / `[Estimates]`). And `abc/main.tex` delegates its headline explicit bound **`Theorem A`** to `EffectiveVojta`!
-
-Always check the **citation spine**, never the press release.
+- **Direct callers of `Adelic Thm A.1`:** `abc/main.tex` (`prices:input`) and `erh/main.tex` (`[ACH] Thm A.1(1)–(3)`, upgraded via `ERH Thm 4.2`).
+- **Routed through an external bridge paper:** **Neither** `schanuel/main.tex` **nor** `oddzeta/main.tex` cites `Euclidean`, `ATG`, or `Adelic` directly! Both route *all* tensor/adelic machinery through *Monodromy and algebraic relations among periods* (`[Est]` / `[Estimates]`). And `abc/main.tex` delegates headline **`Theorem A`** to `EffectiveVojta`!
 :::
 
-:::exercise Break-This: Spot the Bug in Three Adversarial Diagnostics (`[[C28]]`)
-Imagine a colleague hands you three short lemmas claiming to apply Part I. Identify the **exact hypothesis violated** and the **exact numerical failure** in each (all three are executable inside [[C28]]):
+## Exercises
 
-1. **Lemma X ("Manhattan Spectral Flats"):** *"The unit ball of `ℓ^∞` on `ℝ²` supports an exact dual crossing inequality `‖tf + ug‖_*² + ‖tf − ug‖_*² ≤ 2(t² + u²)`."*
-2. **Lemma Y ("Quick Rounding"):** *"Given a product of `d` factors rounded to `s` binary digits, truncate directly at precision `b = 100` against congruence `q = 10` (`ε = 0`) and apply ATG Theorem 2.1 to get a strong rank bound on `I₆`."*
-3. **Lemma Z ("Cleaner Adelic Comparison"):** *"In Adelic Theorem A.1, we can simplify the archimedean term by dropping the ugly `+(λ/2) ln q` shift and keeping `soft_{W(S)}` uniformly at all places, finite and infinite."*
+:::exercise Exercise 7.1 · Instructive: Fill Out the 4-Question Card for Matrix Multiplication!
+Before opening CS 2, apply the 4-Question Encoding Checklist to the ordinary `n × n` matrix multiplication tensor `T_n = ∑_{i,j,k=1}^n e_{ij} ⊗ e_{jk} ⊗ e_{ki}` over `ℂ` (assuming a rank-`r` decomposition `T_n ≤ Δ_{ABC}(r)`):
+1. Placement: equilateral triangle of side `1` in `ℝ²`.
+2. Compute `P(T_n)` (three wires) and `P(Δ_{ABC}(r))` (one 3-way shared label).
+3. Error regime and log base?
+4. What lower bound on `r` (hence on `ω`) do you get—and why does `ℝ²` hit a wall at `2`?
 
 :::hint
-Use the dual norm of `ℓ^∞` (`ℓ¹`) with `f=(1,0), g=(0,1)` for X; plug `r=6, q=10, b=100, ε=0` into `ATG Thm 2.1` for Y; test `Δ_S(8)` with `λ = 2` for Z.
+Each index `i`, `j`, `k` connects exactly **two** vertices, so `T_n = E_{AB}(n) ⊗ E_{BC}(n) ⊗ E_{CA}(n)`.
 :::
 
 :::solution
-1. **Lemma X breaks at `8 > 4`:** The dual norm of `ℓ^∞` is `ℓ¹`. For `f=(1,0), g=(0,1), t=u=1`, `‖f+g‖₁² + ‖f−g‖₁² = 2² + 2² = 8`, exceeding `2(1+1) = 4`. Any norm other than `ℓ²` violates Chapter 2's crossing law!
-2. **Lemma Y collapses to `0.545` (trivial `< 1`):** `6 · 10 / (10 + 100) = 60/110 ≈ 0.5455`. When `b ≥ q` (for instance `b = ds > q` from naive expanded rounding without Lemma 16.2!), the single-cut bound collapses below `1` (and for `I₂`, the rank-1 impostor slips right in).
-3. **Lemma Z fails at `−2.079 < 0`:** On `Δ_S(8)` with `λ = 2`, finite norm entries are all `1` (`0` contribution), while `F_∞(Δ_S(8)) = √8` contributes `2 ln √8 = ln 8 ≈ 2.079` nats. Dropping `+λ/2` turns an exact equality `0 = 0` into the false inequality `−2.079 ≥ 0`!
+1. Side lengths `1, 1, 1` → `W(△) = 3/2`.
+2. `P(T_n) = (1 + 1 + 1) log₂ n = 3 log₂ n`; `P(Δ_{ABC}(r)) = (3/2) log₂ r`.
+3. Exact algebraic (`G = E = 0`, `b = 0`), `log₂` bits.
+4. Monotonicity gives `3 log₂ n ≤ (3/2) log₂ r` → `log₂ r ≥ 2 log₂ n` → `r ≥ n²` (`ω ≥ 2`)! Because *every* Euclidean triangle has `perim / W = 2`, no flat configuration in `ℝ²` can beat `2`—setting up Case Study 2's CAT(0) tripod!
+:::
+:::
+
+:::exercise Exercise 7.2 · Break-This: Spot the Bug in Three Adversarial Diagnostics (`[[C28]]`)
+Identify the **exact hypothesis violated** and **exact numerical failure** in each (all three run inside [[C28]]):
+
+1. **Lemma X ("Chebyshev Spectral Flats"):** *"The unit ball of `ℓ^∞` on `ℝ²` supports the dual crossing inequality `‖tf + ug‖_*² + ‖tf − ug‖_*² ≤ 2(t² + u²)`."*
+2. **Lemma Y ("Quick Rounding"):** *"Given a product of `d` factors rounded to `s` binary digits, truncate directly at precision `b = 100` against congruence `q = 10` (`ε = 0`) and apply ATG Theorem 2.1 to lower-bound `rank(Z)` on `I₆`."*
+3. **Lemma Z ("Cleaner Adelic Comparison"):** *"In Adelic Theorem A.1, drop `+(λ/2) ln q` at infinity and keep `soft_{W(S)}` uniformly at all places."*
+
+:::hint
+Dual norm of `ℓ^∞` is `ℓ¹`; plug `r=6, q=10, b=100, ε=0` into `ATG Thm 2.1`; test `Δ_S(8)` at `λ = 2`.
+:::
+
+:::solution
+1. **Lemma X breaks at `8 > 4`:** The dual norm of `ℓ^∞` is `ℓ¹`. For `f=(1,0), g=(0,1), t=u=1`, `‖f+g‖₁² + ‖f−g‖₁² = 2² + 2² = 8 > 4`.
+2. **Lemma Y collapses to `0.545`:** `6 · 10 / (10 + 100) = 60/110 ≈ 0.5455`, which fails to force even **`R ≥ 2`** (its ceiling is just `1`—no better than ruling out `Z = 0`!). When `b ≥ q` (e.g., `b = ds` from naive rounding without `Lem 16.2`), the bound loses all nontrivial rank power.
+3. **Lemma Z fails at `−2.079 < 0`:** On `Δ_S(8)` with `λ = 2`, finite terms give `0`, while `F_∞(Δ_S(8)) = √8` contributes `−2 ln √8 = −ln 8 ≈ −2.079` nats `< 0`!
+:::
+:::
+
+:::exercise Exercise 7.3 · Creative: Design an Audit Protocol for a *Brand-New* Preprint
+Suppose tomorrow a new 90-page preprint appears titled *"Twin Primes via Arithmetic Tensor Geometry."* Write a 4-point **first-30-minutes triage protocol** using Part I to distinguish a genuinely self-contained argument from a glossy wrapper or fragile parameter mismatch—before reading page 10!
+
+:::hint
+Check (1) citation spine, (2) log bases & constants, (3) `b` vs. `q` / rounding step, and (4) smallest non-trivial toy (`d = 2` or `3`)!
+:::
+
+:::solution
+1. **Citation spine:** `grep` for `Thm 1.1`, `Thm 8.1`, `Thm 16.4`, `Thm 16.5`, `Thm A.1`, or external `[Est]`-style bridges. Which of the **4 Unverified Walls** (or external papers) does it actually inherit?
+2. **Units & constants:** Check whether it uses `log₂` (bits) or `ln` (nats)—and verify mixed formulas (`ln` next to `2^α`!), plus whether `W(S)` uses `/2` (Cauchy here) or `/π` (standard convex geometry).
+3. **Precision / impostor test:** Find where parameters are rounded (`Lem 16.2`?) or where `b` meets `q`. Does naive rounding sneak in, or is `b/q → 0` explicitly proved?
+4. **Minimal toy check:** Shrink every parameter to `d = 2`, `q = 2`, `m = 1` and verify the core algebraic identity (masking rank, crossing, telescoping split, or `λ/2` term) directly by hand or in 10 lines of code—if a single `2×2` example breaks, stop reading!
 :::
 :::
 
 :::limit Conceptual Limit: The Four Unverified Walls
-Even after passing all 28 executable checks ([[C1]]–[[C28]]) in this book, four major load-bearing constructions inside `openai/math@25d68c071b48` remain **unverified** by both this repository and `perelmanai/atg`:
-
-1. **Wall 1 · Expander & port-graph degree refresh (`Euclidean §11 & §13.4`):** Maintaining uniform Poincaré constant `γ` across iterative 6-party motif compressions (and infinite-dim Hilbert flats remain unformalized per `379.md:17`).
-2. **Wall 2 · Modular spectral flats & diagonalisation (`ATG Part III, §§9–15, Thm 5.8`):** Repairing carry-boundary columns without blowing up denominators (bypassed in Lean via `Grid.lean`).
-3. **Wall 3 · Adelic mixed-product gradient & compactness (`Adelic §§A7–A8`):** Joint law extraction across all places + Hodge comparison (`382.md:24` notes unformalized).
-4. **Wall 4 · Simultaneous global law on `ℚ̄` (`Simultaneous §2, Thm 1.3`):** Closing uncountably many constraints across all real `λ > 0` and finite placements in `ℝ²` via Prokhorov compactness.
+Even after passing all 28 executable checks ([[C1]]–[[C28]]), four major constructions in `openai/math@25d68c071b48` remain **unverified** by both this repository and `perelmanai/atg`:
+1. **Wall 1 · Expander & port-graph degree refresh (`Euclidean §11 & §13.4`)** (Hilbert flats unformalized per `379.md:17`).
+2. **Wall 2 · Modular spectral flats & diagonalisation (`ATG Part III, §§9–15, Thm 5.8`)** (bypassed in Lean via `Grid.lean`).
+3. **Wall 3 · Adelic mixed-product gradient & compactness (`Adelic §§A7–A8`)** (unformalized per `382.md:24`).
+4. **Wall 4 · Simultaneous global law on `ℚ̄` (`Simultaneous §2, Thm 1.3`)** (Prokhorov closure over real `λ > 0`).
 :::
 
 :::source In `openai/math@25d68c071b48`
-- **Executable adversarial suite:** [[C28]] checks all three broken lemmas above in `checks/checks.mjs`.
-- **Lean reality audit:** See the **Proof Map & Audit** tab for line-cited notes on `Spec.lean:10` (*"Theorem 6.4"*), `Price.lean:69-80` (`TP L 0 0`), `379.md:17`, and `382.md:24`.
-- **Ready for Part II?** Next we put every tool from Chapters 1–7 to work on six concrete proofs, starting small and honest (**Slice Rank** and **MM 9/4**) before opening the four headline December 2026 preprints.
+- **Adversarial suite:** [[C28]] executes all three broken lemmas above in `checks/checks.mjs`.
+- **Lean reality audit:** See the **Proof Map** tab for `Spec.lean:10` (*"Theorem 6.4"*), `Price.lean:69-80` (`TP L 0 0`), `379.md:17`, and `382.md:24`.
 :::
