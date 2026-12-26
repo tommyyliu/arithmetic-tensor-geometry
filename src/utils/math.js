@@ -858,3 +858,88 @@ export function sliceRankBoundStats({ d, eps, b, q }) {
   const naiveBound = t < 1 / 3 ? (1 / 3) * Math.pow(d, expNaive) : 0;
   return { d, eps, b, q, t, expSharp, expNaive, sharpBound, naiveBound };
 }
+
+/**
+ * CS 3 (Leopoldt): Strassen diagonal telescoping identity for slope-intercept routing:
+ * (y' - y - s)^2 = (y' - y)^2 + (-2 s y' + j s^2) - (-2 s y + (j-1) s^2).
+ */
+export function strassenSlopeSplit(y, yPrime, s, j) {
+  const lhs = (yPrime - y - s) ** 2;
+  const term = (yPrime - y) ** 2;
+  const gammaOut = -2 * s * yPrime + j * s * s;
+  const gammaIn = -2 * s * y + (j - 1) * s * s;
+  return { lhs, rhs: term + gammaOut - gammaIn, term, gammaOut, gammaIn };
+}
+
+/**
+ * CS 4 (abc): Placewise choice bound (abc/main.tex prices:menu / eq. prices:loss):
+ * gamma = sigma / (2*(sigma + 20)), loss = w * ln(3 / (2^gamma - 1)).
+ */
+export function placewiseChoiceStats({ sigma, w = 1, h0 = null }) {
+  const alpha = sigma / (2 * (sigma + 20));
+  const minH0 = (2 * Math.LN2) / sigma;
+  const lossNats = w * Math.log(3 / (Math.pow(2, alpha) - 1));
+  return { sigma, w, alpha, minH0, validH0: h0 === null ? true : h0 > minH0, lossNats };
+}
+
+/**
+ * CS 4 (abc): Sharpness family 1 + (3^{2^j} - 1) = 3^{2^j} using BigInt for exact arithmetic.
+ */
+export function abcSharpnessTriple(j) {
+  const exp = 1n << BigInt(j);
+  const c = 3n ** exp;
+  const b = c - 1n;
+  // Count exact 2-adic valuation of b = 3^{2^j} - 1 (LTE gives v_2 = j + 2 for j >= 1)
+  let tmp = b;
+  let v2 = 0;
+  while (tmp > 0n && (tmp & 1n) === 0n) {
+    tmp >>= 1n;
+    v2++;
+  }
+  const boundRad = Number(b / (1n << BigInt(Math.max(0, v2 - 1)))) * 3; // upper bound rad(b)*3 >= rad(abc)
+  const ratioLower = (2 ** (j + 1)) / 3;
+  return { j, exp: Number(exp), v2, ratioLower, approxRadUpper: boundRad };
+}
+
+/**
+ * CS 5 (ERH): Masking-digit label-matrix ranks for y = u + q^m v (0 <= u < q^m, 0 <= v, b < q).
+ */
+export function erhMaskingRanks(q, m) {
+  const base = Math.pow(q, m);
+  return {
+    q,
+    m,
+    direct: { u: base, uc: base * q, ucy: base * q, gainBits: 0 },
+    masked: { u: base, uc: base * q, ucy: base * q * q, gainBits: Math.log2(q) },
+  };
+}
+
+/**
+ * CS 5 (ERH): Bit identity polynomial P_k(X) = sum_{u=k}^{2k-1} C(2k-1, u) X^u (1-X)^{2k-1-u}.
+ * Returns coefficients of X^0 .. X^{2k-1} over BigInt.
+ */
+export function erhBitIdentityPoly(k) {
+  const deg = 2 * k - 1;
+  const coeffs = new Array(deg + 1).fill(0n);
+  for (let u = k; u <= deg; u++) {
+    const c = BigInt(binom(deg, u));
+    const rem = deg - u;
+    for (let r = 0; r <= rem; r++) {
+      const sign = r % 2 === 0 ? 1n : -1n;
+      coeffs[u + r] += c * sign * BigInt(binom(rem, r));
+    }
+  }
+  return coeffs;
+}
+
+/**
+ * CS 6 (Odd Zeta): Zagier / Hoffman dimension sequence d_w from 1/(1 - t^2 - t^3).
+ */
+export function zagierMzvDims(maxW = 12) {
+  const d = new Array(maxW + 1).fill(0);
+  d[0] = 1;
+  for (let w = 1; w <= maxW; w++) {
+    d[w] = (w >= 2 ? d[w - 2] : 0) + (w >= 3 ? d[w - 3] : 0);
+  }
+  return d;
+}

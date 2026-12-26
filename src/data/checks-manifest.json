@@ -1,8 +1,8 @@
 {
   "sourceRepo": "openai/math",
   "sourceCommit": "25d68c071b48",
-  "totalChecks": 23,
-  "passedChecks": 23,
+  "totalChecks": 28,
+  "passedChecks": 28,
   "checks": [
     {
       "id": "C1",
@@ -41,7 +41,7 @@
           "angularW": 2.938926
         }
       ],
-      "durationMs": 29.89
+      "durationMs": 18.8
     },
     {
       "id": "C2",
@@ -76,7 +76,7 @@
           "cwUpper": 7.662845969943983
         }
       },
-      "durationMs": 4.87
+      "durationMs": 3.92
     },
     {
       "id": "C3",
@@ -91,7 +91,7 @@
       "metrics": {
         "smAt1e4": 4.7
       },
-      "durationMs": 1.43
+      "durationMs": 0.77
     },
     {
       "id": "C4",
@@ -110,7 +110,7 @@
         "cutIntegral": 8.174925682500678,
         "excess": 2.174925682500678
       },
-      "durationMs": 1.13
+      "durationMs": 1.3
     },
     {
       "id": "C5",
@@ -128,7 +128,7 @@
         "v2": 1.7763568394002505e-15,
         "v3": 0.30826032108039225
       },
-      "durationMs": 2.48
+      "durationMs": 2.01
     },
     {
       "id": "C6",
@@ -146,7 +146,7 @@
         "detB": 0.95,
         "upperD": 1.128897
       },
-      "durationMs": 0.57
+      "durationMs": 0.72
     },
     {
       "id": "C7",
@@ -172,7 +172,7 @@
           "entropyBits": 0.8719556794561634
         }
       },
-      "durationMs": 0.19
+      "durationMs": 0.22
     },
     {
       "id": "C8",
@@ -187,7 +187,7 @@
       "metrics": {
         "exteriorDim": 16
       },
-      "durationMs": 7.84
+      "durationMs": 7.39
     },
     {
       "id": "C9",
@@ -212,7 +212,7 @@
         },
         "scrambledFrobSq": 816
       },
-      "durationMs": 2.73
+      "durationMs": 1.37
     },
     {
       "id": "C10",
@@ -230,7 +230,7 @@
         "l1LHS": 1,
         "l1RHS": 0
       },
-      "durationMs": 0.36
+      "durationMs": 0.37
     },
     {
       "id": "C11",
@@ -258,7 +258,7 @@
           "criticalG": 0.2581988897471611
         }
       },
-      "durationMs": 0.25
+      "durationMs": 0.24
     },
     {
       "id": "C12",
@@ -278,7 +278,7 @@
         ],
         "recoveredSize": 30
       },
-      "durationMs": 0.87
+      "durationMs": 0.64
     },
     {
       "id": "C13",
@@ -295,7 +295,7 @@
         "sqW": 2,
         "sqSteiner": 2.732050807568877
       },
-      "durationMs": 33.18
+      "durationMs": 22.58
     },
     {
       "id": "C14",
@@ -312,7 +312,7 @@
         "H": 400,
         "log2DoverSqrtH": 2.4219380844856575
       },
-      "durationMs": 7.49
+      "durationMs": 6.46
     },
     {
       "id": "C15",
@@ -360,7 +360,7 @@
           "coveringUpper": 0.3536
         }
       ],
-      "durationMs": 0.35
+      "durationMs": 0.15
     },
     {
       "id": "C17",
@@ -376,7 +376,7 @@
         "euclideanRatio": 2,
         "tripodOmega": 2.25
       },
-      "durationMs": 0.43
+      "durationMs": 0.52
     },
     {
       "id": "C18",
@@ -392,7 +392,7 @@
         "k": 2,
         "avgSurvivalProb": 0.25
       },
-      "durationMs": 0.6
+      "durationMs": 0.97
     },
     {
       "id": "C19",
@@ -417,7 +417,7 @@
           "cutBound": 0.9994949442079168
         }
       },
-      "durationMs": 0.34
+      "durationMs": 0.42
     },
     {
       "id": "C20",
@@ -475,7 +475,7 @@
           }
         ]
       },
-      "durationMs": 3.75
+      "durationMs": 3.92
     },
     {
       "id": "C21",
@@ -491,7 +491,7 @@
         "expectedDiag": 8,
         "edgeCount": 27
       },
-      "durationMs": 1.14
+      "durationMs": 1.24
     },
     {
       "id": "C22",
@@ -510,7 +510,7 @@
         "tailError": 0.125,
         "traceVal": 384
       },
-      "durationMs": 0.5
+      "durationMs": 0.56
     },
     {
       "id": "C23",
@@ -546,7 +546,197 @@
           "naiveBound": 4.918829810670406
         }
       },
-      "durationMs": 0.46
+      "durationMs": 0.44
+    },
+    {
+      "id": "C24",
+      "title": "Leopoldt Strassen slope-split & naive truncation det = −1 counterexample",
+      "paper": "Leopoldt (Dec 8)",
+      "theoremRef": "leopoldt/main.tex:2471, 2897–2903",
+      "claim": "Diagonal conjugation splits (y′−y−s)² = (y′−y)² + (−2sy′+js²) − (−2sy+(j−1)s²) so the telescoping factors cancel while isolating (1,1) at x=0; entrywise rounding of (1/32)[[25,35],[35,49]] jumps from rank 1 to det = −1.",
+      "formula": "(y'-y-s)^2 = (y'-y)^2 + (-2sy'+js^2) - (-2sy+(j-1)s^2)",
+      "codeSummary": "Checks exact telescoping cancellation across a 3-station chain and confirms floor((1/32)·[[25,35],[35,49]]) = [[0,1],[1,1]] with det = −1.",
+      "passed": true,
+      "summary": "3-station Strassen split telescopes exactly (residual 16); floor((1/32)·[[25,35],[35,49]]) = [[0,1],[1,1]] with det = −1.",
+      "metrics": {
+        "sumLhs": 54,
+        "sumTerm": 38,
+        "endDiff": 16,
+        "floored": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "detFloored": -1
+      },
+      "durationMs": 1.42
+    },
+    {
+      "id": "C25",
+      "title": "abc sharpness family, placewise choice & m² → 2m error grouping",
+      "paper": "abc (Dec 11)",
+      "theoremRef": "abc/main.tex:3661–3675 (prices:menu / prices:loss)",
+      "claim": "1 + (3^{2^j} − 1) = 3^{2^j} gives v₂ = j+2 and c/rad(abc) ≥ 2^{j+1}/3; quadratic-weight copy isolates (x−y)² = 0; placewise loss w·ln(3/(2^α−1)) is positive and decreasing in σ; error grouping shrinks m² pairs to 2m.",
+      "formula": "H(X) \\le \\max_v H(Y_v) + w\\ln\\frac{3}{2^\\alpha - 1},\\qquad \\alpha = \\frac{\\sigma}{2(\\sigma+20)}",
+      "codeSummary": "Checks exact BigInt v₂(3^{2^j}−1) = j+2 for j=1..5, placewiseChoiceStats monotonicity, quadratic copy identity, and m=4 grouping.",
+      "passed": true,
+      "summary": "LTE verified v₂ = j+2 for j=1..5 (c/rad ≥ 21.333 at j=5); placewise loss drops 10.39 → 6.40 nats (σ=1→10, w=2).",
+      "metrics": {
+        "triples": [
+          {
+            "j": 1,
+            "exp": 2,
+            "v2": 3,
+            "ratioLower": 1.333
+          },
+          {
+            "j": 2,
+            "exp": 4,
+            "v2": 4,
+            "ratioLower": 2.667
+          },
+          {
+            "j": 3,
+            "exp": 8,
+            "v2": 5,
+            "ratioLower": 5.333
+          },
+          {
+            "j": 4,
+            "exp": 16,
+            "v2": 6,
+            "ratioLower": 10.667
+          },
+          {
+            "j": 5,
+            "exp": 32,
+            "v2": 7,
+            "ratioLower": 21.333
+          }
+        ],
+        "pLow": {
+          "sigma": 1,
+          "w": 2,
+          "alpha": 0.023809523809523808,
+          "minH0": 1.3862943611198906,
+          "validH0": true,
+          "lossNats": 10.389063453680912
+        },
+        "pHigh": {
+          "sigma": 10,
+          "w": 2,
+          "alpha": 0.16666666666666666,
+          "minH0": 0.13862943611198905,
+          "validH0": true,
+          "lossNats": 6.397132790771629
+        }
+      },
+      "durationMs": 0.55
+    },
+    {
+      "id": "C26",
+      "title": "ERH masking-digit rank jump, bit identity P_k(X) & Δ integral",
+      "paper": "ERH (Dec 11)",
+      "theoremRef": "erh/main.tex:2996, 7020–7024 (Thm 5.5, Thm 5.6)",
+      "claim": "Masking c = (v−b) mod q lifts (u,c)|y rank from q^{m+1} to q^{m+2}; P_k(X) = ∑_{u=k}^{2k-1} C(2k−1,u)X^u(1−X)^{2k−1−u} satisfies P_k ≡ 0 mod X^k and P_k(1−X) = 1−P_k(X); Δ = (1/2)∫_2^3 dt/(1+t²)^{3/2} = (3/√10 − 2/√5)/2.",
+      "formula": "P_k(X) = \\sum_{u=k}^{2k-1}\\binom{2k-1}{u}X^u(1-X)^{2k-1-u},\\quad \\Delta = \\tfrac{1}{2}\\left(\\tfrac{3}{\\sqrt{10}} - \\tfrac{2}{\\sqrt{5}}\\right)",
+      "codeSummary": "Verifies masking rank ratios for q=2,3, Frobenius congruence mod q, exact BigInt polynomial identity P_k(X) for k=2,3, and Simpson quadrature for Δ.",
+      "passed": true,
+      "summary": "Masking gains log₂(q) bits; P₂(X)=3X²−2X³, P₃(X)=10X³−15X⁴+6X⁵ exact; Δ = 0.02712805 (Simpson diff < 1e-10).",
+      "metrics": {
+        "P2": [
+          0,
+          0,
+          3,
+          -2
+        ],
+        "P3": [
+          0,
+          0,
+          0,
+          10,
+          -15,
+          6
+        ],
+        "exactDelta": 0.027128053525298956,
+        "simpson": 0.027128053525701894
+      },
+      "durationMs": 0.77
+    },
+    {
+      "id": "C27",
+      "title": "Odd Zeta Zagier/Hoffman dimensions & Schanuel contact codimension",
+      "paper": "Odd Zeta & Schanuel (Dec 11)",
+      "theoremRef": "oddzeta/main.tex:92 & schanuel/main.tex:1736–1739",
+      "claim": "Generating series 1/(1−t²−t³) gives Padovan dimensions d_w = [1,0,1,1,1,2,2,3,4,5,7,9,12] for w=0..12; Schanuel’s contact sum satisfies ∑_{j=1}^n j^{h−1} / C(d+h,h) ≤ h! L^h for n = Ld.",
+      "formula": "\\sum_{w\\ge 0} d_w t^w = \\frac{1}{1-t^2-t^3},\\qquad \\frac{\\sum_{j=1}^{Ld} j^{h-1}}{\\binom{d+h}{h}} \\le h!\\,L^h",
+      "codeSummary": "Verifies Zagier/Hoffman dimensions for w=0..12 and tests Schanuel’s exact discrete contact bound across (L,d,h) triples.",
+      "passed": true,
+      "summary": "d_0..d_12 = [1,0,1,1,1,2,2,3,4,5,7,9,12]; Schanuel contact loss stays strictly below h!L^h (e.g. L=3,d=10,h=3: 33.0594 ≤ 162).",
+      "metrics": {
+        "dims": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          4,
+          5,
+          7,
+          9,
+          12
+        ],
+        "stats": [
+          {
+            "L": 2,
+            "d": 8,
+            "h": 2,
+            "exactRatio": 3.0222,
+            "upper": 8
+          },
+          {
+            "L": 3,
+            "d": 10,
+            "h": 3,
+            "exactRatio": 33.0594,
+            "upper": 162
+          },
+          {
+            "L": 4,
+            "d": 6,
+            "h": 2,
+            "exactRatio": 10.7143,
+            "upper": 32
+          }
+        ]
+      },
+      "durationMs": 0.35
+    },
+    {
+      "id": "C28",
+      "title": "Ch. 7 adversarial diagnostics: ℓ^∞ violation, ds > q overflow & missing λ/2",
+      "paper": "Synthesis / Ch. 7",
+      "theoremRef": "Break-this tests (diagnostic)",
+      "claim": "Three canonical failure modes break the theory if misused: (1) rotated ℓ^∞ violates the dual parallelogram law (8 > 4); (2) naive rounding with ds > q destroys the Banaszczyk/trace congruence gap; (3) dropping +λ/2 at ∞ makes Adelic Thm A.1 false on Δ_S(q).",
+      "formula": "8 > 4\\ (\\ell^\\infty),\\qquad b \\ge q \\Rightarrow \\text{gap} \\le 0,\\qquad \\tfrac{\\lambda}{2}\\ln q > 0",
+      "codeSummary": "Runs all three explicit counterexamples showing exact numerical failure of each dropped hypothesis.",
+      "passed": true,
+      "summary": "All 3 adversarial tests break as predicted: ℓ^∞ gives 8 > 4; cut bound collapses to 0.55 at b=100; omitting λ/2 yields -2.079 < 0 on Δ_S(8).",
+      "metrics": {
+        "lhsInf": 8,
+        "rhsInf": 4,
+        "brokenCut": 2.723085116826762,
+        "withoutShift": -2.079441541679836
+      },
+      "durationMs": 0.14
     }
   ]
 }
