@@ -1,90 +1,122 @@
 # Case Study 6: Schanuel & Odd Zeta — The `[Est]` Bridge Discovery
 
-If you read only the summaries of December 2026's transcendence announcements, it is easy to imagine that `schanuel/main.tex` and `oddzeta/main.tex` directly plug numbers into `Adelic Thm A.1` or `ATG Thm 16.4`.
+If you read only the summaries of December 2026's transcendence announcements, it is natural to assume `schanuel/main.tex` and `oddzeta/main.tex` plug directly into `Adelic Thm A.1` or `ATG Thm 16.4`.
 
 **Auditing the actual LaTeX citations overturns that assumption.**
 **Neither** `schanuel/main.tex` **nor** `oddzeta/main.tex` directly cites `Euclidean`, `ATG`, or `Adelic Thm A.1`! Both route **every** arithmetic and tensor bound through a **separate bridge paper** titled *Monodromy and algebraic relations among periods* (cited as **`[Est]`** in Schanuel and **`[Estimates]`** in Odd Zeta).
 
-Think of this final case study as an **architectural X-ray**: it separates what is *actually* inside those two manuscripts (filtrations, contact codimensions, motivic realizations, Galois density) from what sits behind the `[Est]` / `[Estimates]` bridge.
+Think of this final case study as an **architectural X-ray**, separating the geometry inside those manuscripts from what sits behind `[Est]` / `[Estimates]`.
 
 ## Part A: Schanuel's Conjecture (`schanuel/main.tex`, Dec 11)
 
-| Axis | Answer for Schanuel |
-| --- | --- |
-| **Bridge dependency** | Calls **`[Est, Cor 7.2]`** (*Fixed line test*) and **`[Est, Prop 7.1]`** (`Thm 5.5 + 5.2`). **No direct citation** of `ATG` or `Adelic`. |
-| **Lean status** | `Schanuel Proof.lean` exists (partial — delegates core bounds to `TransferLaws` / `RobustPrice`). |
-| **Core tension inside paper** | Pits a **uniform contact codimension lower bound** (`Lem 5.1–5.2`, `§7`) against **`[Est, Prop 7.1]`'s upper bound**. |
+:::principle Problem & Symbol Decoder (`schanuel/main.tex:155–161`)
+- **Statement of Schanuel's conjecture:** For any `z_1, …, z_m ∈ ℂ`,
+  \[
+  \operatorname{trdeg}_{\mathbb{Q}} \mathbb{Q}(z_1, \dots, z_m, e^{z_1}, \dots, e^{z_m}) \;\ge\; \operatorname{rk}_{\mathbb{Q}}(z_1, \dots, z_m).
+  \]
+  (Example: if `z_1, …, z_m` are `ℚ`-linearly independent, at least `m` of the `2m` numbers `z_i, e^{z_i}` are algebraically independent—implying Lindemann–Weierstrass and algebraic independence of `e` and `π` via `z = (1, iπ)`!)
+- **Inside the paper (plain-English gloss):**
+  - `A_d` and `A_d^{𝒯}`: degree-`d` polynomial spaces in the ambient period algebra (`n = Ld` total dimension, with integer multiplicity parameter `L`).
+  - `h(F'_p) / q`: the normalized **contact order** (order of vanishing of a filtration element along a period leaf, divided by precision `q`).
+  - `η_0 ∈ (0, 1)`: a fixed gap parameter coming from `[Est, Prop 7.1]`; `h ≥ 1`: jet/filtration order; `C_1`: a fixed structural constant independent of `d`.
+  - **Bridge calls:** **`[Est, Cor 7.2]`** (*Fixed line test*) and **`[Est, Prop 7.1]`** (`Thm 5.5 + 5.2`). **Lean:** `Schanuel Proof.lean` exists (partial — delegates core bounds to `TransferLaws` / `RobustPrice`).
+:::
 
-:::principle Constant Endpoints vs. Moving Endpoints in `schanuel`
-`schanuel/main.tex` splits cleanly into two geometric regimes:
+### Constant Endpoints vs. Moving Endpoints
 
-1. **Constant algebraic endpoints:** When the period endpoints are fixed algebraic numbers, the proof invokes **`[Est, Cor 7.2]`** (the *Fixed line test*) directly—no new filtration surgery required.
-2. **Moving endpoints (`y_1` transcendental):** Build an algebraic ambient filtration on \(U = A_d \oplus A_d^{\mathcal{T}}\) of total dimension \(n = Ld\), **swap `ρ(c)^{-1} F → ρ(σ)^{-1} F` before intersecting**, and compare two opposing bounds on the contact order `h(F'_p) / q`:
-   - **Lower bound (inside `schanuel/main.tex:1736–1739`):**
+1. **Constant algebraic endpoints:** Invoke **`[Est, Cor 7.2]`** (*Fixed line test*) directly—no filtration swap needed.
+2. **Moving endpoints (`y_1` transcendental):** Build an ambient filtration on `U = A_d ⊕ A_d^{𝒯}` (`dim = n = Ld`), **swap monodromy actions `ρ(c)^{-1} F → ρ(σ)^{-1} F` before intersecting** (moving the filtration from a generic loop `c` to a comparison path `σ`), and pit two opposing bounds on `h(F'_p) / q` against each other:
+   - **Lower bound (inside `schanuel/main.tex:1736–1739`, checked in [[C27]]):**
      \[
      \frac{h(F'_p)}{q} \;\ge\; n - \frac{C_1 \sum_{j=1}^n j^{h-1}}{\binom{d+h}{h}} \;\ge\; Ld - C_1\,h!\,L^h.
      \]
-     Why? Because \(\sum_{j=1}^n j^{h-1} \le n^h = L^h d^h\) and \(\binom{d+h}{h} \ge d^h / h!\), so their quotient is at most `h! L^h` (verified numerically in [[C27]]: at `L = 3, d = 10, h = 3`, `∑ j² / C(13, 3) = 9455 / 286 ≈ 33.059 ≤ 6·27 = 162`).
+     Because `∑_{j=1}^n j^{h-1} ≤ n^h = L^h d^h` and `C(d+h, h) ≥ d^h / h!`, their ratio is bounded by **`h! L^h`**, completely **independent of `d`**! (At `L=3, d=10, h=3`: `9455/286 ≈ 33.059 ≤ 162`.)
    - **Upper bound (imported from `[Est, Prop 7.1]` as `Prop 6.1`):**
      \[
      \frac{h(F'_p)}{q} \;\le\; \frac{3 - \eta_0}{\eta_0}\,d.
      \]
-   Notice the **scaling separation in `d`!** Both sides scale **linearly in `d`** (`Ld` vs. `((3−η₀)/η₀)·d`), while the contact loss `C_1 h! L^h` is **independent of `d`**! Picking `L > (3−η₀)/η₀` first and then sending `d → ∞` forces a clean contradiction!
-:::
+   **Scaling separation:** Fix `L > (3 − η_0) / η_0` first, then send `d → ∞`: the linear term `Ld` beats `((3−η_0)/η_0) d` while the constant loss `C_1 h! L^h` falls behind!
 
 ## Part B: Algebraic Independence of `π` and Odd Zeta Values (`oddzeta/main.tex`, Dec 11)
 
-| Axis | Answer for Odd Zeta |
-| --- | --- |
-| **Bridge dependency** | **Zero** jet-order computation inside the paper—all tensor/adelic machinery is black-boxed inside **`[Estimates, Thm 7.3]`** (*orbit bound*). |
-| **Geometric realization** | Smooth affine model of \(V_N = W_{2N}\mathcal{O}(\Pi(-1_1, +1_0)) \oplus \mathbb{Q}(1)\) via Beilinson relative cohomology + suspension **`u_i v_i = f_i`**. |
-| **Arithmetic engine** | `2`-adic Galois density `D = H_{N, ℚ₂}` via **Rost–Voevodsky**, **Bloch–Lichtenbaum**, and finite generation of `H¹_mot(ℚ(i), ℤ(n))` (`n ≥ 2`). |
-| **Dimension output** | **Zagier / Hoffman basis** of multiple zeta values: `d_w = [t^w] 1/(1 − t² − t³)` (checked in [[C27]]!). |
+:::principle Problem & Symbol Decoder (`oddzeta/main.tex:90–93, 141–151`)
+- **Headline claim (graded *Reported* / bridged via `[Estimates]`):** The numbers **`π, ζ(3), ζ(5), ζ(7), …`** are algebraically independent over `ℚ`, and the **Hoffman words** in `{2, 3}` form a `ℚ`-basis for multiple zeta values (MZVs) in each weight `w`—confirming Zagier's dimension conjecture **`d_w = [t^w] 1 / (1 − t² − t³)`**!
+- **Plain-English gloss of the motivic pieces:**
+  - `V_N = W_{2N}𝒪(Π(−1_1, +1_0)) ⊕ ℚ(1)`: a **mixed Tate motive** built via Beilinson relative cohomology whose period matrix encodes `2πi` (`ℚ(1)`) and odd zeta values up to weight `2N`.
+  - **Suspension `u_i v_i = f_i`:** A classic algebraic-geometry trick turning singular divisor crossings into smooth affine hypersurfaces so periods stay computable.
+  - **`2`-adic Galois density `D = H_{N, ℚ₂}`:** Shows the motivic Galois group acts *as large as possible* on the `2`-adic realization, using **Rost–Voevodsky**, **Bloch–Lichtenbaum**, and finite generation of motivic cohomology `H¹_mot(ℚ(i), ℤ(n))` (`n ≥ 2`).
+  - **Bridge dependency:** **Zero** jet-order computation inside `oddzeta/main.tex`—all tensor/adelic bounds are black-boxed inside **`[Estimates, Thm 7.3]`** (*orbit bound*).
+:::
 
 :::toy Anchor: Counting Odd Zeta Monomials with `1 / (1 − t² − t³)` (`oddzeta/main.tex:92`)
-Hoffman conjectured (and Brown proved for *motivic* MZVs in 2012) that multiple zeta values indexed by words in `{2, 3}` form a basis in weight `w`. How many such words exist?
-Since every word ends in `2` or `3`, the dimension satisfies the **Padovan recurrence** \(d_w = d_{w-2} + d_{w-3}\) with `d_0 = 1, d_1 = 0, d_2 = 1`:
+Every Hoffman word in `{2, 3}` of weight `w` ends in either `2` (leaving weight `w − 2`) or `3` (leaving weight `w − 3`). Thus `d_w = d_{w-2} + d_{w-3}` (the **Padovan sequence**):
 \[
 \sum_{w \ge 0} d_w t^w \;=\; \frac{1}{1 - t^2 - t^3}
 \;=\; 1 + t^2 + t^3 + t^4 + 2t^5 + 2t^6 + 3t^7 + 4t^8 + 5t^9 + 7t^{10} + 9t^{11} + 12t^{12} + \cdots
 \]
 (Verified in [[C27]]!)
-Notice why `oddzeta/main.tex` does **not** touch tensors directly: once **`[Estimates, Thm 7.3]`** handles the transcendence orbit bound from the algebraic period realization, the *entire* job of `oddzeta/main.tex` is pure motivic algebraic geometry—building a **smooth affine realization** (using suspension equations `u_i v_i = f_i` so singular divisors become smooth hypersurfaces) and proving maximal `2`-adic Galois image via Rost–Voevodsky + Bloch–Lichtenbaum!
 :::
 
 :::axisswap Comparing the Three Architectures of Part II
-Stepping back across all six case studies reveals **three completely distinct ways** proofs attach to Part I:
-
-1. **Direct single-prime transfer (`ATG Thm 1.1`):** *Slice rank* (CS 1, no transfer needed) and *Leopoldt* (CS 3, bent path + Strassen slope split + `Lem 16.2/16.3`).
-2. **Direct adelic local-to-global (`Adelic Thm A.1`):** *abc `Thm D`* (CS 4, placewise choice `prices:menu` across primes) and *ERH* (CS 5, Tychonoff upgrade `Thm 4.2` + masking digit + `P_k(X)`).
-3. **Indirect via bridge preprint (`[Est]` / `[Estimates]` / `EffectiveVojta`):** *abc `Thm A`*, *Schanuel* (CS 6A), and *Odd Zeta* (CS 6B). **Always audit the bridge**, because neither Schanuel nor Odd Zeta is self-contained on top of `Euclidean` / `ATG` / `Adelic`!
+1. **Direct single-prime transfer (`ATG Thm 1.1`):** *Slice rank* (CS 1, no transfer) and *Leopoldt* (CS 3, bent path + Strassen split + `Lem 16.2/16.3`).
+2. **Direct adelic (`Adelic Thm A.1`):** *abc `Thm D`* (CS 4, placewise choice `prices:menu`) and *ERH* (CS 5, Tychonoff `Thm 4.2` + masking + `P_k(X)`).
+3. **Indirect via bridge preprint (`[Est]` / `[Estimates]` / `EffectiveVojta`):** *abc `Thm A`*, *Schanuel* (CS 6A), and *Odd Zeta* (CS 6B). Always audit the bridge!
 :::
 
-:::exercise Break-This: When Does Schanuel's Contact Inequality Actually Bite?
-In Schanuel's bound `h(F'_p)/q ≥ Ld − C_1 h! L^h` vs. `h(F'_p)/q ≤ ((3 − η₀)/η₀) d`:
-1. Suppose `η₀ = 1/2`, so `(3 − η₀)/η₀ = 5`. Pick `L = 6`, `C_1 = 1`, `h = 2`. What is the **smallest** integer `d` where the lower bound `6d − 72` strictly beats the upper bound `5d`?
-2. What breaks if you try to pick `L = 4` instead of `L = 6`?
-3. Explain why the algebraic inequality `∑_{j=1}^{Ld} j^{h-1} / C(d+h, h) ≤ h! L^h` holds even when `d = 1`!
+## Exercises
+
+:::exercise Exercise 6.1 (CS 6) · Instructive: Compute `d_w` Through `w = 10` & List the Weight-`8` Hoffman Basis!
+1. Using `d_w = d_{w-2} + d_{w-3}` with `d_0 = 1, d_1 = 0, d_2 = 1`, verify `d_5 = 2, d_6 = 2, d_7 = 3, d_8 = 4, d_9 = 5, d_{10} = 7`.
+2. Explicitly write out all **`d_8 = 4`** Hoffman words in `{2, 3}` summing to weight `8`!
 
 :::hint
-For part 1, solve `6d − 72 > 5d`. For part 3, remember `∑_{j=1}^n j^{h-1} ≤ n · n^{h-1} = n^h` and `C(d+h, h) = (d+h)(d+h−1)⋯(d+1) / h! > d^h / h!`.
+To sum to `8` using `2`s and `3`s, you can use either `four 2s` or `two 3s + one 2`!
 :::
 
 :::solution
-1. `6d − 72 > 5d` simplifies to **`d > 72`**, so **`d = 73`** is the first integer giving a strict contradiction (`366 > 365`)! Notice the exact order of quantifiers: **fix `h`, `C_1`, `L` first, then scale `d` linearly past `C_1 h! L^h / (L − (3−η₀)/η₀)`**.
-2. With `L = 4 < 5`, the lower bound slope `4d` is strictly *smaller* than the upper bound slope `5d`! Increasing `d` makes the gap *worse*, never producing a contradiction.
-3. For every `d ≥ 1` and `h ≥ 1`: every term `j^{h-1} ≤ n^{h-1}`, so the sum is at most `n^h = L^h d^h`; meanwhile each of the `h` numerator factors `(d + i)` in `C(d+h, h)` is strictly greater than `d`, so `C(d+h, h) > d^h / h!`. Dividing gives `< h! L^h` unconditionally! (Verified across `(L, d, h)` triples in [[C27]].)
+1. `d_3 = d_1+d_0 = 1`, `d_4 = d_2+d_1 = 1`, `d_5 = 1+1 = 2`, `d_6 = 1+1 = 2`, `d_7 = 2+1 = 3`, `d_8 = 2+2 = 4`, `d_9 = 3+2 = 5`, `d_{10} = 4+3 = 7` (matches [[C27]]!).
+2. The `4` words are: **`(2, 2, 2, 2)`**, **`(2, 3, 3)`**, **`(3, 2, 3)`**, and **`(3, 3, 2)`**! (Compare: in weight `8`, `ζ(2)⁴ = c · π⁸`, `ζ(3)² ζ(2)`, and `ζ(3, 5)` span a 4-dimensional space—just `4` independent periods instead of `2^{8-2} = 64` naive MZV words!)
+:::
+:::
+
+:::exercise Exercise 6.2 (CS 6) · Break-This: When Does Schanuel's Contact Inequality Actually Bite?
+Compare `Ld − C_1 h! L^h` against `((3 − η_0)/η_0) d` with `η_0 = 1/2` (slope `5`), `C_1 = 1`, `h = 2`:
+1. With `L = 6`, find the **smallest integer `d`** giving a strict contradiction (`6d − 72 > 5d`).
+2. What breaks if you pick `L = 4` instead of `L = 6`?
+
+:::hint
+Solve `6d − 72 > 5d`. For part 2, compare the two slopes `4` and `5`.
+:::
+
+:::solution
+1. `d > 72` → **`d = 73`** is the first contradiction (`366 > 365`). Notice the quantifier order: fix `h, C_1, L` first, *then* scale `d`!
+2. With `L = 4 < 5`, the lower-bound slope is smaller than the upper-bound slope—sending `d → ∞` makes the inequality strictly *easier* to satisfy, never yielding a contradiction.
+:::
+:::
+
+:::exercise Exercise 6.3 (CS 6) · Creative: What Does Schanuel Predict About `e`, `π`, and `e^π`?
+Apply Schanuel's conjecture `trdeg_ℚ ℚ(z_1, …, z_m, e^{z_1}, …, e^{z_m}) ≥ rk_ℚ(z_1, …, z_m)` to **`z = (1, iπ)`**, and then to **`z = (1, iπ, π)`**.
+1. What does `z = (1, iπ)` immediately imply about `e` and `π`?
+2. What stronger independence statement follows from `z = (1, iπ, π)`?
+
+:::hint
+Check whether `1` and `iπ` are `ℚ`-linearly independent! Then check `1, iπ, π` (note `e^1 = e`, `e^{iπ} = −1`, `e^π = e^π`).
+:::
+
+:::solution
+1. Since `1` is real and `iπ` is purely imaginary (nonzero), `rk_ℚ(1, iπ) = 2`. Schanuel gives `trdeg_ℚ ℚ(1, iπ, e, −1) ≥ 2`, which reduces to `trdeg_ℚ ℚ(i, π, e) ≥ 2`—and since `i` is algebraic over `ℚ`, **`e` and `π` are algebraically independent over `ℚ`**!
+2. For `z = (1, iπ, π)`: `1, iπ, π` are `ℚ`-linearly independent (`1` and `π` are real and `π` is irrational; `iπ` is imaginary!), so `rk_ℚ = 3`. Schanuel gives `trdeg_ℚ ℚ(1, iπ, π, e, −1, e^π) = trdeg_ℚ ℚ(e, π, e^π) ≥ 3`—so **`e`, `π`, and `e^π` are algebraically independent over `ℚ`**! (Classically, only `e^π` being transcendental is known via Gelfond–Schneider!)
 :::
 :::
 
 :::limit Conceptual Limit & Epistemic Bottom Line
-- **Derived & Checked ([[C27]]):** Padovan/Zagier dimension sequence `d_0..d_12 = [1,0,1,1,1,2,2,3,4,5,7,9,12]` from `1/(1−t²−t³)` and Schanuel's discrete contact loss inequality `∑ j^{h-1} / C(d+h,h) ≤ h! L^h`.
-- **Delegated / Outside This Snapshot:** Both **`[Est]` / `[Estimates]`** (*Monodromy and algebraic relations among periods*) and **`EffectiveVojta`** (used for *abc* `Thm A`) are **external dependencies** not included in the audited core four preprints! Furthermore, Odd Zeta's motivic realization + `2`-adic Galois density (via Rost–Voevodsky & Bloch–Lichtenbaum) and Schanuel's moving-endpoint intersection swap are **Reported** only, not independently re-proved here.
+- **Derived & Checked ([[C27]]):** Padovan/Zagier dimension sequence `d_0..d_12` from `1/(1−t²−t³)` and Schanuel's discrete contact loss bound `∑ j^{h-1}/C(d+h,h) ≤ h! L^h`.
+- **Delegated / Outside This Snapshot:** Both **`[Est]` / `[Estimates]`** (*Monodromy and algebraic relations among periods*) and **`EffectiveVojta`** (*abc* `Thm A`) lie outside the four audited core preprints. Odd Zeta's motivic realization + `2`-adic Galois density and Schanuel's moving-endpoint intersection swap are strictly **Reported**.
 :::
 
 :::source In `openai/math@25d68c071b48`
-- **Schanuel primary file:** `schanuel/main.tex` (Dec 11, 2026); contact bound at lines `1736–1739` (`Lem 5.1–5.2`, `§7`). Checked in [[C27]].
-- **Odd Zeta primary file:** `oddzeta/main.tex` (Dec 11, 2026); Zagier/Hoffman series at line `92`. Checked in [[C27]].
-- **Bridge citation:** Both cite *Monodromy and algebraic relations among periods* (`[Est]` / `[Estimates]`) rather than `Euclidean`, `ATG`, or `Adelic` directly.
-- **Outside reading:** F. Brown, *Mixed Tate motives over ℤ* (Annals of Math. 2012, motivic Hoffman basis); J. Burgos Gil & J. Fresán, *Multiple Zeta Values: From Numbers to Motives* (accessible textbook bridge).
+- **Schanuel primary file:** `schanuel/main.tex` (Dec 11, 2026): Thm 1 (`l.155–161`), contact bound (`l.1736–1739`). Checked in [[C27]].
+- **Odd Zeta primary file:** `oddzeta/main.tex` (Dec 11, 2026): `1/(1−t²−t³)` (`l.92`), Hoffman basis (`l.141–151`). Checked in [[C27]].
+- **Bridge citation:** Both cite *Monodromy and algebraic relations among periods* (`[Est]` / `[Estimates]`).
+- **Outside reading:** F. Brown, *Mixed Tate motives over ℤ* (Annals 2012); J. Burgos Gil & J. Fresán, *Multiple Zeta Values: From Numbers to Motives*.
 :::

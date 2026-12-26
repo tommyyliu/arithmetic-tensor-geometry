@@ -4,93 +4,133 @@ Before looking at a single formula in `abc/main.tex`, check **what the file actu
 
 A widespread mistake is assuming `abc/main.tex` proves the headline explicit bound
 \[
-c \;\le\; \max\bigl\{\operatorname{tow}_6(10^{15} N),\; \operatorname{rad}(abc)^{1+\varepsilon}\bigr\} \qquad (\textbf{Theorem A})
+c \;\le\; \max\bigl\{\operatorname{tow}_6(10^{15} N),\; \operatorname{rad}(abc)^{1+\varepsilon}\bigr\} \qquad (\textbf{Theorem A},\ N = 1 + \lceil 1/\varepsilon\rceil)
 \]
-directly using arithmetic tensor geometry. **It does not!** Lines 144–148 of `abc/main.tex` explicitly delegate `Theorem A` (and its explicit numerical constant) to an external preprint cited as **`[EffectiveVojta]`** (`Theorem A` and `Appendix A, Theorem A.1`).
+directly using arithmetic tensor geometry. **It does not!** Lines `144–148` of `abc/main.tex` explicitly delegate **`Theorem A`** (and its explicit tower-of-6 constant) to an external preprint cited as **`[EffectiveVojta]`** (`Theorem A` and `Appendix A, Theorem A.1`).
 
-What `abc/main.tex` **directly proves** using `Adelic Thm A.1` (Ch. 6) is **`Theorem D`** (`thm:scales`): bounding the number of exceptional dyadic scales `[2^{2^j}, 2^{2^{j+1}})` containing *abc*-violating triples by `exp(exp(exp(10^{12}/η)))`!
+What `abc/main.tex` **directly proves** using `Adelic Thm A.1` (Ch. 6) is **`Theorem D`** (`thm:scales`): bounding the number of exceptional dyadic intervals `[2^{2^j}, 2^{2^{j+1}})` containing *abc*-violating triples by `exp(exp(exp(10^{12}/η)))`!
+
+:::principle Problem & Symbol Decoder (`abc/main.tex`)
+- ***abc* triple & radical:** Coprime positive integers `a + b = c`; `rad(abc)` is the product of the distinct prime factors of `abc`. The conjecture says `c ≤ K_ε rad(abc)^{1+ε}`.
+- **Key symbols decoded:**
+  - `N = 1 + ⌈1/ε⌉`; `tow_6(x)` is a height-6 power tower `x^{x^{···}}`.
+  - `η > 0`: the quality margin in `Theorem D` (measuring violations `c > rad(abc)^{1+η}`).
+  - **Witt jet / Witt probe (`S_{i,1}, S_{i,2}, S_{i,3}`):** `abc/main.tex:468–476` views integer coordinates modulo `p^s` as **Witt vectors** over `𝔽_p`, adds a formal increment `Δ = (Δ_0, …, Δ_{s-1})` with slot `Δ_j` weighted `p^j`, and truncates to weighted degree `≤ ρTP` (`P = p^{s-1}`). At each place `v`, picking the cheapest of three probes gives `X = E_v + Y_v`.
+  - **Hidden-position target `X_m`:** `X_m = ∑_{k=1}^m e_k^{(M)} ⊗ U^{⊗(k-1)} ⊗ C ⊗ U^{⊗(m-k)}`, where `U` is a clean baseline tensor, `C` is a special defect/probe tensor hidden at slot `k`, and party `M` sees which slot `k ∈ [m]` holds `C`.
+  - `σ > 0`: local saving parameter; `w`: point-set width of `X`.
+  - *(Notation clash hazard: `abc` uses **`θ`** inside `prices:input` as a free comparison parameter—**unrelated** to Ch. 4's `θ = 1 − α − β`!)*
+:::
 
 ## The Ch. 7 Encoding Card
 
 | Axis | Answer for *abc* (`abc/main.tex`, Dec 11) |
 | --- | --- |
-| **Placement** | 4-point **planar trapezoid**: `A=(-1,0)`, `L=(0,t)`, `M=(ℓ,t)`, `T=(ℓ+G,0)` (keeping `W` close to `ℓ + G + 1`!). |
-| **Target vs. Cover** | Hidden-position tensor \(X_m = \sum_{k=1}^m e_k^{(M)} \otimes U^{\otimes (k-1)} \otimes C \otimes U^{\otimes (m-k)}\) vs. three prime-tailored Witt probes `S_{i,1}, S_{i,2}, S_{i,3}`. |
-| **Error regime** | **Placewise choice (`prices:menu`)**: pick `X = E_v + Y_v` at each place `v` from a finite menu; quadratic-weight copy `(x-y)²`; error grouping **`m² → 2m`**. |
-| **Transfer / Log base** | **Direct caller of `Adelic Thm A.1`** (`prices:input`); **`ln` (nats)** — *watch out for mixed `2^α` inside `ln` in `eq. prices:loss`!* |
+| **Placement** | 4-point **planar trapezoid**: `A=(−1,0)`, `L=(0,t)`, `M=(ℓ,t)`, `T=(ℓ+G,0)` (keeping `W` close to `ℓ + G + 1`!). |
+| **Target vs. Cover** | Hidden-position tensor `X_m` vs. three prime-tailored Witt probes `S_{i,1}, S_{i,2}, S_{i,3}`. |
+| **Error regime** | **Placewise choice (`prices:menu`)**: `X = E_v + Y_v` at each place `v`; quadratic-weight copy `(x−y)²`; error grouping **`m² → 2m`**. |
+| **Transfer / Log base** | **Direct caller of `Adelic Thm A.1`** (`prices:input`); **`ln` (nats)** — *note mixed `ln` and `2^α` in `eq. prices:loss`!* |
 
 :::toy Anchor: The Classic LTE Sharpness Family (`1 + (3^{2^j} − 1) = 3^{2^j}`)
 Why can't *any* theorem replace `rad(abc)^{1+ε}` with `O(rad(abc))`?
-Test the explicit triple family:
+Test the explicit coprime family:
 \[
 a = 1, \qquad b = 3^{2^j} - 1, \qquad c = 3^{2^j}.
 \]
-By **Lifting the Exponent (LTE)**, for every integer \(j \ge 1\), the 2-adic valuation of \(b\) is exact: \(v_2(3^{2^j} - 1) = j + 2\) (check `j=1`: `3² - 1 = 8 = 2³`, `v_2 = 3`; `j=2`: `3⁴ - 1 = 80 = 16·5`, `v_2 = 4`; verified via BigInt through `j = 5` in [[C25]]!).
-Because `2^{j+2}` collapses to a single factor `2` inside the radical \(\operatorname{rad}(abc)\), we get:
+By **Lifting the Exponent (LTE)**, for every integer `j ≥ 1`, `v_2(3^{2^j} − 1) = j + 2` (check `j=1`: `1 + 8 = 9`, `v_2(8) = 3`; `j=2`: `1 + 80 = 81`, `v_2(80) = 4`; verified through `j = 5` in [[C25]]!).
+Because `2^{j+2}` collapses to a single factor `2` in `rad(abc)`:
 \[
 \operatorname{rad}(abc) \;\le\; 3 \cdot \frac{3^{2^j} - 1}{2^{j+1}}
 \quad\Longrightarrow\quad
 \frac{c}{\operatorname{rad}(abc)} \;\ge\; \frac{2^{j+1}}{3} \;\longrightarrow\; \infty!
 \]
-That is why *abc* needs the `+ε` exponent (and why any proof must survive **arbitrarily many places** simultaneously).
+That is why `+ε` is unavoidable—and why *abc* must control arbitrarily many primes simultaneously!
 :::
 
 :::principle Three Reusable Mechanisms Inside `abc/main.tex`
 
-**1 · Calling `Adelic Thm A.1` Twice (`θ → 0` and `θ > W₀D₀ + 1`):**
-Inside `prices:input`, the preprint takes `Adelic Thm A.1` (Ch. 6) in two opposite regimes:
+**1 · Calling `Adelic Thm A.1` Twice (`θ → 0` and `θ > W₀ D₀ + 1`):**
+Inside `prices:input`, `abc` evaluates `Adelic Thm A.1` (Ch. 6) in two regimes:
 - Sending **`θ → 0`** yields **`prices:height`** (comparing height against global tensor price).
-- Sending **`θ > W₀ D₀ + 1`** yields **`prices:residue`** (extracting residue-field functions approximating the values of a fixed finite list up to `o(1)` as residue characteristic grows).
+- Sending **`θ > W₀ D₀ + 1`** yields **`prices:residue`** (extracting residue-field approximations accurate to `o(1)` as residue characteristic grows).
 
 **2 · Placewise Choice Without Degree Dependence (`Proposition prices:menu`, `l.3661–3675`):**
-Suppose at *each* place `v` of a number field `K`, you swap freely between **three** prime-tailored Witt probes (`S_{i,1}, S_{i,2}, S_{i,3}`) writing `X = E_v + Y_v` with saving parameter `σ > 0` and `h > 2 ln(2)/σ`. Notice a naive union bound over places would blow up with `[K:ℚ]`!
-Instead, expanding `(E_v + Y_v)^{\otimes m}` and separating terms with `≤ αm` copies of `Y_v` gives a bound **completely uniform in `[K:ℚ]` and menu size** ([[C25]]):
+A naive union bound over places swapping between three Witt probes would blow up with the field degree `[K : ℚ]`. Instead, expanding `(E_v + Y_v)^{\otimes m}` and separating terms with `≤ αm` copies of `Y_v` gives a loss **uniform in `[K : ℚ]` and menu size** (for `h₀ > 2 ln(2) / σ`, checked in [[C25]]):
 \[
 H(X) \;\le\; \max_v H(Y_v) \;+\; w \ln\!\left(\frac{3}{2^\alpha - 1}\right),
 \qquad \alpha = \frac{\sigma}{2(\sigma + 20)}.
 \]
-*(Sharp auditing eye: notice line 3674 literally writes `log` meaning `ln` throughout `abc/main.tex`, yet keeps `2^\alpha` inside the fraction! We reproduce that exact formula verbatim in Lab 7 and [[C25]].)*
+*(Source quirk: line 3674 writes `log` meaning `ln`, yet keeps `2^α` inside the fraction! We reproduce that verbatim in Lab 7 and [[C25]].)*
 
 **3 · Integral Copying & Error Grouping (`m² → 2m`):**
-To keep tensor cost from growing quadratically when comparing `m` positions of `X_m`, `abc` uses:
-- **Quadratic-weight copying:** `(x - y)² = x² + y² - 2xy`, which vanishes **iff `x = y`** and stays strictly positive everywhere else (same diagonal trick as Leopoldt's slope split!).
-- **Error grouping:** regrouping `m²` cross-pair error terms into just **`2m`** structured blocks (`2·4 = 8 < 16`, checked in [[C25]]) so the height penalty stays linear in `m` rather than quadratic.
+To keep height costs linear in `m` across the `m` positions of `X_m`, `abc` pairs indices `(x, y)` using quadratic weight `(x − y)² = x² + y² − 2xy` (vanishing **iff `x = y`**, same idea as Leopoldt's Ch. 5/CS 3 split!) and regroups `m²` cross-pair error terms into just **`2m`** blocks (`2·4 = 8 < 16` in [[C25]]).
 :::
-
-Explore both the placewise-choice loss curve and the LTE sharpness family interactively right here in Lab 7:
 
 [[WIDGET:lab-abc-placewise]]
 
-:::axisswap Comparing Single-Prime Transfer (`Leopoldt`) vs. Placewise Choice (`abc`)
-Why didn't *abc* just use `ATG Thm 16.4` like Leopoldt (CS 3)?
-- In **Leopoldt**, one prime `p` produces a huge congruence; the covering lemma puts it into `2^q ℤ`.
-- In ***abc***, a triple can have huge powers of **thousands of distinct primes** in `abc` (say `a`, `b`, `c` all smooth). No single prime knows the whole radical! Using `prices:menu` lets each place `v` choose the *locally cheapest* Witt probe `E_v`, paying a **uniform global tax** `w ln(3/(2^α − 1))`—and that explains the dramatic jump in `abc`'s architecture from `ATG` (Ch. 5) to `Adelic` (Ch. 6)!
+:::axisswap Single-Prime Transfer (`Leopoldt`) vs. Placewise Choice (`abc`)
+In **Leopoldt** (CS 3), a single prime `p` produces the congruence, so `ATG Thm 1.1` works. In ***abc***, `a, b, c` can be divisible by high powers of *thousands* of primes simultaneously—so `prices:menu` lets each place `v` pick its own cheapest Witt probe `E_v` for a single uniform tax `w ln(3/(2^α − 1))`.
 :::
 
-:::exercise Break-This: Check `prices:loss` Behavior as `σ → 0⁺` and `σ → ∞`
-Using `α = σ / (2(σ + 20))` and `loss(σ, w) = w ln(3 / (2^α − 1))`:
-1. What happens to `α` and `loss(σ, w)` when the local saving `σ → ∞`? Does the loss ever reach `0`?
-2. What happens to the minimum height requirement `h₀ > 2 ln(2) / σ` and the loss when `σ` shrinks toward `0.1`?
+## Exercises
+
+:::exercise Exercise 4.1 (CS 4) · Instructive: Evaluate the LTE Family at `j = 1, 2, 3`!
+Compute the exact triples `(a, b, c) = (1, 3^{2^j} − 1, 3^{2^j})`, factor `b`, compute the **exact** radical `rad(abc)`, and compare `c / rad(abc)` against the lower bound `2^{j+1} / 3` for `j = 1, 2, 3`.
 
 :::hint
-As `σ → ∞`, `σ/(σ+20) → 1`, so `α → 1/2`! Plug `α = 1/2` into `3/(2^{1/2} − 1)`.
+`3^2 = 9`, `3^4 = 81`, `3^8 = 6561`. Remember `6560 = 32 · 205 = 32 · 5 · 41`!
 :::
 
 :::solution
-1. As `σ → ∞`, `α → 1/2`, so `2^α − 1 → √2 − 1 ≈ 0.4142`. Therefore `loss(σ, w) → w ln(3 / (√2 − 1)) = w ln(3(√2 + 1)) ≈ 1.980·w` nats! **No—it never hits `0`**, because you always pay a fixed combinatorial tax for choosing among the three Witt probes across places!
-2. As `σ = 0.1`, `α = 0.1 / 40.2 ≈ 0.002488`, `2^α − 1 ≈ 0.001726`, and `loss(0.1, w) ≈ 7.46·w` nats—while the height threshold jumps to `h₀ > 2 ln(2) / 0.1 ≈ 13.86`! Tiny local savings force *both* larger heights and larger placewise loss (though still independent of `[K:ℚ]`).
+- **`j = 1`:** `(1, 8, 9)`, `8 = 2³`, `rad = 2·3 = 6`. Exact `c/rad = 9/6 = 1.500`; bound `4/3 ≈ 1.333` ✓.
+- **`j = 2`:** `(1, 80, 81)`, `80 = 2⁴·5`, `rad = 2·3·5 = 30`. Exact `c/rad = 81/30 = 2.700`; bound `8/3 ≈ 2.667` ✓.
+- **`j = 3`:** `(1, 6560, 6561)`, `6560 = 2⁵·5·41`, `rad = 2·3·5·41 = 1230`. Exact `c/rad = 6561/1230 ≈ 5.334`; bound `16/3 ≈ 5.333` ✓! (It is *almost* exact whenever `b / 2^{j+2}` is squarefree!)
+:::
+:::
+
+:::exercise Exercise 4.2 (CS 4) · Break-This: Check `prices:loss` at `σ → ∞` and `σ = 0.1`
+With `α = σ / (2(σ + 20))` and `loss(σ, w) = w ln(3 / (2^α − 1))`:
+1. Does `loss(σ, w)` ever reach `0` as `σ → ∞`? Compute its exact floor!
+2. At `σ = 0.1`, compute `α`, `loss(0.1, w)`, and the minimum height `h₀ > 2 ln(2) / σ`.
+
+:::hint
+As `σ → ∞`, `α → 1/2`, so `2^α − 1 → √2 − 1 ≈ 0.4142`.
+:::
+
+:::solution
+1. **No!** As `σ → ∞`, `α → ½`, so `loss(σ, w) → w ln(3 / (√2 − 1)) = w ln(3(√2 + 1)) ≈ 1.980·w` nats—the irreducible combinatorial price of choosing among 3 probes per place!
+2. At `σ = 0.1`: `α = 0.1 / 40.2 ≈ 0.002488`, `2^α − 1 ≈ 0.001726`, `loss ≈ 7.46·w` nats, and `h₀ > 2 ln(2) / 0.1 ≈ 13.86`. Tiny local savings force both larger heights and larger placewise loss.
+:::
+:::
+
+:::exercise Exercise 4.3 (CS 4) · Creative: Compute the Width `W(S)` of `abc`'s Flat Trapezoid!
+Take the trapezoid vertices `A = (−1, 0)`, `L = (0, t)`, `M = (ℓ, t)`, `T = (ℓ + G, 0)` (with `ℓ, G, t > 0`).
+1. Compute the exact mean width `W(S) = ½ perim(conv S)`.
+2. Show that for tiny height `t ≪ 1, G`, the excess `W(S) − (ℓ + G + 1)` shrinks as **`O(t²)`** (matching Leopoldt's bent path!).
+
+:::hint
+Top edge length is `ℓ`, bottom edge is `ℓ + G + 1`, left slant is `√(1 + t²)`, right slant is `√(G² + t²)`.
+:::
+
+:::solution
+1. `perim = (ℓ + G + 1) + ℓ + √(1 + t²) + √(G² + t²)`, so:
+   \[
+   W(S) \;=\; \ell + \frac{G + 1 + \sqrt{1 + t^2} + \sqrt{G^2 + t^2}}{2}.
+   \]
+2. Expand `√(1 + t²) ≈ 1 + t²/2` and `√(G² + t²) ≈ G + t²/(2G)`. Then:
+   \[
+   W(S) \;\approx\; \ell + G + 1 + \frac{t^2}{4}\!\left(1 + \frac{1}{G}\right)!
+   \]
+   Again, Pythagoras buys 2D geometric separation (keeping `L, M` strictly off the baseline `AT`!) for only a **quadratic `O(t²)`** width tax!
 :::
 :::
 
 :::limit Conceptual Limit & Verification Status
-- **Derived & Checked ([[C25]]):** LTE valuation `v₂(3^{2^j} − 1) = j + 2` for `j = 1..5`, monotonicity of `prices:loss`, quadratic copying `(x-y)²`, and `m² → 2m` grouping.
-- **Delegated (Critical Audit Finding!):** The explicit headline `abc` bound **`Theorem A`** (`tow_6(10^{15} N)`) is **not** proved inside `abc/main.tex`; it is delegated to **`EffectiveVojta`** (`Thm A` & `App. A Thm A.1`), which is outside this repository snapshot.
-- **Unverified Wall 3:** `abc/main.tex`'s own `Theorem D` (`thm:scales`) invokes **`Adelic Thm A.1`** directly, so it inherits **Unverified Wall 3** (`Adelic §§A7–A8` + `382.md:24`).
+- **Derived & Checked ([[C25]]):** LTE valuation `v₂(3^{2^j} − 1) = j + 2` (`j = 1..5`), `prices:loss` curve, quadratic copying `(x−y)²`, and `m² → 2m` grouping.
+- **Delegated:** Headline **`Theorem A`** (`tow_6(10^{15} N)`) is delegated externally to **`EffectiveVojta`** (`abc/main.tex:144–148`).
+- **Unverified Wall 3:** `abc/main.tex`'s own **`Theorem D`** (`thm:scales`) calls **`Adelic Thm A.1`** directly, inheriting **Unverified Wall 3** (`Adelic §§A7–A8` + `382.md:24`).
 :::
 
 :::source In `openai/math@25d68c071b48`
-- **Primary file:** `abc/main.tex` (Dec 11, 2026, `ln` nats).
-- **Delegation of `Theorem A`:** `abc/main.tex:144-148` citing `[EffectiveVojta]`.
-- **Placewise choice (`Proposition prices:menu`, eq. `prices:loss`):** `abc/main.tex:3661-3675`. Checked in [[C25]] and visualized in Lab 7.
-- **Outside reading:** A. Granville & T. Tucker, *It's as easy as abc* (Notices AMS 2002); J. Oesterlé / D. Masser for classical *abc* background and LTE sharpness triples.
+- **Primary file:** `abc/main.tex` (Dec 11, 2026, `ln` nats): `Thm A` / `N` (`l.129–136`), `EffectiveVojta` delegation (`l.144–148`), Witt jets (`l.468–476`), `prices:menu` / `prices:loss` (`l.3661–3675`). Checked in [[C25]].
+- **Outside reading:** A. Granville & T. Tucker, *It's as easy as abc* (Notices AMS 2002).
 :::
