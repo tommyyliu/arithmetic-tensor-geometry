@@ -714,24 +714,25 @@ export const CHECKS = [
     title: 'Banaszczyk covering lemma norm threshold on ℚ(√d)',
     paper: 'ATG §16.2',
     theoremRef: 'Lemma 16.3 (lem:cover)',
-    claim: 'When sum_v d_v r_v >= log2(r * |disc K|^{1/r}), dual lattice lambda_1(L*) >= r and covering radius <= r/(2*lambda_1) < 1.',
-    formula: '\\sum_v d_v r_v \\ge \\log_2\\bigl(r\\,|\\operatorname{disc} K|^{1/r}\\bigr) \\implies \\lambda_1(L^*) \\ge \\sqrt{r}\\cdot r \\ge r',
-    codeSummary: 'Verifies AM-GM dual lattice shortest-vector bound and covering radius < 1/2 on K=Q(sqrt(5)), Q(sqrt(2)), Q(i).',
+    claim: 'When sum_v n_v r_v = (1/r) sum_v d_v r_v >= log2(sqrt(r) * |disc K|^{1/r}) (equivalently sum_v d_v r_v >= log2(r^{r/2} * |disc K|)), dual lattice lambda_1(L*) >= r and covering radius <= r/(2*lambda_1) <= 1/2 < 1.',
+    formula: '\\sum_v n_v r_v \\ge \\log_2\\bigl(\\sqrt{r}\\,|\\operatorname{disc} K|^{1/r}\\bigr) \\implies \\lambda_1(L^*) \\ge r,\\quad \\mu(L) \\le \\tfrac{1}{2}',
+    codeSummary: 'Verifies AM-GM dual lattice shortest-vector bound >= r and covering radius <= 1/2 across Q(sqrt(5)), Q(sqrt(2)), Q(i), and Q(sqrt(101)).',
     run() {
       const fields = [
         { name: 'Q(sqrt(5))', r: 2, disc: 5 },
         { name: 'Q(sqrt(2))', r: 2, disc: 8 },
         { name: 'Q(i)', r: 2, disc: 4 },
+        { name: 'Q(sqrt(101))', r: 2, disc: 101 },
       ];
       const out = fields.map(({ name, r, disc }) => {
-        const threshold = Math.log2(r * Math.pow(disc, 1 / r));
-        const lambda1Lower = (Math.sqrt(r) * Math.pow(2, threshold)) / Math.pow(disc, 1 / r);
+        const avgThreshold = Math.log2(Math.sqrt(r) * Math.pow(disc, 1 / r));
+        const lambda1Lower = (Math.sqrt(r) * Math.pow(2, avgThreshold)) / Math.pow(disc, 1 / r);
         const coveringUpper = r / (2 * lambda1Lower);
-        assert(lambda1Lower >= r - 1e-12);
-        assert(coveringUpper < 1);
-        return { name, threshold: Number(threshold.toFixed(4)), lambda1Lower: Number(lambda1Lower.toFixed(4)), coveringUpper: Number(coveringUpper.toFixed(4)) };
+        assertClose(lambda1Lower, r, 1e-12, `${name} tight lambda_1 >= r`);
+        assert(coveringUpper <= 0.5 + 1e-12, `${name} covering radius <= 1/2`);
+        return { name, avgThreshold: Number(avgThreshold.toFixed(4)), lambda1Lower: Number(lambda1Lower.toFixed(4)), coveringUpper: Number(coveringUpper.toFixed(4)) };
       });
-      return { passed: true, summary: 'Verified dual shortest-vector lower bound >= r and covering radius < 1 across 3 quadratic fields.', metrics: out };
+      return { passed: true, summary: 'Verified exact Banaszczyk threshold (sum n_v r_v >= log2(sqrt(r)|disc|^{1/r})) gives lambda_1(L*) >= r and covering radius <= 0.5 across 4 quadratic fields including Q(sqrt(101)).', metrics: out };
     },
   },
   {

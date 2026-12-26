@@ -8,17 +8,22 @@ c \;\le\; \max\bigl\{\operatorname{tow}_6(10^{15} N),\; \operatorname{rad}(abc)^
 \]
 directly using arithmetic tensor geometry. **It does not!** Lines `144–148` of `abc/main.tex` explicitly delegate **`Theorem A`** (and its explicit tower-of-6 constant) to an external preprint cited as **`[EffectiveVojta]`** (`Theorem A` and `Appendix A, Theorem A.1`).
 
-What `abc/main.tex` **directly proves** using `Adelic Thm A.1` (Ch. 6) is **`Theorem D`** (`thm:scales`): bounding the number of exceptional dyadic intervals `[2^{2^j}, 2^{2^{j+1}})` containing *abc*-violating triples by `exp(exp(exp(10^{12}/η)))`!
+What `abc/main.tex` **directly proves** using `Adelic Thm A.1` (Ch. 6) is **`Theorem D`** (`thm:scales`, `l.253–264`): bounding the number of exceptional **doubly-exponential intervals** `ℐ_j = [2^{2^j}, 2^{2^{j+1}})` (dyadic intervals for `log₂ c`!) containing triples with `c ∈ ℐ_j` and `rad(abc) ≤ c^{1−η}` by **`exp(exp(exp(10^{12}/η)))`**!
+*(Notice: finitely many exceptional intervals **already implies qualitative *abc*** — `c ≤ K_η rad(abc)^{1/(1−η)}` — because all sufficiently large `c` escape the finite bad list! What `Theorem D` cannot give is an **effective** bound on `K_η`, which is why `[EffectiveVojta]` is imported for `Theorem A`.)*
 
 :::principle Problem & Symbol Decoder (`abc/main.tex`)
 - ***abc* triple & radical:** Coprime positive integers `a + b = c`; `rad(abc)` is the product of the distinct prime factors of `abc`. The conjecture says `c ≤ K_ε rad(abc)^{1+ε}`.
 - **Key symbols decoded:**
-  - `N = 1 + ⌈1/ε⌉`; `tow_6(x)` is a height-6 power tower `x^{x^{···}}`.
-  - `η > 0`: the quality margin in `Theorem D` (measuring violations `c > rad(abc)^{1+η}`).
-  - **Witt jet / Witt probe (`S_{i,1}, S_{i,2}, S_{i,3}`):** `abc/main.tex:468–476` views integer coordinates modulo `p^s` as **Witt vectors** over `𝔽_p`, adds a formal increment `Δ = (Δ_0, …, Δ_{s-1})` with slot `Δ_j` weighted `p^j`, and truncates to weighted degree `≤ ρTP` (`P = p^{s-1}`). At each place `v`, picking the cheapest of three probes gives `X = E_v + Y_v`.
-  - **Hidden-position target `X_m`:** `X_m = ∑_{k=1}^m e_k^{(M)} ⊗ U^{⊗(k-1)} ⊗ C ⊗ U^{⊗(m-k)}`, where `U` is a clean baseline tensor, `C` is a special defect/probe tensor hidden at slot `k`, and party `M` sees which slot `k ∈ [m]` holds `C`.
-  - `σ > 0`: local saving parameter; `w`: point-set width of `X`.
-  - *(Notation clash hazard: `abc` uses **`θ`** inside `prices:input` as a free comparison parameter—**unrelated** to Ch. 4's `θ = 1 − α − β`!)*
+  - `N = 1 + ⌈1/ε⌉`; `tow_6(x)` is a height-6 power tower `x^{x^{···}}`; `η ∈ (0, 1)`: quality margin (`rad(abc) ≤ c^{1−η}`).
+  - **Witt jet / Witt probe (`S_{i,1}, S_{i,2}, S_{i,3}`):** `abc/main.tex:468–476` views integer coordinates modulo `p^s` as **Witt vectors** over `𝔽_p`, adds a formal increment `Δ = (Δ_0, …, Δ_{s-1})` with slot `Δ_j` weighted `p^j`, and truncates to weighted degree `≤ ρTP` (`P = p^{s-1}`, `ρ, T` = truncation/length parameters).
+  - **Hidden-position target `X_m`:** `X_m = ∑_{k=1}^m e_k^{(M)} ⊗ U^{⊗(k-1)} ⊗ C ⊗ U^{⊗(m-k)}`, where `U` is a clean baseline tensor, `C` is a defect/probe tensor hidden at slot `k`, and party `M` sees which slot `k ∈ [m]` holds `C`.
+  - `ℓ, G, t`: trapezoid coordinates `A=(−1,0), L=(0,t), M=(ℓ,t), T=(ℓ+G,0)` (width `w ≈ ℓ + G + 1`).
+  - `σ > 0`: local norm-saving parameter; `h_0`: height scale (`h_0 > 2 ln(2)/σ`); `W_0, D_0`: width/degree bounds inside `prices:input`.
+  - *(Notation clash hazard: `abc` uses **`θ`** inside `prices:input` as a free adelic multiplier—playing the role of **Ch. 6's `λ`**, **not** Ch. 4's `θ = 1 − α − β`!)*
+:::
+
+:::principle Problem → Tensor Hook (What Is *Reported* vs. Derived Here!)
+In **`abc/main.tex`** (graded ***Reported*** outside `C25`), a putative *abc*-violating triple `a + b = c` produces two integer matrices—one with a large common prime-power divisor across the primes dividing `abc`, the other with small entries. Approximating their difference modulo high powers of each prime `p | abc` by three competing Witt probes `S_{i,1}, S_{i,2}, S_{i,3}` creates a placewise decomposition `X = E_v + Y_v` (minimizing probe `E_v` + difference `Y_v`). Comparing `Adelic Thm A.1` in two regimes (`θ → 0` and `θ > W_0 D_0 + 1`) against `Proposition prices:menu` rules out having many widely separated exceptional intervals `ℐ_j`.
 :::
 
 ## The Ch. 7 Encoding Card
@@ -28,7 +33,7 @@ What `abc/main.tex` **directly proves** using `Adelic Thm A.1` (Ch. 6) is **`The
 | **Placement** | 4-point **planar trapezoid**: `A=(−1,0)`, `L=(0,t)`, `M=(ℓ,t)`, `T=(ℓ+G,0)` (keeping `W` close to `ℓ + G + 1`!). |
 | **Target vs. Cover** | Hidden-position tensor `X_m` vs. three prime-tailored Witt probes `S_{i,1}, S_{i,2}, S_{i,3}`. |
 | **Error regime** | **Placewise choice (`prices:menu`)**: `X = E_v + Y_v` at each place `v`; quadratic-weight copy `(x−y)²`; error grouping **`m² → 2m`**. |
-| **Transfer / Log base** | **Direct caller of `Adelic Thm A.1`** (`prices:input`); **`ln` (nats)** — *note mixed `ln` and `2^α` in `eq. prices:loss`!* |
+| **Transfer / Log base** | **Direct caller of `Adelic Thm A.1`** (`prices:input`); **`ln` (nats)** throughout! |
 
 :::toy Anchor: The Classic LTE Sharpness Family (`1 + (3^{2^j} − 1) = 3^{2^j}`)
 Why can't *any* theorem replace `rad(abc)^{1+ε}` with `O(rad(abc))`?
@@ -43,23 +48,23 @@ Because `2^{j+2}` collapses to a single factor `2` in `rad(abc)`:
 \quad\Longrightarrow\quad
 \frac{c}{\operatorname{rad}(abc)} \;\ge\; \frac{2^{j+1}}{3} \;\longrightarrow\; \infty!
 \]
-That is why `+ε` is unavoidable—and why *abc* must control arbitrarily many primes simultaneously!
+That **refutes `c = O(rad(abc))`** (though by itself it grows only like `log c`, so it doesn't rule out `O(rad (log rad)^A)`—still showing why extra slack above `rad(abc)` is unavoidable!).
 :::
 
 :::principle Three Reusable Mechanisms Inside `abc/main.tex`
 
 **1 · Calling `Adelic Thm A.1` Twice (`θ → 0` and `θ > W₀ D₀ + 1`):**
-Inside `prices:input`, `abc` evaluates `Adelic Thm A.1` (Ch. 6) in two regimes:
+Inside `prices:input`, `abc` evaluates `Adelic Thm A.1` (Ch. 6, where `abc`'s `θ` acts as Ch. 6's `λ`!) in two regimes:
 - Sending **`θ → 0`** yields **`prices:height`** (comparing height against global tensor price).
 - Sending **`θ > W₀ D₀ + 1`** yields **`prices:residue`** (extracting residue-field approximations accurate to `o(1)` as residue characteristic grows).
 
-**2 · Placewise Choice Without Degree Dependence (`Proposition prices:menu`, `l.3661–3675`):**
-A naive union bound over places swapping between three Witt probes would blow up with the field degree `[K : ℚ]`. Instead, expanding `(E_v + Y_v)^{\otimes m}` and separating terms with `≤ αm` copies of `Y_v` gives a loss **uniform in `[K : ℚ]` and menu size** (for `h₀ > 2 ln(2) / σ`, checked in [[C25]]):
+**2 · Placewise Choice Uniform in Degree *and* Menu Size (`Proposition prices:menu`, `l.3658–3675`):**
+A naive union bound over places swapping among probes would blow up with both `[K : ℚ]` and the number of available decompositions. Instead, expanding `(E_v + Y_v)^{\otimes m}` and separating terms with `≤ αm` copies of `Y_v` gives a loss **uniform in both `[K : ℚ]` and the number of available choices** (for `h₀ > 2 ln(2) / σ`, checked in [[C25]]):
 \[
 H(X) \;\le\; \max_v H(Y_v) \;+\; w \ln\!\left(\frac{3}{2^\alpha - 1}\right),
 \qquad \alpha = \frac{\sigma}{2(\sigma + 20)}.
 \]
-*(Source quirk: line 3674 writes `log` meaning `ln`, yet keeps `2^α` inside the fraction! We reproduce that verbatim in Lab 7 and [[C25]].)*
+*(Here `log` means `ln` (nats), `2^α = e^{α ln 2}` is purely dimensionless, and the constant **`3`** comes from the binomial/power-split argument—not from the number of probes! And notice why `max_v H(Y_v)` is a global menu bound: each `Y_v` lives over `K` and has a single global `H(Y_v)`, so `max_v` takes the worst over the finite set of chosen decompositions `Y_v` across places.)*
 
 **3 · Integral Copying & Error Grouping (`m² → 2m`):**
 To keep height costs linear in `m` across the `m` positions of `X_m`, `abc` pairs indices `(x, y)` using quadratic weight `(x − y)² = x² + y² − 2xy` (vanishing **iff `x = y`**, same idea as Leopoldt's Ch. 5/CS 3 split!) and regroups `m²` cross-pair error terms into just **`2m`** blocks (`2·4 = 8 < 16` in [[C25]]).
@@ -89,7 +94,7 @@ Compute the exact triples `(a, b, c) = (1, 3^{2^j} − 1, 3^{2^j})`, factor `b`,
 
 :::exercise Exercise 4.2 (CS 4) · Break-This: Check `prices:loss` at `σ → ∞` and `σ = 0.1`
 With `α = σ / (2(σ + 20))` and `loss(σ, w) = w ln(3 / (2^α − 1))`:
-1. Does `loss(σ, w)` ever reach `0` as `σ → ∞`? Compute its exact floor!
+1. Does `loss(σ, w)` ever reach `0` as `σ → ∞`? Compute its exact floor—and note why it is **independent of the menu size**!
 2. At `σ = 0.1`, compute `α`, `loss(0.1, w)`, and the minimum height `h₀ > 2 ln(2) / σ`.
 
 :::hint
@@ -97,15 +102,15 @@ As `σ → ∞`, `α → 1/2`, so `2^α − 1 → √2 − 1 ≈ 0.4142`.
 :::
 
 :::solution
-1. **No!** As `σ → ∞`, `α → ½`, so `loss(σ, w) → w ln(3 / (√2 − 1)) = w ln(3(√2 + 1)) ≈ 1.980·w` nats—the irreducible combinatorial price of choosing among 3 probes per place!
-2. At `σ = 0.1`: `α = 0.1 / 40.2 ≈ 0.002488`, `2^α − 1 ≈ 0.001726`, `loss ≈ 7.46·w` nats, and `h₀ > 2 ln(2) / 0.1 ≈ 13.86`. Tiny local savings force both larger heights and larger placewise loss.
+1. **No!** As `σ → ∞`, `α → ½`, so `loss(σ, w) → w ln(3 / (√2 − 1)) = w ln(3(√2 + 1)) ≈ 1.980·w` nats—an **absolute constant** from the `m`-power binomial split in `prices:menu` (independent of both `[K : ℚ]` and how many decompositions are in the menu!). And when applied to a large tensor power `X^{⊗m}`, a fixed `1.980·w` overhead **vanishes per copy** (`(1.980·w)/m → 0`)!
+2. At `σ = 0.1`: `α = 0.1 / 40.2 ≈ 0.002488`, `2^α − 1 ≈ 0.001726`, `loss ≈ 7.461·w` nats, and `h₀ > 2 ln(2) / 0.1 ≈ 13.863`. Tiny local savings force both larger heights and larger placewise loss.
 :::
 :::
 
 :::exercise Exercise 4.3 (CS 4) · Creative: Compute the Width `W(S)` of `abc`'s Flat Trapezoid!
 Take the trapezoid vertices `A = (−1, 0)`, `L = (0, t)`, `M = (ℓ, t)`, `T = (ℓ + G, 0)` (with `ℓ, G, t > 0`).
 1. Compute the exact mean width `W(S) = ½ perim(conv S)`.
-2. Show that for tiny height `t ≪ 1, G`, the excess `W(S) − (ℓ + G + 1)` shrinks as **`O(t²)`** (matching Leopoldt's bent path!).
+2. Show that for tiny height **`t ≪ min(1, G)`**, the excess `W(S) − (ℓ + G + 1)` shrinks as **`O(t²)`** (matching Leopoldt's bent path!).
 
 :::hint
 Top edge length is `ℓ`, bottom edge is `ℓ + G + 1`, left slant is `√(1 + t²)`, right slant is `√(G² + t²)`.
@@ -116,7 +121,7 @@ Top edge length is `ℓ`, bottom edge is `ℓ + G + 1`, left slant is `√(1 + t
    \[
    W(S) \;=\; \ell + \frac{G + 1 + \sqrt{1 + t^2} + \sqrt{G^2 + t^2}}{2}.
    \]
-2. Expand `√(1 + t²) ≈ 1 + t²/2` and `√(G² + t²) ≈ G + t²/(2G)`. Then:
+2. When `t ≪ min(1, G)`, both `t²` and `t²/G²` are tiny, so `√(1 + t²) ≈ 1 + t²/2` and `√(G² + t²) ≈ G + t²/(2G)`. Then:
    \[
    W(S) \;\approx\; \ell + G + 1 + \frac{t^2}{4}\!\left(1 + \frac{1}{G}\right)!
    \]
@@ -131,6 +136,6 @@ Top edge length is `ℓ`, bottom edge is `ℓ + G + 1`, left slant is `√(1 + t
 :::
 
 :::source In `openai/math@25d68c071b48`
-- **Primary file:** `abc/main.tex` (Dec 11, 2026, `ln` nats): `Thm A` / `N` (`l.129–136`), `EffectiveVojta` delegation (`l.144–148`), Witt jets (`l.468–476`), `prices:menu` / `prices:loss` (`l.3661–3675`). Checked in [[C25]].
+- **Primary file:** `abc/main.tex` (Dec 11, 2026, `ln` nats): `Thm A` / `N` (`l.129–136`), `EffectiveVojta` delegation (`l.144–148`), `Thm D` (`thm:scales`, `l.253–264`), Witt jets (`l.468–476`), `prices:menu` / `prices:loss` (`l.3658–3675`). Checked in [[C25]].
 - **Outside reading:** A. Granville & T. Tucker, *It's as easy as abc* (Notices AMS 2002).
 :::

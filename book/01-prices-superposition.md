@@ -1,145 +1,136 @@
 # Chapter 1: Prices, Superposition & Why Cuts Lie
 
-Suppose three parties—call them \(A\), \(B\), and \(C\)—share a finite table of numbers \(T_{ijk}\), i.e., a **3-tensor** in \(V_A \otimes V_B \otimes V_C\). Your job is to assign a single real number \(\mathcal{P}(T)\) measuring how much *shared structure* sits inside \(T\), obeying four rules that any reasonable resource price should satisfy:
+Suppose three parties—call them \(A\), \(B\), and \(C\)—live at three points \(x_A, x_B, x_C\) in a metric space \((X, \operatorname{dist})\) and share a 3-dimensional table of numbers \(T_{ijk}\), i.e., a **3-tensor** in \(V_A \otimes V_B \otimes V_C\) (say over \(\mathbb{R}\) or \(\mathbb{C}\); standard basis vectors are \(e_1, \dots, e_d\)).
 
-- **Normalization on single wires:** A Bell pair / identity matrix \(E_{AB}(d) = \sum_{i=1}^d e_i \otimes e_i\) placed between two parties \(A\) and \(B\) costs \(\log_2 d\) bits.
-- **Additivity under parallel copies (tensor products):** Running \(T\) and \(T'\) independently adds their costs: \(\mathcal{P}(T \otimes T') = \mathcal{P}(T) + \mathcal{P}(T')\).
-- **Monotonicity under local linear maps (restrictions):** If \(T'\) can be obtained from \(T\) by applying separate linear maps \(M_A, M_B, M_C\) to each party's index space, then \(\mathcal{P}(T') \le \mathcal{P}(T)\).
-- **Superposition rule (direct sums):** Putting two disjoint systems \(T\) and \(T'\) side by side as an *alternative*—so \(T \oplus T'\) lives in \((V_A \oplus V'_A) \otimes (V_B \oplus V'_B) \otimes (V_C \oplus V'_C)\)—satisfies
-\[
-\mathcal{P}(T \oplus T') \;=\; \log_2\!\bigl(2^{\mathcal{P}(T)} + 2^{\mathcal{P}(T')}\bigr).
-\]
+Our goal is to assign a real number \(\mathcal{P}(T)\)—the **price** of \(T\) in bits—obeying four clean resource axioms, parameterized by a positive scale constant \(\alpha > 0\) (which equals the **mean width** \(W(\mathcal{S})\) of the vertex set \(\mathcal{S} = \{x_A, x_B, x_C\}\), computed in Chapter 3):
 
-In the multiplicative scale \(F(T) := 2^{\mathcal{P}(T)}\), this is Strassen's **asymptotic spectrum**: \(F(T \otimes T') = F(T)F(T')\), \(F(T \oplus T') = F(T) + F(T')\), \(F(1) = 1\), \(F(0) = 0\), and monotonicity under restriction. Taking \(\log_2\) turns addition into **soft-max (log-sum-exp)**!
+:::principle The Spectral Pricing Axioms (Log-Scale Form, With Temperature `α = W(S)`)
+Fix a finite set of **sites** \(\mathcal{S}\) placed at points \(\{x_s\}_{s \in \mathcal{S}}\) in a metric space \((X, \operatorname{dist})\). Write \(\alpha := W(\mathcal{S}) > 0\) (for two points `{s, t}`, `α = dist(x_s, x_t)`; for an equilateral triangle of side `1` in `ℝ²`, `α = 3/2`). A **spectral price** \(\mathcal{P}\) (in base-`b` logs: `b = 2` for **bits**, `b = e` for **nats**) obeys:
 
-Before worrying about theorems, drag the corners in the playground below to build intuition for **wires** (pairwise lines between two parties) versus **shared labels** (a single label shared simultaneously by *all* points in a set \(S\), whose price in Chapter 3 turns out to be **mean width** \(W(S) = \frac{1}{2}\operatorname{perim}(\operatorname{conv} S)\) in \(\mathbb{R}^2\)). Notice the rotating projection strip: averaging the shadow length over all angles recovers \(W(S)\).
+1. **Product rule:** \(\mathcal{P}(T \otimes T') = \mathcal{P}(T) + \mathcal{P}(T')\), where \(T \otimes T'\) groups each party's spaces together as \((V_A \otimes V'_A) \otimes (V_B \otimes V'_B) \otimes (V_C \otimes V'_C)\).
+2. **Sum rule (`soft_α`):** Putting two disjoint tensors side by side in \((V_A \oplus V'_A) \otimes (V_B \oplus V'_B) \otimes (V_C \oplus V'_C)\) satisfies
+   \[
+   \mathcal{P}(T \oplus T') \;=\; \operatorname{soft}_\alpha\bigl(\mathcal{P}(T), \mathcal{P}(T')\bigr)
+   \;:=\; \alpha\,\log_b\!\bigl(b^{\mathcal{P}(T)/\alpha} + b^{\mathcal{P}(T')/\alpha}\bigr),
+   \]
+   with \(\mathcal{P}(0) = -\infty\) (the zero tensor) and \(\mathcal{P}(\mathbf{1}) = 0\) (the unit rank-1 tensor \(\mathbf{1} := e_1 \otimes e_1 \otimes e_1\)).
+3. **Restriction monotonicity:** If \(T' = (M_s)_{s\in\mathcal{S}} \cdot T\) for *arbitrary* (not necessarily square or invertible) local linear maps \(M_s\), write \(T' \le T\); then \(\mathcal{P}(T') \le \mathcal{P}(T)\).
+4. **Wire normalization:** A two-party identity matrix \(E_{st}(d) := \sum_{j=1}^d e_j^{(s)} \otimes e_j^{(t)}\) (padded with \(e_1\) on every other party!) costs \(\mathcal{P}(E_{st}(d)) = \operatorname{dist}(x_s, x_t)\,\log_b d\).
+:::
+
+**Check Axiom 2 and Axiom 4 together right now!** This eliminates a classic confusion:
+- Set \(F(T) := b^{\mathcal{P}(T)/\alpha}\). Axioms 1–2 say \(F(T \otimes T') = F(T)F(T')\), \(F(T \oplus T') = F(T) + F(T')\), \(F(\mathbf{1}) = 1\), \(F(0) = 0\)—precisely a point in **Strassen's asymptotic spectrum** (a multiplicative-additive monotone invariant)!
+- Now build the **`k`-way shared-label diagonal** \(\Delta_{\mathcal{S}}(k) := \sum_{j=1}^k \bigotimes_{s \in \mathcal{S}} e_j^{(s)}\). It is literally the `k`-fold direct sum \(\mathbf{1}^{\oplus k}\), so \(F(\Delta_{\mathcal{S}}(k)) = k\) and **\(\mathcal{P}(\Delta_{\mathcal{S}}(k)) = \alpha \log_b k = W(\mathcal{S})\log_b k\)**!
+- On a `2`-point subset `S = {s, t}`, `W({s, t}) = dist(x_s, x_t)`, so Axiom 2 gives **`dist(x_s, x_t) log_b d`**—matching Axiom 4 *with zero contradiction*!
+- By contrast, a direct sum \(T^{\oplus k}\) of `k` disjoint copies of `T` adds `α log_b k` (checked for `α = 1` in [[C3]]): \(\mathcal{P}(T^{\oplus k}) = \mathcal{P}(T) + \alpha \log_b k\).
+
+*Interactive geometry preview:* In the playground below, three parties sit at draggable vertices in `ℝ²` (`dist(x_s, x_t)` = segment length; a unit wire's cost is its length times `log₂ d`). Try dragging one corner onto the opposite edge and watch the **scaled mean width** `W(S) = (π/2) × avg_θ (shadow length) = ½ perim(conv S)` track the convex hull!
 
 [[WIDGET:hero-geometry]]
 
 :::toy Anchor: The Little Coppersmith–Winograd Decoy (`ATG §1.1`)
-Why can't we just price a tensor by taking the **rank of its flattening matrices**—splitting the parties into \(A \mid BC\), \(B \mid AC\), and \(C \mid AB\)?
+Why can't we just price a tensor by **matrix flattening**—grouping party `A` as rows `i` and pairs `(b, c)` as columns, giving a matrix \(T_{i,(b,c)}\), and taking its ordinary matrix rank?
 
-Define two `d × d × d` tensors (for \(d \ge 2\)) using basis vectors \(e_1, \dots, e_d\):
-1. The **3-way shared-label diagonal:**
-   \[
-   \Delta_{ABC}(d) \;=\; \sum_{j=1}^d e_j \otimes e_j \otimes e_j.
-   \]
+Define two `d × d × d` tensors (for `d ≥ 2`) on an equilateral triangle of side `1` (so **`α = W(△) = 3/2`**):
+1. The **3-way shared-label diagonal:** \(\Delta_{ABC}(d) = \sum_{j=1}^d e_j \otimes e_j \otimes e_j\).
 2. The **little Coppersmith–Winograd tensor** (`atg/main.tex:313–321`):
    \[
    U_d \;=\; \sum_{j=2}^d \bigl(e_1 \otimes e_j \otimes e_j \;+\; e_j \otimes e_1 \otimes e_j \;+\; e_j \otimes e_j \otimes e_1\bigr).
    \]
-Notice \(U_d\) sums **three** pairwise identity matrices of size **`d − 1`**, each pinned to the dummy coordinate \(e_1\) on its third leg.
 
-- **Exact cut ranks match identically:** Across *every* bipartition (`A|BC`, `B|AC`, or `C|AB`), flatten \(U_d\) into a matrix: row \(1\) holds \(\sum_{j=2}^d e_j \otimes e_j\) (rank `1`), and rows \(2 \dots d\) hold disjoint vectors \(e_j \otimes e_1\) and \(e_1 \otimes e_j\) (rank `d − 1`). Total cut rank = **`1 + (d − 1) = d`**—the **exact same cut rank `d`** as \(\Delta_{ABC}(d)\)!
-- **Spectral prices diverge completely:** Place \(A, B, C\) at the corners of an equilateral triangle of side `1`. As Chapter 3 proves, the shared label \(\Delta_{ABC}(d)\) has price
-  \[
-  \mathcal{P}\bigl(\Delta_{ABC}(d)\bigr) \;=\; W(\triangle)\log_2 d \;=\; \tfrac{3}{2}\log_2 d.
-  \]
-  Meanwhile, \(U_d\) is obtained by taking the **direct sum** of three size-`(d − 1)` wires (`cost log₂(d − 1)` each) and **locally adding** the three copies together at each party.
-  - Under the **soft-max sum rule** directly on the three wires, \(\mathcal{P}(U_d) \le \log_2(3(d-1)) = \log_2(d-1) + \log_2 3\), which beats \(\frac{3}{2}\log_2 d\) already at **`d = 7`** (`log₂ 18 ≈ 4.170 < 1.5 log₂ 7 ≈ 4.211`).
-  - In `atg/main.tex:327–333`, the paper writes the slightly looser bound via a 3-way shared label `Δ(3)` (costing `W(△) log₂ 3 = (3/2) log₂ 3` to index which of the 3 wires is active, then adding locally):
+- **Exact cut ranks are identical (`d`):** In the `A | BC` flattening of \(U_d\), **row `1`** holds the single vector \(\sum_{j=2}^d e_j \otimes e_j\) (contributing `1` nonzero row to the matrix rank!), and each **row `j ∈ {2, …, d}`** holds `e_j ⊗ e_1 + e_1 ⊗ e_j`. All `d` rows have *completely disjoint nonzero columns*, so **`rank(A|BC) = 1 + (d − 1) = d`** (and symmetrically across `B|AC` and `C|AB`)—the exact same cut rank `d` as \(\Delta_{ABC}(d)\)!
+- **Spectral prices split wide apart:**
+  - By Axiom 2 (`α = 3/2`), \(\mathcal{P}(\Delta_{ABC}(d)) = \frac{3}{2}\log_2 d\) bits.
+  - Meanwhile, \(U_d\) is a **restriction** of the direct sum of **three** size-`(d − 1)` wires: \(E_{BC}(d-1) \oplus E_{AC}(d-1) \oplus E_{AB}(d-1)\) (the local map `M_A` sends the three disjoint basis vectors `e_1^{(1)}, e_1^{(2)}, e_1^{(3)} ↦ e_1` and merges `e_j^{(2)}, e_j^{(3)} ↦ e_j`, and cyclically for `M_B, M_C`).
+  - Each wire has distance `1`, so price `log₂(d − 1)` → **`F(U_d) ≤ 3 (d − 1)^{2/3}`**. Applying `soft_{3/2}` gives the exact bound from `atg/main.tex:327–333` (checked in [[C2]]):
     \[
-    \mathcal{P}(U_d) \;\le\; \log_2(d - 1) + \tfrac{3}{2}\log_2 3.
+    \mathcal{P}(U_d) \;\le\; \tfrac{3}{2}\log_2\!\bigl(3(d - 1)^{2/3}\bigr) \;=\; \log_2(d - 1) + \tfrac{3}{2}\log_2 3!
     \]
-    Using that formula (checked in [[C2]]), at `d = 24` the bound (`6.901` bits) still sits just above \(\Delta_{ABC}(24)\) (`6.877` bits); at **`d = 25`** (`6.962` vs. `6.966` bits), it drops strictly below—and the gap widens as `½ log₂ d` forever!
+  - At `d = 24`, the upper bound (`6.901` bits) still sits slightly above \(\Delta_{ABC}(24)\) (`6.877` bits); at **`d = 25`**, it drops strictly below (`6.962 < 6.966` bits)—and trails by **`½ log₂ d`** forever!
 
-**Moral:** Every two-way cut thinks \(U_d\) and \(\Delta_{ABC}(d)\) are equally powerful (both rank `d`). A **spectral price** sees through the decoy because it tracks how *all three* legs couple together.
+**Moral:** Every two-way cut thinks \(U_d\) and \(\Delta_{ABC}(d)\) tie (both rank `d`). Using **`soft_{3/2}`** exposes \(U_d\) as a cheap decoy!
 :::
+
+Slide **`d`** in the chart below to watch the three curves separate—flat cut rank (`log₂ d`), the 3-way target `Δ_{ABC}(d)` (`(3/2) log₂ d`), and `U_d`'s `soft_{3/2}` upper bound—crossing right at **`d = 25`**:
 
 [[WIDGET:cw-decoy]]
 
-:::principle The Spectral Pricing Axioms (Log-Scale Form)
-Let \(\mathcal{S}\) be a finite set of **sites** (parties). A **placement** attaches a point \(x_s\) in some metric space \((X, d)\) to each site \(s \in \mathcal{S}\). An **asymptotic spectral point** (in log units, a **price** \(\mathcal{P}\)) on \(\mathcal{S}\)-tensors satisfies:
+**Why not just sum or average cut log-ranks?**
+A single cut `log₂ rank(T_{A|BC})` misses wires hidden inside `BC`. Conversely, *summing* log-ranks across two cuts breaks the `soft_α` sum rule! Check the collinear 3-site tensor `T = E_{12}(d) ⊗ e_1^{(3)} + e_1^{(1)} ⊗ E_{23}(d)` on `x = (0, 1, 2)` (`W = 2`, so `α = 2`):
+- Cuts `{1}|{2,3}` and `{1,2}|{3}` each have rank `d + 1`, so summing gives **`2 log₂(d + 1) ≈ 8.175` bits** at `d = 16`.
+- Under `soft_2` on two unit wires (`F = d^{1/2}` each), the true ceiling is `2 log₂(2 · d^{1/2}) = log₂ d + 2 =` **`6.0` bits** at `d = 16`! That is an overshoot of **`+2.175` bits**—precisely [[C4]]! *(This is why "cut integrals"—averaging cut capacities over random half-planes—cannot satisfy the spectral sum rule.)*
 
-1. **Product rule:** \(\mathcal{P}(T \otimes T') = \mathcal{P}(T) + \mathcal{P}(T')\).
-2. **Sum rule (soft-max):** \(\mathcal{P}(T \oplus T') = \operatorname{soft}(\mathcal{P}(T), \mathcal{P}(T')) := \log_b(b^{\mathcal{P}(T)} + b^{\mathcal{P}(T')})\), with \(\mathcal{P}(0) = -\infty\) and \(\mathcal{P}(1) = 0\).
-3. **Restriction monotonicity:** If \(T' \le T\) (i.e., \(T' = (M_s)_{s\in \mathcal{S}} \cdot T\) via local linear maps), then \(\mathcal{P}(T') \le \mathcal{P}(T)\).
-4. **Wire normalization:** On a two-party matrix identity \(E_{st}(d)\) connecting sites \(s, t\), \(\mathcal{P}(E_{st}(d)) = d(x_s, x_t) \log_b d\).
-
-In log base \(b = 2\) we measure price in **bits** (used in `Euclidean` and `ATG`). In base \(b = e\) we measure price in **nats** (used in `Adelic`, `Simultaneous`, and *abc*). Always check the base before copying a constant!
-:::
-
-Two immediate consequences of Axioms 1–2 trip up newcomers if you don't separate them cleanly:
-
-- **Disjoint copies (`⊕`) vs. shared labels (`Δ`):** Taking a **direct sum** \(T^{\oplus k}\) puts `k` copies of \(T\) in *orthogonal* subspaces, so the sum rule gives \(\mathcal{P}(T^{\oplus k}) = \mathcal{P}(T) + \log_b k\) (only **`1 × log_b k`**—checked in [[C3]]!). By contrast, the **shared-label tensor** \(\Delta_{\mathcal{S}}(k) = \sum_{i=1}^k e_i^{\otimes \mathcal{S}}\) forces all sites to agree on \(i\), costing **`W(S) × log_b k`**!
-- **Why single cuts and cut integrals fail:** A single-cut rank \(\log_2 \operatorname{rank}(T_{A|BC})\) satisfies the sum rule, *but* assigns zero cost to wires hidden inside `BC`. Conversely, **summing or averaging** \(\log_2 \operatorname{rank}\) across multiple cuts *sees* all wires—yet **breaks the sum rule**! In [[C4]], on a **4-term** direct sum of unit wires around a square (each costing \(\log_2 d\)), the true soft-max ceiling is \(\log_2(4d) = \log_2 d + 2\) (`6.0` bits at `d = 16`), whereas summing two cut log-ranks gives \(2\log_2(d + 1) \approx 8.175\) bits—an overshoot of **`+2.175` bits**! (Even on just **two** collinear wires `E_{12}(d) ⊕ E_{23}(d)`, the ceiling is `log₂(2d) = 5.0` bits at `d = 16`, so the overshoot is `+3.175` bits!)
-
-:::axisswap What If We Swap Tensors for Quantum States or Classical Variables?
-The four pricing axioms are not special to tensors over \(\mathbb{C}\)!
-
-- **Shannon information theory (classical random variables):** Joint distributions play `T`, independent products play `⊗`, mixtures over disjoint alphabets play `⊕`, and local stochastic maps play `≤`. Shannon entropy obeys wire normalization (`1` shared random bit = `1` bit) and exact additivity—except mixtures **average** entropies linearly instead of taking log-sum-exp! That linear vs. soft-max gap explains why classical cut-set bounds are exact on single networks while tensors allow subtle algebraic cancellations.
-- **Quantum entanglement (SLOCC):** Pure states \(|\psi\rangle \in \bigotimes_s \mathcal{H}_s\) play `T`, local invertible/linear maps play **SLOCC** operations. Strassen's spectral points are literally **asymptotic SLOCC monotones**! Little CW \(U_d\) is the generalized **`W`-state** family: every single-site marginal looks almost maximally mixed (rank `d`), yet asymptotically `W`-type states carry *less* genuine tripartite GHZ entanglement (\(\Delta_{ABC}\)) than their marginals suggest.
-- **Algebraic complexity:** Replacing \(T\) with a matrix multiplication tensor links \(\mathcal{P}\) directly to Strassen's exponent \(\omega\) and the *quantum functionals* of Christandl–Vrana–Zuiddam.
+:::axisswap Swapping Tensors for Classical Probability or Quantum Entanglement
+- **Shannon information theory:** Distributions play `T`, independent products play `⊗`, disjoint mixtures `p P_1 + (1−p) P_2` play `⊕`, and local stochastic maps play `≤`. One shared random bit costs `1` bit. On mixtures, entropy equals **`p H(P_1) + (1−p) H(P_2) + h_2(p)`** (where `h_2(p) = −p log₂ p − (1−p) log₂(1−p)` is binary entropy)—and **maximizing over `p` recovers `log₂(2^{H(P_1)} + 2^{H(P_2)})` (`soft_1`) identically!**
+- **Quantum entanglement (SLOCC):** Pure states `|ψ⟩` play `T`, and local linear maps represent stochastic local operations and classical communication (**SLOCC**). `U_d` generalizes the tripartite **`W`-state** (`|100⟩+|010⟩+|001⟩`), while `Δ_{ABC}(d)` is the **`GHZ_d`** state—every single-site reduced density matrix of `U_d` has full rank `d`, yet asymptotically `U_d` carries strictly less tripartite `GHZ` entanglement per copy!
+- **Algebraic complexity:** Strassen (1987, 1988) introduced asymptotic spectra to lower-bound tensor rank and matrix multiplication exponent `ω` (Part II, CS 2).
 :::
 
 ## Exercises
 
 :::exercise Exercise 1.1 · Instructive: Flatten `U_4` by Hand
-Write out the `4 × 16` matrix flattening of \(U_4 = \sum_{j=2}^4 (e_1\otimes e_j\otimes e_j + e_j\otimes e_1\otimes e_j + e_j\otimes e_j\otimes e_1)\) across the cut `A | BC` (rows indexed by `i ∈ {1,2,3,4}`, columns by pairs `(b, c)`).
+Write out the `4 × 16` matrix flattening of \(U_4 = \sum_{j=2}^4 (e_1\otimes e_j\otimes e_j + e_j\otimes e_1\otimes e_j + e_j\otimes e_j\otimes e_1)\) across `A | BC` (rows `i ∈ {1,2,3,4}`, columns `(b, c)`).
 
-1. List the nonzero entries of each row `i = 1, 2, 3, 4`.
-2. Verify visually that the 4 rows are linearly independent, so `rank(A|BC) = 4`.
-3. Compare the soft-max sum-rule bound `log₂(3(d − 1))` and `ATG`'s conservative bound `log₂(d − 1) + (3/2) log₂ 3` with `Δ_{ABC}(4)` (`(3/2) log₂ 4 = 3` bits).
+1. List the nonzero column pairs in each row `i = 1, 2, 3, 4` and verify `rank(A|BC) = 4`.
+2. Compute `P(Δ_{ABC}(4)) = (3/2) log₂ 4` and `U_4`'s `soft_{3/2}` bound `log₂(4 − 1) + (3/2) log₂ 3`. Does `U_4` drop below `Δ_{ABC}(4)` yet?
 
 :::hint
-Row `1` collects every term with `e_1` on leg `A`. For `i ∈ {2, 3, 4}`, which terms have `e_i` on leg `A`?
+Row `1` collects every term with `e_1` on leg `A`. For `i ∈ {2, 3, 4}`, find every term with `e_i` on leg `A`.
 :::
 
 :::solution
-1. - Row `1`: `(2,2) + (3,3) + (4,4)` (three `1`s on the diagonal of `BC`).
-   - Row `2`: `(1,2) + (2,1)`.
-   - Row `3`: `(1,3) + (3,1)`.
-   - Row `4`: `(1,4) + (4,1)`.
-2. Every row has **completely disjoint nonzero columns** (no column `(b, c)` appears in two different rows!), and every row is nonzero—so the rank is trivially **`4`**, matching `Δ_{ABC}(4)`.
-3. At `d = 4`: `Δ_{ABC}(4) = 3.000` bits. Soft-max gives `log₂(3·3) = log₂ 9 ≈ 3.170` bits (still above `3`), and `ATG`'s formula gives `log₂ 3 + 1.5 log₂ 3 ≈ 3.962` bits. You need `d ≥ 7` (soft-max) or `d ≥ 25` (`ATG` bound) for the decoy to drop below `Δ_{ABC}(d)`!
+1. - Row `1`: `(2,2), (3,3), (4,4)` (one row!).
+   - Row `2`: `(1,2), (2,1)`.
+   - Row `3`: `(1,3), (3,1)`.
+   - Row `4`: `(1,4), (4,1)`.
+   Every row is nonzero and uses **disjoint column pairs**, so the 4 rows are trivially independent ⇒ **`rank(A|BC) = 4`**.
+2. `P(Δ_{ABC}(4)) = 3.000` bits, while `log₂ 3 + (3/2) log₂ 3 = (5/2) log₂ 3 ≈ 3.962` bits. Not yet! You need **`d ≥ 25`** (`27(d−1)² < d³`) for the `soft_{3/2}` bound to beat `(3/2) log₂ d`.
 :::
 :::
 
-:::exercise Exercise 1.2 · Break-This: When Does a Cut-Sum Overshoot the Sum Rule?
-Take the 3-tensor \(T = E_{12}(d) \otimes e_1^{(3)} \oplus e_1^{(1)} \otimes E_{23}(d)\) (indexing wires on `{2, …, d+1}` so the `e_1` coordinates are orthogonal to the wires) on sites `{1, 2, 3}` at positions `x₁ = 0, x₂ = 1, x₃ = 2`.
-
-1. Compute `rank({1}|{2,3})` and `rank({1,2}|{3})`.
-2. Evaluate the naive candidate price \(\tilde{\mathcal{P}}(T) := \log_2 \operatorname{rank}(\{1\}|\{2,3\}) + \log_2 \operatorname{rank}(\{1,2\}|\{3\})\) at `d = 16`.
-3. Compare against **both** the 2-wire soft-max ceiling `log₂(2d)` and [[C4]]'s 4-term square ceiling `log₂(4d)`.
+:::exercise Exercise 1.2 · Break-This: Sum of Cut Log-Ranks Breaks `soft_2`
+Consider the 3-site collinear tensor `T = E_{12}(d) ⊗ e_1^{(3)} + e_1^{(1)} ⊗ E_{23}(d)` (wires indexed on `{2, …, d+1}`) on `x_1 = 0, x_2 = 1, x_3 = 2` (so `α = W({0,1,2}) = 2`).
+1. Compute `rank({1}|{2,3})` and `rank({1,2}|{3})` (note `T` is a *restriction* of the formal direct sum `E_{12}(d) ⊕ E_{23}(d)` by identifying site `2`'s `{2..d+1}` basis).
+2. Evaluate `\tilde{P}(T) := log₂ rank({1}|{2,3}) + log₂ rank({1,2}|{3})` at `d = 16`, and verify it overshoots the **`soft_2`** ceiling `2 log₂(2 · 16^{1/2}) = 6.0` bits ([[C4]])!
+3. Sanity check: does `\tilde{P}` get each *individual* wire `E_{12}(d)` (`x = 0, 1`) and `E_{13}(d)` (`x = 0, 2`) right?
 
 :::hint
-Both summands are disjoint, so `e_1 ⊗ E_{23}(d)` contributes only `1` row to cut `{1}|{2,3}`!
+On a single wire `E_{12}(d)`, cut `{1}|{2,3}` sees rank `d` and cut `{1,2}|{3}` sees rank `1` (`log₂ 1 = 0`)!
 :::
 
 :::solution
-1. In cut `{1}|{2,3}`, rows `2..d+1` hold `e_j ⊗ e_1` (`d` independent rows) and row `1` holds `∑ e_j ⊗ e_j` (`1` row), giving rank `d + 1`. By symmetry, `rank({1,2}|{3}) = d + 1` too.
-2. At `d = 16`, \(\tilde{\mathcal{P}}(T) = 2 \log_2(17) \approx 8.1749\) bits.
-3. The 2-wire soft-max ceiling is `log₂(32) = 5.0` bits (overshoot **`+3.1749` bits**!); even a **4-term** square sum only allows `log₂(64) = 6.0` bits (overshoot **`+2.1749` bits**, matching [[C4]]!). Adding log-ranks treats *alternative* branches (`⊕`) as if they ran in *parallel* (`⊗`).
+1. In cut `{1}|{2,3}`, row `1` holds `∑_{j=2}^{d+1} e_j ⊗ e_j` (`1` row) and rows `2..d+1` hold `e_j ⊗ e_1` (`d` rows), giving rank `d + 1`. By symmetry, `rank({1,2}|{3}) = d + 1`.
+2. At `d = 16`: `\tilde{P}(T) = 2 log₂(17) ≈ 8.175` bits > **`6.0` bits**—overshooting `soft_2` by **`+2.175` bits** (matching [[C4]]!).
+3. **Yes!** On `E_{12}(d)`: `log₂ d + log₂ 1 = log₂ d` (distance `1`). On `E_{23}(d)`: `log₂ 1 + log₂ d = log₂ d` (distance `1`). On `E_{13}(d)`: `log₂ d + log₂ d = 2 log₂ d` (distance `2`)! That is why the failure is *so sneaky*—it matches every single wire and only blows up on sums!
 :::
 :::
 
-:::exercise Exercise 1.3 · Creative: Build a 4-Party Cut-Rank Decoy
-Design a **4-party** tensor \(V_d\) on `{A, B, C, D}` (corners of a unit square, `W = 2.0`, so `Δ_{ABCD}(d)` costs `2 log₂ d` bits) that:
+:::exercise Exercise 1.3 · Creative: Build a 4-Party Cut-Rank Decoy on the Unit Square
+Place `A, B, C, D` at the corners of a unit square (`α = W(□) = 2.0`, so `Δ_{ABCD}(d)` costs `2 log₂ d` bits). Build a tensor `V_d` that:
 1. Has cut rank `d` across **every** single-vertex cut (`A|BCD`, `B|ACD`, `C|ABD`, `D|ABC`),
-2. Yet is just a sum of cheap **2-party wires** pinned to dummy coordinate `e_1`, so its spectral price grows only as **`log₂ d + O(1)`**—creating a massive `1.0 · log₂ d` gap!
+2. Is a restriction of `4` unit-length wires around the cycle `AB, BC, CD, DA` (each of size `d − 1`, pinned to `e_1` on the other two legs). Using `soft_2` (`F(V_d) ≤ 4(d − 1)^{1/2}`), compute the exact threshold `d` where `V_d` drops strictly below `Δ_{ABCD}(d)`!
 
-*Bonus:* What happens to the **balanced `2|2` cut** `AB | CD` on your construction?
+*Bonus:* What is the balanced `2|2` cut rank **`rank(AB | CD)`**?
 
 :::hint
-Place four wires around the cycle `A–B`, `B–C`, `C–D`, `D–A` (each of size `d − 1`, pinned to `e_1` on the other two legs)!
+Set `V_d = ∑_{j=2}^d (e_j e_j e_1 e_1 + e_1 e_j e_j e_1 + e_1 e_1 e_j e_j + e_j e_1 e_1 e_j)`. Under `soft_2`, `P(V_d) ≤ 2 log₂(4(d−1)^{1/2}) = log₂(d−1) + 4`.
 :::
 
 :::solution
-Set \(V_d = \sum_{j=2}^d (e_j e_j e_1 e_1 + e_1 e_j e_j e_1 + e_1 e_1 e_j e_j + e_j e_1 e_1 e_j)\).
-1. At vertex `A`, row `1` sums the two wires missing `A` (rank `1`), and each row `j ∈ {2, …, d}` holds `e_j e_1 e_1 + e_1 e_1 e_j`—giving `d − 1` nonzero rows with completely disjoint supports! Total rank = `1 + (d − 1) = d` at every single-vertex cut.
-2. By the soft-max sum rule on 4 unit-length wires, \(\mathcal{P}(V_d) \le \log_2(4(d-1)) = \log_2(d-1) + 2\) bits—beating `Δ_{ABCD}(d)` (`2 log₂ d` bits) for every `d ≥ 4` (even at `d = 4`, `log₂ 12 ≈ 3.585 < 4.000`!).
-3. **Bonus surprise on `AB | CD`:** Wire `AB` puts `(j,j)` on rows and `(1,1)` on columns (`rank 1`), wire `CD` puts `(1,1)` on rows and `(j,j)` on columns (an *orthogonal* `rank 1`!), while `BC` and `DA` contribute `2(d − 1)` disjoint rank-1 terms (`(1, j) ↔ (j, 1)` and `(j, 1) ↔ (1, j)`). So `rank(AB|CD) = 2 + 2(d − 1) = 2d`, **double** `Δ_{ABCD}(d)`'s rank `d`—yet `V_d` is *still* way cheaper spectrally than `Δ_{ABCD}(d)`! Even balanced cuts can be fooled in the opposite direction.
+1. At `A`, row `1` collects the two wires missing `A` (`BC` and `CD`, one nonzero row), while each row `j ∈ {2, …, d}` holds `e_j e_1 e_1 + e_1 e_1 e_j` from `AB` and `DA` (`d − 1` disjoint rows). Total rank = `1 + (d − 1) = d` on all four single-vertex cuts!
+2. Under `soft_2`, each unit wire costs `log₂(d − 1)` so `F = (d − 1)^{1/2}`, giving `P(V_d) ≤ 2 log₂(4(d−1)^{1/2}) = log₂(d − 1) + 4`. Compare with `2 log₂ d`: `16(d − 1) < d² ⇔ (d − 8)² > 48`, which fails at `d = 14` (`208 > 196`) and holds for all **`d ≥ 15`** (`d = 15`: `16·14 = 224 < 225`, `log₂ 14 + 4 ≈ 7.807 < 2 log₂ 15 ≈ 7.814`).
+3. **Bonus `AB | CD`:** Wire `AB` gives `(∑ e_j e_j) ⊗ (e_1 e_1)` (`rank 1`), wire `CD` gives `(e_1 e_1) ⊗ (∑ e_j e_j)` (orthogonal `rank 1`), `BC` gives `d − 1` disjoint entries `(1,j)↔(j,1)`, and `DA` gives `d − 1` disjoint entries `(j,1)↔(1,j)`. Total **`rank(AB|CD) = 2d`**—double `Δ_{ABCD}(d)`'s rank `d`, yet asymptotically far cheaper!
 :::
 :::
 
-:::limit Conceptual Limit: Axioms Alone Don't Tell You What \(\mathcal{P}\) Equals
-The pricing axioms are easy to state—and **Strassen's duality theorem** (1988) guarantees that spectral points exist and characterize asymptotic restriction. Yet *existence* tells you almost nothing about their geometry! To force geometry out of algebra, Chapter 2 asks: **what happens when we require a single metric space to house ALL finite wire diagrams simultaneously?**
+:::limit Conceptual Limit: Axioms Alone Don't Tell You What `P` Equals
+Strassen's duality theorem (1988) guarantees that spectral points exist and characterize *asymptotic* restriction (`T^{⊗n} → T'^{⊗(n+o(n))}`). Yet existence tells you almost nothing about their geometry! Chapter 2 asks: **what happens when we demand a single metric space house ALL finite wire diagrams simultaneously?**
 :::
 
 :::source In `openai/math@25d68c071b48`
-- **Spectral axioms & soft-max sum rule:** `euclidean/prices.tex` (§2.1) and `atg/main.tex` (§1.1), both using \(\log_2\) (bits). Checked in [[C3]].
-- **Little Coppersmith–Winograd decoy:** `atg/main.tex:313-333` (§1.1, absent from `euclidean/`). Checked in [[C2]].
-- **Cut-integral overshoot:** `euclidean/` and `atg/` Appendix A. Checked in [[C4]].
-- **Lean status:** `lean/.../Tensor/Price.lean:69-80` defines a synthetic upper bound `TP` where `TP L 0 0` holds, whereas prose sets \(F(0) = 0\) and \(\mathcal{P}(0) = -\infty\).
-- **Outside reading:** V. Strassen, *Relative bilinear complexity and matrix multiplication* (1987); J. Zuiddam, *The asymptotic spectrum of graphs and the Shannon capacity* (2019); M. Christandl, P. Vrana, J. Zuiddam, *Universal points in the asymptotic spectrum of tensors* (JAMS 2023).
+- **Spectral axioms & `soft_{W(S)}` sum rule:** `euclidean/prices.tex` (§2.1) and `atg/main.tex` (§1.1), `log₂` bits. Checked in [[C3]] (`α = 1`).
+- **Little CW decoy:** `atg/main.tex:313-333`. Checked in [[C2]].
+- **Cut-integral overshoot:** `euclidean/` and `atg/` App. A. Checked in [[C4]].
+- **Lean status:** `lean/.../Tensor/Price.lean:69-80` defines a synthetic upper-bound predicate `TP` (where `TP L 0 0` holds, unlike prose `P(0) = −∞`).
+- **Outside reading:** V. Strassen (1987, 1988); J. Zuiddam (2019); M. Christandl, P. Vrana, J. Zuiddam (JAMS 2023).
 :::

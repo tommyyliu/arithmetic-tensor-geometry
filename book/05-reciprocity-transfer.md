@@ -1,143 +1,130 @@
 # Chapter 5: Reciprocity & Transfer — From Tensor Rank to Number Fields
 
-Suppose you hold a powerful **two-error tensor bound** from Chapter 4: *"if \(Y = Z + G + E\) with \(G \in 2^q\mathbb{Z}\), \(Z \in 2^{-b}\mathbb{Z}\), and \(\|E\|_F \le \varepsilon\), then \(Z\) cannot have small rank (or small price)."*
+Chapter 4 gives us a two-error tensor bound over `ℤ`: *"if `Y = Z + G + E` with `G ∈ 2^q ℤ`, `Z ∈ 2^{-b} ℤ` (`b ≪ q`), and `‖E‖_F ≤ ε`, then `Z` cannot have low rank (or low price)."*
 
-How does that say anything about algebraic numbers in a number field \(K\) (like \(\mathbb{Q}(\sqrt{2})\) or \(\mathbb{Q}(\zeta_m)\)), where you care about **real/complex embeddings** \(\sigma: K \hookrightarrow \mathbb{C}\), **height** \(M\), and **prime divisibility**?
+Now we export that tool to **algebraic numbers** inside a number field `K` (like `ℚ(√2)` or `ℚ(ζ_m)`). Before touching a single lemma, take 60 seconds for the exact algebraic number theory vocabulary this chapter uses—starting right from `ℚ`!
 
-That translation is the **Transfer Machine** (`ATG §16`). It runs on three gears:
-1. **Scalar Product Formula** (the 1D shadow you're trying to imitate for tensors),
-2. **Banaszczyk Covering Lemma** (finding a multiplier \(\xi \in \mathcal{O}_K\) sending a target into \(2^q\mathbb{Z}\) via the field trace), and
-3. **Laurent Truncation via Lagrange Interpolation** (rounding parameters *without* triggering Chapter 4's `b ≥ q` blowup).
+:::reading A CS Student's 60-Second ANT Survival Kit (via `ℚ` and `ℚ(√2)`)
+- **Product formula on `ℚ`:** Every nonzero rational `a/b` satisfies `|a/b|_∞ · ∏_p |a/b|_p = 1`, so taking `log₂` gives `log₂|a/b|_∞ + ∑_p log₂|a/b|_p = 0`.
+- **Number field `K` & ring of integers `𝒪_K`:** A finite extension of `ℚ` of degree `d_K = [K : ℚ]` (e.g. `K = ℚ(√2)`, `d_K = 2`, `𝒪_K = ℤ[√2]`). It has `d_K` embeddings `σ : K ↪ ℂ` (real or conjugate complex pairs).
+- **Places `v`, local degrees `d_v`, weights `n_v = d_v / d_K`:** Each embedding (or complex pair, `d_v = 2`) is an **archimedean place `v | ∞`** (`∑_{v|∞} d_v = d_K`, `∑_{v|∞} n_v = 1`). Each prime ideal `𝔭 ⊂ 𝒪_K` above a rational prime `p` is a **finite place `v | p`**: in `ℚ(√2)`, **`5`** stays prime (*inert*, 1 place with `d_v = 2, n_v = 1`), while **`7 = (3+√2)(3−√2)`** splits into two places (`d_v = 1, n_v = ½` each). The normalized product formula is **`∑_v n_v log₂ |c|_v = 0`**, and the logarithmic **height** is `h₂(c) := ∑_v n_v log₂⁺ |c|_v` (where `log₂⁺ x = max(0, log₂ x)`).
+- **Field trace & discriminant:** `Tr_{K/ℚ}(x) = ∑_σ σ(x) ∈ ℤ` (for `x ∈ 𝒪_K`). Embedding `𝒪_K` into `ℝ^{d_K}` via its `d_K` embeddings gives a lattice of covolume **`|disc K|^{1/2}`** (`disc ℚ(√2) = 8`, `disc ℚ(√5) = 5`, `disc ℚ(i) = −4`).
+- **Dual lattice `L*`, `λ_1(L*)`, covering radius `μ(L)`:** `L* = {y : ⟨y, x⟩ ∈ ℤ ∀x ∈ L}`, `λ_1(L*)` is the length of its shortest nonzero vector, and `μ(L)` is the maximum distance from any point of `ℝ^{d_K}` to the nearest point of `L`.
+:::
 
 :::toy Anchor: The 1-Dimensional Scalar Liouville Shadow (`ATG §1.3`)
-Watch the product formula work on a *single number* \(c \in K^\times\).
-Suppose \(c\) has logarithmic height at most \(M\) (\(h_2(c) = \sum_v n_v \log_2^+ |c|_v \le M\)), where the normalized local weights satisfy \(\sum_{v\mid\infty} n_v = 1\) and \(\sum_v n_v \log_2 |c|_v = 0\). Suppose \(|c|_v \le 2^{-Q}\) on a subset of archimedean places of total weight \(\rho \in (0, 1]\).
-
-Splitting the product formula sum gives:
+Watch the product formula work on a single number `c ∈ K^×` with height `h₂(c) ≤ M` that is **`2^{-Q}`-tiny** on a set of archimedean places of total weight `ρ ∈ (0, 1]`.
+Splitting `∑_v n_v log₂ |c|_v = 0` gives:
 \[
-0 \;=\; \sum_v n_v \log_2 |c|_v
-\;\le\; -\rho Q + \sum_{\text{other } v} n_v \log_2^+ |c|_v
-\;\le\; -\rho Q + M
+0 \;\le\; -\rho Q + \sum_{\text{other } v} n_v \log_2^+ |c|_v \;\le\; -\rho Q + M
 \quad\Longrightarrow\quad \rho\,Q \;\le\; M!
 \]
-(Note: if a paper instead bounds the **archimedean** height and **finite** denominator height separately by `M` each, the right-hand side relaxes to **`ρQ ≤ 2M`**—which is the conservative bound checked in [[C15]]!)
+*(If archimedean and finite heights are each bounded by `M` separately, this relaxes to `ρQ ≤ 2M`, checked in [[C15]].)*
+Try `c = (√2 − 1)^{10}` in `ℚ(√2)` ([[C15]]): finite `|c|_v = 1`, tiny at `σ₁` (`ρ = ½`, `Q = 10 log₂(√2 + 1) ≈ 12.716`), huge at `σ₂` (`M = Q/2 ≈ 6.358`) → **`ρQ = M`!**
 
-Try `c = (√2 − 1)^{10}` in `K = ℚ(√2)` ([[C15]]): it is an algebraic unit (`|c|_v = 1` at all finite `v`), tiny at `σ₁` (`ρ = 1/2`, `Q = 10 log₂(√2 + 1) ≈ 12.715`), and large at `σ₂` (`M = Q/2 ≈ 6.358`), hitting **`ρQ = M`** with exact equality!
-
-**The goal of tensor transfer** (`atg/main.tex:368–383`) is to prove an analogous inequality \(\rho Q < H / g^4\) for a whole **tensor** \(T\) over \(K\) (with logarithmic size/height `H`) whenever \(T\) stays within \(2^{-Q}\) of a **polynomial certificate** whose spectral price is `≤ w(Y) − g` at the selected places (and `≤ w(Y) + 1` at all conjugates)!
+**Goal of tensor transfer (`atg/main.tex:368–383`):** Prove **`ρQ < H / g^4`** for a tensor `T` over `K` (log-size/denominator bound `H`) whenever `T` is within `2^{-Q}` of a **polynomial certificate**—a low-degree algebraic tensor family whose price is `≤ w(Y) − g` at the selected places (and `≤ w(Y) + 1` at all other conjugates)!
 :::
 
 :::principle The Three Gears of the Transfer Machine (`ATG §16`)
 
-**Gear 1 · Field Trace & Banaszczyk Covering (`Lemma 16.3`, [[C16]]):**
-First, see how the **field trace** lands inside `2^q ℤ` on a tiny toy (`K = ℚ(√2)`): take `ξ = 2^q` and `x = a + b√2 ∈ ℤ[√2]`. Its conjugates are `a ± b√2`, so the `√2` cancels identically:
+**Gear 1 · Why `ξ = 2^q` Alone Fails — Field Trace & Banaszczyk Covering (`Lem 16.3`, [[C16]]):**
+On `K = ℚ(√2)`, multiplying `x = a + b√2 ∈ ℤ[√2]` by `ξ = 2^q` yields `Tr(2^q x) = 2^{q+1} a ∈ 2^q ℤ` ([[C22]]). **Wait—why isn't `ξ = 2^q` enough?** Because if `T` is *close* to `Y` at `σ₁`, multiplying by a giant `ξ = 2^q` blows up the conjugate errors `σ₂(ξ T)` by `2^q`, wrecking Hadamard's bound!
+Instead, we need a **small** multiplier `ξ ∈ L` in a scaled lattice `L = diag(2^{-r_v}) 𝒪_K` (shifted to hit prescribed remainders mod `2^q`). By AM–GM on the `d_K` coordinates of `L*` (`‖y‖₂ ≥ √d_K · 2^{∑ n_v r_v} · |disc K|^{-1/d_K}`), choosing radii `r_v` with the **exact** threshold
 \[
-\operatorname{Tr}_{K/\mathbb{Q}}(\xi x) \;=\; 2^q(a + b\sqrt{2}) + 2^q(a - b\sqrt{2}) \;=\; 2^{q+1} a \;\in\; 2^q\mathbb{Z}!
+\sum_v n_v r_v \;\ge\; \log_2\!\bigl(\sqrt{d_K}\,|\operatorname{disc} K|^{1/d_K}\bigr)
+\quad\bigl(\text{equiv. } \sum_v d_v r_v \ge \log_2(d_K^{d_K/2}\,|\operatorname{disc} K|)\bigr)
 \]
-(Verified in [[C22]]!) For a general number field `K` of degree `r = [K : ℚ]` and discriminant `disc K`, you want to find a *small* lattice vector `ξ` inside a scaled fractional ideal `L` (so `‖ξ‖` doesn't blow up Hadamard's bound) matching prescribed target remainders modulo `2^q`.
-Embed `L` in `ℝ^r` with placewise radii `2^{r_v}` (local degrees `d_v`, `∑ d_v = r`). AM–GM bounds the shortest vector of the dual lattice `L*` via
+guarantees **`λ_1(L*) ≥ d_K`**. By **Banaszczyk's transference theorem**, the covering radius satisfies **`μ(L) ≤ d_K / (2 λ_1(L*)) ≤ ½ < 1`**—so every target shift sits within distance `½` of a lattice vector `ξ`! *(Verified tightly across `ℚ(√5)`, `ℚ(√2)`, `ℚ(i)`, and `ℚ(√101)` in [[C16]].)*
+
+**Gear 2 · The `g < 1/√15` Small-Gap Budget (`Thm 16.4`, [[C11]]):**
+Assuming for contradiction that **`ρQ = γ H / g^4`** (`γ ≥ 1`, `g` the certificate gap), `ATG §16.3` normalizes the tensor-power inequality per unit of `H/g²`: the selected places yield signal `γ / (3g²)`, while the covering radius (`1`) and the four archimedean/conjugate/truncation/error losses (`4`) subtract `5`:
 \[
-\sum_v d_v r_v \;\ge\; \log_2\!\bigl(r\,|\operatorname{disc} K|^{1/r}\bigr) \;\Longrightarrow\; \lambda_1(L^*) \;\ge\; r,
+\text{Net budget} \;=\; \frac{\gamma}{3g^2} - 1 - 4 \;>\; 0 \quad\Longleftrightarrow\quad g \;<\; \sqrt{\frac{\gamma}{15}} \;\approx\; 0.2582\ (\gamma = 1).
 \]
-and **Banaszczyk's transference theorem** guarantees covering radius `≤ r / (2 λ_1(L*)) < 1`—so you can always shift an arbitrary point within distance `1` of the lattice `L`! (Checked on `ℚ(√5)`, `ℚ(√2)`, `ℚ(i)` in [[C16]].)
+Positive net budget triggers the contradiction—proving **`ρQ < H / g^4`** in the small-gap regime `g < 1/√15`! *(Note: `3` and `4` are the normalized constants from `Thm 16.4`'s tensor-power balancing step; inspect the phase curve below.)*
 
-**Gear 2 · The `g < 1/√15` Covering Budget (`Theorem 16.4`, [[C11]]):**
-Inside the normalized balance of `ATG Thm 16.4`, assume `ρQ = γ H / g^4` (baseline `γ = 1`), where `g` is the spectral gap `w(Y) − P` of the local polynomial certificate. In `ATG §16.3`'s normalized accounting per unit of `H/g²`, the selected places contribute a positive gain of `γ / (3g²)`, while the covering radius (`1`) and the four archimedean/conjugate/truncation/error budgets (`4`) subtract `5`:
+**Gear 3 · Rounding Parameters, *Not* Products (`Lem 16.2`, [[C22]]):**
+Suppose tensor entries are **products of `d` factors**, each rounded to `s` binary digits with exponents in `[−s, +s]`. Expanding naively drops entries into `2^{-ds} ℤ` (`b = ds`), waking up Ch. 4's impostor!
+Instead, replace `2` by a formal variable `z` and keep the product **factored** as `W(z) = ∑_{e=-ds}^{ds} c_e z^e`. The truncated matrix we actually want,
 \[
-\text{Net budget} \;=\; \frac{\gamma}{3g^2} - 1 - 4 \;>\; 0 \quad\Longleftrightarrow\quad g \;<\; \sqrt{\frac{\gamma}{15}} \;\approx\; 0.2582\ (\text{at }\gamma = 1).
+Z_0 \;:=\; \bigl[z^{\ge -b} W(z)\bigr]_{z=2} \;=\; \sum_{e=-b}^{ds} c_e 2^e,
 \]
-*(Epistemic note: the widget below lets you inspect this exact normalized inequality from `Thm 16.4`; the individual constants `3` and `4` come from the proof's tensor-power balancing step rather than an elementary formula.)*
-
-**Gear 3 · Rounding Parameters, *Not* Products (`Lemma 16.2`, [[C22]]):**
-Suppose your tensor entries are **products of `d` numbers**, each rounded to `s` binary digits (`2^{-s}ℤ`).
-Expanding the product naively puts entries in **`2^{-ds}ℤ`** (`b = ds`), blowing past `q` and waking up Chapter 4's `2×2` impostor (or Case Study 3's `det = −1` flooring disaster on `⌊(1/32)[[25,35],[35,49]]⌋`).
-
-**The fix:** Replace the base `2` by a formal variable `z` while keeping every factor **unexpanded** inside a Laurent polynomial \(W(z) = \sum_{e=-ds}^{ds} c_e z^e\). The truncated value you actually want—\(Z_0 = [z^{\ge -b} W(z)]_{z=2}\)—is a **linear functional** on the `(2ds + 1)`-dimensional space of Laurent polynomials of span `[-ds, ds]`. So **Lagrange interpolation** at any `2ds + 1` distinct nonzero nodes \(x_1, \dots, x_{2ds+1}\) gives:
+is a linear functional on the `(2ds + 1)`-dimensional space `span{z^{-ds}, …, z^{ds}}`. By **Lagrange interpolation** at `2ds + 1` distinct **odd** integer nodes `x_1, …, x_{2ds+1}`:
 \[
-Z_0 \;=\; \sum_{k=1}^{2ds+1} \lambda_k\,W(x_k)
+Z_0 \;=\; \sum_{k=1}^{2ds+1} \lambda_k\,W(x_k)!
 \]
-**identically**, throwing away every term `e < −b` with zero error while every `W(x_k)` stays factored!
-
-*Sharp student question:* **"Wait—don't the Lagrange coefficients `λ_k` introduce huge denominators that ruin `b ≪ q`?"**
-Great catch! The nodes `x_k` are **chosen** as small fixed integers/dyadic points (depending only on `ds`, *not* on the huge tensor entries!), so all `λ_k` share a single modest denominator independent of `H` and `q`—and you can clear/absorb `log₂(2ds + 1)` plus the weight height into the `O(ds)` term, tiny compared to `q`!
+**The punchline:**
+- Each `W(x_k)` stays **factored**, preserving its low tensor price (so the sum rule only adds **`+ log₂(2ds + 1)`** instead of breaking the factorization!).
+- The discarded `e < −b` tail becomes part of the tiny real error `E`!
+- Picking **odd** integer nodes `x_k` keeps `x_k` invertible mod `2^q` (`v_2 = 0`), and although Lagrange denominators divide `(2ds + 1)!` (odd denominator height `Θ(ds log ds)`), their **`2`-adic** denominator exponent is only `O(ds)` and can be cleared cleanly by a single scalar independent of `H` and `q`!
 :::
 
 [[WIDGET:covering-budget]]
 
-Test Gear 3 directly in Lab 4 below—pick any Laurent polynomial of degree `ds = 3` (`7` nodes), drop the negative tail `e < −b`, and watch Lagrange interpolation reconstruct `Z_0` from the 7 untruncated evaluations (checked in [[C22]]):
+Test Gear 3 directly in Lab 4 (`ds = 3`, `7` nodes, exact reconstruction of `Z_0`, [[C22]]):
 
 [[WIDGET:lab-transfer-toy]]
 
-:::axisswap Function Fields & the Single-Flattening Bypass
-- **Single-flattening bypass (`ATG Thm 16.5 → Cor 16.8`):** Unlike `Thm 16.4`, Theorem 16.5 invokes *only* Chapter 4's single-cut **Theorem 2.1**, skipping **Unverified Wall 2** completely! It is the highest-priority path for an independent verifier.
-- **Finite-prime transfer (`ATG Thm 16.7`):** Swap archimedean smallness (`|c|_∞ ≤ 2^{-Q}`) for **`p`-adic smallness** (`|c|_p ≤ p^{-Q}`), keeping `2` as the auxiliary trace prime.
-- **Function field `𝔽_q(t)`:** Replace Banaszczyk's lattice transference theorem by **Riemann–Roch** on a curve (exact dimension count!), and replace `2`-adic rounding by formal truncation in `t`. Lagrange interpolation works identically!
+:::axisswap The Single-Flattening Bypass (`Thm 16.5`) & Function Fields
+- **Single-flattening bypass (`ATG Thm 16.5 → Cor 16.8`):** Applies the exact same Banaszczyk + trace + Lagrange pipeline to a **single matrix flattening** using only Ch. 4's **Theorem 2.1**, skipping **Unverified Wall 2** completely!
+- **Finite-prime transfer (`ATG Thm 16.7`):** Swaps archimedean smallness for `p`-adic smallness (`|c|_p ≤ p^{-Q}`, `p ≠ 2`), keeping `2` as the auxiliary trace prime.
+- **Function fields `𝔽_q(t)`:** Replaces Banaszczyk lattice covering by **Riemann–Roch** on a curve (exact vector-space dimension counting!) and `2`-rounding by truncation in `t`.
 :::
 
 ## Exercises
 
-:::exercise Exercise 5.1 · Instructive: Exact Scalar Shadow on `ℚ(√2)` + `ℚ(√2)` Trace
-1. Take \(c = (3 - 2\sqrt{2})^4 / 5 \in \mathbb{Q}(\sqrt{2})^\times\) (checked in [[C15]]!). Compute `|c|_1`, `|c|_2`, and `|c|_5`, confirm the product formula `½ log₂|c|_1 + ½ log₂|c|_2 + log₂|c|_5 = 0`, and check `ρQ ≤ M` (with `ρ = ½`).
-2. Take `ξ = 2^6 = 64` and `x = 3 + 5√2`. Compute `Tr_{ℚ(√2)/ℚ}(ξ x)` and confirm it lies in `2^6 ℤ`.
+:::exercise Exercise 5.1 · Instructive: Exact Scalar Shadow on `ℚ(√2)` + Field Trace
+1. Take `c = (3 − 2√2)^4 / 5 ∈ ℚ(√2)^×` ([[C15]]). Note `5` is **inert** in `ℚ(√2)` (`n_5 = 1`, `|1/5|_5 = 5`), while `3 − 2√2 = (√2 − 1)²` is a unit (`|c|_v = 1` at all other finite primes!). Verify the product formula and `ρQ = M` (with `ρ = ½`).
+2. Take `ξ = 64 = 2^6`, `x = 3 + 5√2`: verify `Tr_{ℚ(√2)/ℚ}(ξ x) ∈ 2^6 ℤ`.
 
 :::hint
-Note `3 − 2√2 = (√2 − 1)²` is a unit, so `(3−2√2)(3+2√2) = 1`. Thus `|1/5|_5 = 5` is the only nontrivial finite absolute value!
+`(3 − 2√2)^4 = (17 − 12√2)² = 577 − 408√2`, and `(3 − 2√2)(3 + 2√2) = 1`.
 :::
 
 :::solution
-1. First note `(3 − 2√2)^4 = (17 − 12√2)² = 577 − 408√2 ≈ 0.0008666`, so `|c|_1 ≈ 0.0001733`, `|c|_2 = (577 + 408√2)/5 ≈ 230.80`, and `|c|_5 = 5`. Check product: `|c|_1 |c|_2 = 1/25`, so `√(|c|_1 |c|_2) · |c|_5 = (1/5)·5 = 1` (log sum `= 0`!). Now `Q = −log₂|c|_1 ≈ 12.494`, `ρQ = 6.247`, and `M = ½ log₂(230.80) + log₂(5) ≈ 3.925 + 2.322 = 6.247` → **`ρQ = M` with exact equality**!
-2. `Tr(64(3 + 5√2)) = 64(3 + 5√2) + 64(3 − 5√2) = 128 · 3 = 384 = 6 · 64 ∈ 2^6 ℤ`!
+1. `|c|_1 = (577 − 408√2)/5 ≈ 0.0001733`, `|c|_2 = (577 + 408√2)/5 ≈ 230.80`, `|c|_5 = 5`. Check: `√(|c|_1 |c|_2) · |c|_5 = (1/5)·5 = 1` (log sum `= 0`!). `Q = −log₂|c|_1 ≈ 12.494`, `ρQ ≈ 6.247`, and `M = ½ log₂(230.80) + log₂(5) ≈ 3.925 + 2.322 = 6.247 = ρQ`!
+2. `Tr(64(3 + 5√2)) = 128 · 3 = 384 = 6 · 64 ∈ 2^6 ℤ`!
 :::
 :::
 
-:::exercise Exercise 5.2 · Break-This: Why `2ds` Nodes Fail in Lemma 16.2
-Suppose a product combines `d = 4` factors, each in `z^{-5}, …, z^5` (`ds = 20`), and we want `Z_0 = [z^{\ge -2} W(z)]_{z=2}`.
-1. Compare naive expansion (`b = ds = 20`) against `q = 15` in Chapter 4's fraction `q / (q + b)`.
-2. Prove explicitly that **no** linear functional using only **`2ds = 40`** evaluations `W(x_1), …, W(x_{40})` can recover `Z_0` for all `W` of span `[-20, 20]`.
+:::exercise Exercise 5.2 · Break-This: When Do `2ds` Nodes Fail in Lemma 16.2?
+With `d = 4, s = 5` (`ds = 20`) and target `Z_0(W) = [z^{≥−2} W(z)]_{z=2}`:
+1. Compare naive expansion (`b = 20`) against `q = 15` in `q / (q + b)`.
+2. For **generic** distinct nonzero nodes `x_1, …, x_{40}`, prove no linear combination `∑_{k=1}^{40} λ_k W(x_k)` recovers `Z_0(W)` for all `W ∈ span{z^{-20}, …, z^{20}}`—and as a bonus surprise, find **`2` nodes** that *accidentally* work for `ds = 1` (`Z_0 = c_0 + 2c_1`)!
 
 :::hint
-Construct a *nonzero* Laurent polynomial `P(z) ∈ span{z^{-20}, …, z^{20}}` that vanishes at every node `x_1, …, x_{40}`!
+Build `P(z) = z^{-20} ∏_{k=1}^{40} (z − x_k)`. For the `ds = 1` accident, solve `Z_0((z − x_1)(z − x_2)/z) = 0`!
 :::
 
 :::solution
-1. Naive expansion gives `b = 20 > q = 15`, dropping `q/(q+b)` to `15/35 ≈ 0.429` (below `1/2`, letting the impostor slip through!).
-2. Consider `P(z) := z^{-20} ∏_{k=1}^{40} (z − x_k)`. Its lowest power is `z^{-20}` and highest is `z^{20}`, so `P` lies in our space—yet **`P(x_k) = 0` for all `k = 1..40`**, forcing any linear combination `∑ λ_k P(x_k)` to return `0`. Meanwhile, the leading term of `P(z)` is `+1 · z^{20}`, so `[z^{\ge -2} P(z)]_{z=2}` is generically **nonzero** (and you can add `z^{20} + 1` adjustments if it happened to cancel at `z = 2`!). Thus **`2ds + 1 = 41` nodes is sharp.**
+1. `q/(q+b) = 15/35 ≈ 0.429 < ½`—naive expansion kills the single-cut bound!
+2. `P(z) = z^{-20} ∏_{k=1}^{40} (z − x_k)` lies in `span{z^{-20}, …, z^{20}}` and satisfies `P(x_k) = 0` for all `40` nodes, so `∑ λ_k P(x_k) = 0`. For *generic* nodes, `Z_0(P) ≠ 0`, making exact recovery impossible!
+   *(Surprise accident when `Z_0(P) = 0`!)* For `ds = 1`, set **`x_1 = −1, x_2 = 3`**: then `¼ W(−1) + ¾ W(3) = c_0 + 2c_1 = Z_0(W)` identically (`P(z) = z − 2 − 3z^{-1}` has `Z_0(P) = 2 − 2 = 0`!). That's why `2ds + 1` guarantees recovery for **every** choice of distinct nonzero nodes!
 :::
 :::
 
-:::exercise Exercise 5.3 · Creative: Design a Tiny `ds = 1` Lagrange Truncation Formula by Hand!
-Take `ds = 1`, so `W(z) = c_{-1} z^{-1} + c_0 + c_1 z` (`3` terms), and we want to drop `c_{-1} z^{-1}` to recover:
-\[
-Z_0 \;=\; \bigl[z^{\ge 0} W(z)\bigr]_{z=2} \;=\; c_0 + 2 c_1.
-\]
-Pick the three easiest nonzero nodes `x_1 = −1`, `x_2 = 1`, `x_3 = 2`. Solve for exact weights `λ_1, λ_2, λ_3` such that `λ_1 W(−1) + λ_2 W(1) + λ_3 W(2) = c_0 + 2c_1` for **every** choice of `(c_{-1}, c_0, c_1)`!
+:::exercise Exercise 5.3 · Creative: Derive Exact `ds = 1` Lagrange Weights by Hand!
+For `ds = 1` (`W(z) = c_{-1} z^{-1} + c_0 + c_1 z`) and `Z_0 = c_0 + 2c_1`, pick nodes `x_1 = −1, x_2 = 1, x_3 = 2` and solve for `λ_1, λ_2, λ_3` such that `λ_1 W(−1) + λ_2 W(1) + λ_3 W(2) = Z_0` identically.
 
 :::hint
-Plug in the three basis monomials `W(z) = z^{-1}`, `W(z) = 1`, and `W(z) = z` to get a `3 × 3` linear system!
+Evaluate at the basis monomials `z^{-1}, 1, z` to get a `3 × 3` linear system.
 :::
 
 :::solution
-- From `z^{-1}`: `−λ_1 + λ_2 + ½ λ_3 = 0`.
-- From `1`: `λ_1 + λ_2 + λ_3 = 1`.
-- From `z`: `−λ_1 + λ_2 + 2 λ_3 = 2`.
-
-Subtract eq. 1 from eq. 3: `(3/2) λ_3 = 2` → **`λ_3 = 4/3`**!
-Substitute `λ_3 = 4/3` into eq. 1 & 2: `λ_2 − λ_1 = −2/3` and `λ_2 + λ_1 = −1/3`. Adding gives `2λ_2 = −1` → **`λ_2 = −1/2`**, **`λ_1 = 1/6`**!
-
-**Quick check on `W(z) = 12 z^{-1} + 5 + 3z` (true `Z_0 = 5 + 6 = 11`):**
-`W(−1) = −10`, `W(1) = 20`, `W(2) = 17`.
-`(1/6)(−10) + (−1/2)(20) + (4/3)(17) = (−5 − 30 + 68)/3 = 33/3 = 11`! Notice also the common denominator is just **`6`**—independent of `12, 5, 3`!
+Equations: `−λ_1 + λ_2 + ½ λ_3 = 0`, `λ_1 + λ_2 + λ_3 = 1`, `−λ_1 + λ_2 + 2 λ_3 = 2`.
+Subtracting eq. 1 from eq. 3 gives `(3/2)λ_3 = 2` ⇒ **`λ_3 = 4/3`**, **`λ_2 = −1/2`**, **`λ_1 = 1/6`** (common denominator `6`, independent of `W`!).
+Check `W(z) = 12 z^{-1} + 5 + 3z` (true `Z_0 = 11`): `(1/6)(−10) + (−1/2)(20) + (4/3)(17) = 33/3 = 11`!
 :::
 :::
 
-:::limit Conceptual Limit: The `g^{-4}` Tax Makes Effective Constants Astronomical
-Because transfer bounds scale as `ρQ ≥ H / g^4` and require `O(ds)` Lagrange evaluations plus field-degree discriminant bounds, they turn easily into *asymptotic* contradictions, while explicit constants (like *abc*'s `Theorem A` or Leopoldt's exponent `C`) become monumental. Also note Lean's `TransferLaws` formalizes a shadow of this pipeline rather than every detail of Lemma 16.2.
+:::limit Conceptual Limit: Contradicting `ρQ ≥ H / g^4` Needs Huge Parameters
+To trigger the contradiction (proving **`ρQ < H / g^4`**), parameters must satisfy `g < 1/√15`, and the `g^{-4}` blowup plus `O(ds)` interpolation terms make effective bounds astronomical. Also, Lean's `TransferLaws` formalizes a shadow of this pipeline rather than every detail of `Lem 16.2`.
 :::
 
 :::source In `openai/math@25d68c071b48`
-- **Scalar Liouville shadow:** `atg/main.tex` §1.3. Checked in [[C15]].
-- **Lemma 16.2 (Laurent truncation):** `atg/main.tex` §16.1–16.3. Checked in [[C22]].
-- **Lemma 16.3 (Banaszczyk covering):** `atg/main.tex` §16.2. Checked in [[C16]].
-- **Theorem 16.4 (`g < 1/√15`), Thm 16.5 (single-flattening bypass), Thm 16.7 (finite-prime):** `atg/main.tex:368-390` & §16.3–16.4 (`log₂` bits). Budget checked in [[C11]].
+- **Scalar shadow:** `atg/main.tex` §1.3 ([[C15]]).
+- **Lemma 16.2 (Lagrange):** `atg/main.tex` §16.1–16.3 ([[C22]]).
+- **Lemma 16.3 (Banaszczyk):** `atg/main.tex` §16.2 ([[C16]] — fixed exact `∑ n_v r_v` threshold!).
+- **Thm 16.4 (`g < 1/√15`), Thm 16.5 (single-cut bypass), Thm 16.7 (finite-prime):** `atg/main.tex:368-390` ([[C11]]).
 - **Outside reading:** W. Banaszczyk (Math. Ann. 1993); E. Bombieri & W. Gubler, *Heights in Diophantine Geometry*.
 :::

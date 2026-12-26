@@ -12,7 +12,7 @@ export function createAbcPlacewiseLabWidget() {
     el(
       'div',
       { class: 'figure-caption' },
-      'Explore abc/main.tex Proposition prices:menu (α = σ/(2(σ+20)), loss = w·ln(3/(2^α − 1)) — note mixed ln and 2^α in the paper) and the LTE sharpness family.'
+      'Explore abc/main.tex Proposition prices:menu (α = σ/(2(σ+20)), loss = w·ln(3/(2^α − 1)) nats, where 2^α = e^{α ln 2} is dimensionless and uniform in [K:ℚ] and menu size) and the LTE sharpness family.'
     )
   );
 

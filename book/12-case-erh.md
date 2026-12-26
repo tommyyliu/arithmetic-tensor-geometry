@@ -1,15 +1,19 @@
 # Case Study 5: The Extended Riemann Hypothesis (`erh`, Dec 11)
 
-Of all the December 2026 preprints, **`erh/main.tex`** is the cleanest **engineering testbed** for arithmetic tensor geometry—because it states **two opposing theorems side by side**, isolating both the upper bound (`Theorem 5.5`) and an explicit barrier construction (`Theorem 5.6`) proving why a prime-excess hypothesis is indispensable!
+Of all the December 2026 preprints, **`erh/main.tex`** (*The extended Riemann hypothesis for Dedekind zeta functions*, `l.13`) is the cleanest **engineering testbed** for arithmetic tensor geometry—because it states **two opposing theorems side by side**, isolating both the upper bound (`Theorem 5.5`) and an explicit barrier construction (`Theorem 5.6`) proving why a prime-excess hypothesis is indispensable!
 
 :::principle Problem & Symbol Decoder (`erh/main.tex`)
-- **What is ERH?** The Extended Riemann Hypothesis asserts that all nontrivial zeros of Dirichlet `L`-functions `L(s, χ)` lie on `Re(s) = 1/2`—equivalently, prime counts modulo `q` exhibit square-root error cancellation.
+- **What is ERH here (`erh/main.tex:13`)?** The Extended Riemann Hypothesis for **Dedekind zeta functions `ζ_K(s)`** of number fields `K` (generalizing Dirichlet `L`-functions `L(s, χ)`): all nontrivial zeros lie on `Re(s) = 1/2`. *(Log base throughout `erh`: **`ln`**, written `log`.)*
 - **What is `e(T)` (`erh/main.tex:1027–1032`)?** Not an exponential sum! It is the **excess price per output** for an admissible tensor family `T` with `n` outputs:
   \[
   e(T) \;:=\; \frac{J(T^+) - H(T) - \mathcal{B}_{\mathrm{low}}}{n},
   \]
   comparing the value `J(T^+)` gained after copying labels to prescribed outputs against the initial global price `H(T)` plus the low-order allowance `ℬ_low`.
-- **Key symbols decoded:** `q` = prime base / modulus; `m` = digit width (`q^m`); `y = u + q^m v` (`0 ≤ u < q^m`, `0 ≤ v, b < q`) = mixed-base index with secret Frobenius digit `b`; `A = ⌊√(log m)⌋`.
+- **Key symbols decoded:** `q` = prime base / modulus; `m` = digit width (`q^m`, and a power of `q` in the Frobenius split); `y = u + q^m v` (`0 ≤ u < q^m`, `0 ≤ v, b < q`) = mixed-base index with secret Frobenius digit `b`; `A = ⌊√(log m)⌋`; `d, ξ, δ` = prime-excess / exponent parameters (`N = m^{1+2ξ}`, `m ≍ X^{1/2−δ}`); `d_p = (p−1)/p²` = Dwork's local density.
+:::
+
+:::principle Problem → Tensor Hook (What Is *Reported* vs. Derived Here!)
+In **`erh/main.tex`** (graded ***Reported*** outside `C26`), an off-line zero of a Dedekind zeta function `ζ_K(s)` creates a biased prime-ideal distribution—supplying a **prime excess** of at least `(log q)/d + m^{-1+ξ}` in arithmetic progressions / Frobenius classes. Feeding that excess into **`Theorem 5.5`** (`e(T) ≤ o(1)`) and applying it to **`Theorem 5.6`**'s admissible barrier family (whose `e(T)` grows like `(Δ log q / 100) A`!) yields the contradiction `0 ≥ c_0 A − o(A)`.
 :::
 
 ## The Ch. 7 Encoding Card
@@ -19,10 +23,10 @@ Of all the December 2026 preprints, **`erh/main.tex`** is the cleanest **enginee
 | **Placement** | Multi-party layout encoding base-`q` digits `y = u + q^m v` and masking digit `c = (v − b) mod q`. |
 | **Target vs. Cover** | **Thm 5.5** (`e(T) ≤ o(1)` with prime excess) vs. **Thm 5.6** (`e(T) ≥ (Δ log q / 100) A − o(A)` without it!). |
 | **Error regime** | Low filtered powers (`k = m`, Mirror bound) vs. high digits (`k = q`, **Bit identity `P_k(X)`**); 3-stage bootstrap + Bini extraction. |
-| **Transfer / Log base** | Calls **`[ACH] Thm A.1(1)–(3)`** (`Adelic`), upgraded via Tychonoff compactness in **`ERH Thm 4.2`** to a simultaneous `H` over `ℚ̄`. |
+| **Transfer / Log base** | Calls **`[ACH] Thm A.1(1)–(3)`** (`Adelic`), upgraded via Tychonoff compactness in **`ERH Thm 4.2`** to a simultaneous `H` over `ℚ̄`; **`ln` (nats)**. |
 
-:::toy Anchor: The Masking Digit — Concrete `q = 2, m = 1` Table (`+1` Bit!)
-Encode `y = u + 2v` with `u ∈ {0, 1}`, `v ∈ {0, 1}`, and secret bit `b ∈ {0, 1}` (so `2³ = 8` states total). Compare publishing `c = v mod 2` (direct) versus **`c = (v − b) mod 2`** (masked), counting the **number of distinct tuples** (support size / flattening rank of a diagonal indicator tensor):
+:::toy Anchor: The Masking Digit — Concrete `q = 2, m = 1` Table (`+1` Bit of Support!)
+Encode `y = u + 2v` with `u ∈ {0, 1}`, `v ∈ {0, 1}`, and secret bit `b ∈ {0, 1}` (`2³ = 8` states total). Compare publishing `c = v mod 2` (direct) versus **`c = (v − b) mod 2`** (masked), counting the **distinct `(u, c, y)` triples** (= support size, i.e., rank of the indicator `I_S` viewed as a linear combination of basis triples `e_u ⊗ e_c ⊗ e_y`—or a 4-party tensor holding `b` separately!):
 
 | `(u, v, b)` | `y = u + 2v` | Direct `(u, c=v, y)` | Masked `(u, c=v−b, y)` |
 | --- | --- | --- | --- |
@@ -32,9 +36,9 @@ Encode `y = u + 2v` with `u ∈ {0, 1}`, `v ∈ {0, 1}`, and secret bit `b ∈ {
 | `(1, 1, 0)` / `(1, 1, 1)` | `3` | `(1, 1, 3)` *(collides!)* | `(1, 1, 3)` & `(1, 0, 3)` *(distinct!)* |
 
 - **Direct:** `(u, c)` determines `y`, so only **`4 = 2^{m+1}`** distinct `(u, c, y)` triples exist!
-- **Masked:** `(u, c)` alone *hides* `y` (`4` pairs), while `(u, c, y)` recovers both `v` and `b = v − c mod 2`—giving all **`8 = 2^{m+2}`** distinct triples!
+- **Masked:** Fixing `(u, c)` leaves **all `q = 2` choices for `v`** open (setting `b = (v − c) mod q`!), while `(u, c, y)` uniquely recovers both `v` and `b = (v − c) mod 2`—giving all **`8 = 2^{m+2}`** distinct triples! *(Subtle trap for careful readers: this **`4 → 8`** jump is **support size** / `v`-ambiguity given `c`, **not** 3-party flattening rank! As a matrix `M_{(u,c), y}`, direct has rank `4`, whereas masked splits into two identical blocks for `c = 0, 1`, so its flattening rank actually **drops from `4` to `2`**—the rank jump in `erh` comes from independent Vandermonde rows over `v` remaining open modulo `q^{m+1}`!)*
 
-In general, masking multiplies the distinct-tuple count (support rank of `(u, c, y)`) from `q^{m+1}` to `q^{m+2}`—a gain of **`+log₂ q` bits**! (Test `q = 2, 3, 5` in Lab 6 below!)
+In general, masking multiplies the distinct-triple support count from `q^{m+1}` to `q^{m+2}`—a factor of `q` (**`+log₂ q` bits** / `+ln q` nats). Test `q = 2, 3, 5` in Lab 6 below!
 :::
 
 :::principle Three Mechanisms Driving `erh/main.tex`
@@ -53,8 +57,13 @@ Because `erh/main.tex` is dated **Dec 11, 2026**—three days *before* `Simultan
   (Simpson quadrature matches the exact antiderivative to `< 1e-10` in [[C26]]!)
   Applying `Thm 5.5` to `Thm 5.6`'s family produces the contradiction (`0 ≥ c_0 A − o(A)` with `c_0 > 0`)!
 
-**3 · Frobenius Recovery & the Bit Identity Polynomial `P_k(X)`:**
-- **Frobenius identity (when the low digit `u` is zeroed/shifted out):** On `y' = q^m(v − b^m) + (qb)^m`, Fermat's little theorem `b^{q^u} ≡ b (mod q)` recovers the prime-base digit `b` mod `q`.
+**3 · Frobenius Power-Split & the Bit Identity Polynomial `P_k(X)`:**
+- **Frobenius identity (`erh/main.tex:468–482`):** First split `y = u + q^m v` into `q^m v = q^m(v − b) + q^m b`: knowing the first term `mod q^{m+1}` reveals only `c = (v − b) mod q`, keeping all `q` choices of `v` open! To turn the second summand into an **exact `m`-th power**, pick **`m` to be a power of prime `q`** (`m = q^k`). By Frobenius / Fermat's little theorem (`b^m = b^{q^k} ≡ b (mod q)`), replace the split by:
+  \[
+  q^m v \;=\; \underbrace{q^m(v - b^m)}_{w} \;+\; \underbrace{q^m b^m}_{z\,=\,(qb)^m},
+  \qquad w \equiv q^m c \pmod{q^{m+1}}.
+  \]
+  Now **`z = (qb)^m` is an exact `m`-th power**, while `w mod q^{m+1}` *still* reveals only `c`—retaining all `q` choices for `v`!
 - **High-digit Bit identity (`k = q`):** Define the exact integer polynomial
   \[
   P_k(X) \;:=\; \sum_{u=k}^{2k-1} \binom{2k-1}{u} X^u (1 - X)^{2k-1-u}.
@@ -87,8 +96,8 @@ In part 2, `3(1/16) − 2(1/64) = 10/64`. In part 3, apply the quotient rule to 
 :::
 
 :::exercise Exercise 5.2 (CS 5) · Break-This: Composite `q = 4` & the Missing Mask
-1. Test the Frobenius congruence `b^{q^u} ≡ b (mod q)` at **`q = 4`**, `b = 2`, `u = 1`. What breaks?
-2. Suppose in the `q = 2, m = 1` masking table you only release **`u` and `c = v − b mod 2`**, without `y`. Can an adversary recover `v`? What about if you release **`c = v − b`** *twice* with the **same** `b` for two different `v_1, v_2`?
+1. Test the Frobenius congruence `b^{q^r} ≡ b (mod q)` at **`q = 4`**, `b = 2`, `r = 1`. What breaks?
+2. Suppose in the `q = 2, m = 1` masking table you pick **`b` uniformly at random, independent of `(u, v)`**, and release only **`u` and `c = (v − b) mod 2`**, without `y`. Can an adversary recover `v`? What if you reuse the **same** `b` for two different `v_1, v_2`? *(And recall our flattening-rank surprise: check the rank of the `4 × 4` indicator matrix `M_{(u,c), y}` with and without masking!)*
 
 :::hint
 In part 1, `2^4 = 16`. In part 2, subtract `c_1 − c_2`!
@@ -96,13 +105,13 @@ In part 1, `2^4 = 16`. In part 2, subtract `c_1 − c_2`!
 
 :::solution
 1. `2^4 = 16 ≡ 0 (mod 4) ≠ 2`! Fermat/Frobenius fails on composite `q = 4` (even though the raw support-count jump `q^{m+1} → q^{m+2}` works for any `q ≥ 2`).
-2. Given only `(u, c)`, `b` acts as a **one-time pad**, hiding `v` perfectly! If you reuse `b` for `v_1, v_2`, then `c_1 − c_2 ≡ v_1 − v_2 (mod q)` leaks the difference `v_1 − v_2` immediately—classic one-time-pad reuse!
+2. Given only `(u, c)` with uniform independent `b`, `b` acts as a **one-time pad**, hiding `v` perfectly! If you reuse `b` for `v_1, v_2`, then `c_1 − c_2 ≡ v_1 − v_2 (mod q)` leaks the difference `v_1 − v_2` immediately—classic one-time-pad reuse! (And for `M_{(u,c), y}`, direct has rank `4`—one `1` per row—while masked puts `1` in *both* `c = 0` and `c = 1` for every `(u, y)`, giving rank **`2`**!)
 :::
 :::
 
 :::exercise Exercise 5.3 (CS 5) · Creative: Derive `P₃(X)` and Check How Fast `P_k(X)` Sharpens `1/4`
 1. Using the majority-vote interpretation (`Binomial(5, p)` wins with `≥ 3` heads), compute `P₃(1/4)` directly as a fraction with denominator `4^5 = 1024`.
-2. Compare `P₁(1/4) = 0.25`, `P₂(1/4) = 0.156`, and `P₃(1/4)`—and think: why is `P_k(X)` ideal for `q`-adic Hensel lifting?
+2. Compare `P₁(1/4) = 0.25`, `P₂(1/4) = 0.156`, and `P₃(1/4)`—and think: why is `P_k(X)` ideal for `q`-adic Hensel lifting (even for composite `q`!), and why is **polynomial degree `2k − 1`** so much cheaper than iterating `P₂` `t` times (`deg = 3^t`)?
 
 :::hint
 `P₃(p) = C(5,3) p³(1−p)² + C(5,4) p⁴(1−p) + C(5,5) p⁵` (expanded: `10p³ − 15p⁴ + 6p⁵`!).
@@ -114,7 +123,7 @@ In part 1, `2^4 = 16`. In part 2, subtract `c_1 − c_2`!
    - `5 · (1/256) · (3/4) = 15/1024`
    - `1 · (1/1024) = 1/1024`
    Total: **`P₃(1/4) = 106/1024 ≈ 0.1035`** (down from `0.25 → 0.156 → 0.104`!).
-2. Algebraically, if `X ≡ 0 (mod q)` then `P_k(X) ≡ 0 (mod q^k)`, and if `X ≡ 1 (mod q)` then `P_k(X) ≡ 1 (mod q^k)`—so `P_k` lifts **both** `0` and `1` simultaneously to precision `q^k` using a single fixed polynomial over **`ℤ`** (zero divisions, zero denominators!). That is literally the polynomial version of Hensel lifting for a bit!
+2. Algebraically, for **any** integer `q ≥ 2` (prime *or* composite!), if `X ≡ 0 (mod q)` then `P_k(X) ≡ 0 (mod q^k)`, and if `X ≡ 1 (mod q)` then `P_k(X) ≡ 1 (mod q^k)`—so `P_k` lifts **both** `0` and `1` simultaneously to precision `q^k` using a single fixed polynomial over **`ℤ`** (zero divisions, zero denominators!). Plus, reaching precision `q^k` costs degree only **`2k − 1`** (linear in `k`!) instead of `3^t` when composing `P_2` `t` times (`k = 2^t` gives degree `2^{t+1} − 1 < 3^t`!).
 :::
 :::
 
@@ -124,6 +133,6 @@ In part 1, `2^4 = 16`. In part 2, subtract `c_1 − c_2`!
 :::
 
 :::source In `openai/math@25d68c071b48`
-- **Primary file:** `erh/main.tex` (Dec 11, 2026): `e(T)` definition (`l.1027–1032`), opposing theorems (`l.1045–1055`), `Thm 5.6` & `Δ` (`l.2994–2997, 7020–7024`). Checked in [[C26]].
+- **Primary file:** `erh/main.tex` (Dec 11, 2026): title/Dedekind zeta (`l.13`), Frobenius split (`l.468–482`), `e(T)` definition (`l.1027–1032`), opposing theorems (`l.1045–1055`), `Thm 5.6` & `Δ` (`l.2994–2997, 7020–7024`). Checked in [[C26]].
 - **Outside reading:** B. Dwork (*On the rationality of the zeta function*, for `d_p = (p−1)/p²`); R. Stanley / probability texts for Bernstein & majority-vote polynomials.
 :::
