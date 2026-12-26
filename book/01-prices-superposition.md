@@ -26,10 +26,8 @@ U_d \;=\; \sum_{j=1}^d \bigl(e_0 \otimes e_j \otimes e_j \;+\; e_j \otimes e_0 \
 Notice it is a sum of *three* pairwise identity matrices, each pinned to a dummy coordinate \(e_0\) on the third leg.
 
 - **Exact cut ranks:** Across *every* bipartition (`A|BC`, `B|AC`, or `C|AB`), \(U_d\) has matrix rank \(d + 1\)—just barely bigger than a single wire of size \(d\)!
-- **Multiplicative upper bound via the sum rule:** Each of the three summands is a single wire of multiplicative value \(F = d\) (if all three vertices sit at unit pairwise distance). Wait: in the *true* symmetric triangle with edge length \(1\), what is the **true** price of the shared-label diagonal \(\Delta_{ABC}(d) = \sum_{i=1}^d e_i \otimes e_i \otimes e_i\)?
-  - Placing \(A, B, C\) at the vertices of an equilateral triangle of side \(1\), we'll see in Chapter 3 that \(W(\triangle) = \frac{1+1+1}{2} = \frac{3}{2}\)!
-  - So \(\Delta_{ABC}(d)\) has multiplicative value \(d^{3/2}\), while \(U_d\) is a sum of three wires each costing \(d^1\), giving \(F(U_d) \le 3d\).
-- **Compare \(3d\) vs. \(d^{3/2}\):** As soon as \(d \ge 10\) (wait—for the strict flattening/cut-weighted comparison with \(F(\Delta) = d^{3/2}\) vs. \(3d\) at \(d=9\) we get \(3\cdot 9 = 27 = 9^{3/2}\); and for the little CW vs. \(\Delta_{ABC}(d)\) comparison with \(2d\) or \(d^{1/2}\) scaling in [[C2]], at \(d = 24\) the upper bound still beats the lower threshold, while at \(d = 25\) it flips!).
+- **Multiplicative upper bound via the sum rule:** On an equilateral triangle of side `1`, the shared-label diagonal \(\Delta_{ABC}(d) = \sum_{i=1}^d e_i \otimes e_i \otimes e_i\) has spectral price \(\frac{3}{2}\log_2 d\) bits (Chapter 3 shows \(W(\triangle) = \frac{1+1+1}{2} = \frac{3}{2}\)). By contrast, each of the three pairwise wires in \(U_d\) has size `d − 1` (indexing `1..d−1` with `0` pinned), giving the upper bound `log₂(d − 1) + (3/2) log₂ 3` bits in [[C2]] (and even the tighter `log₂(3(d − 1))` from the soft-max sum rule!).
+- **Exact crossover at `d = 25` ([[C2]]):** Using the conservative `3^{3/2}` bound from `cwDecoyBounds`, at `d = 24` the upper bound (`6.901` bits) still sits slightly above \(\Delta_{ABC}(24)\) (`6.877` bits); at **`d = 25`**, the upper bound (`6.962` bits) drops strictly below \(\Delta_{ABC}(25)\) (`6.966` bits)—and the gap widens as `½ log₂ d` forever after!
 
 **Moral:** Across every single two-way cut, \(U_d\) looks almost as big as a full `3`-way shared label of size \(d\) (rank \(d+1\) vs. \(d\))—yet its *asymptotic* spectral cost is strictly dominated by a sum of cheap pairwise wires! Check the exact crossover in [[C2]] and play with the slider below.
 :::
@@ -72,12 +70,9 @@ Check whether \(T\) is a **direct sum** in each flattening—remember that the \
 :::
 
 :::solution
-1. In cut \(\{1\} \mid \{2,3\}\), the term \(E_{12}(d) \otimes e_0^{(3)}\) spans rows \(1\dots d\) with columns \((i, 0)\), while \(e_0^{(1)} \otimes E_{23}(d)\) sits in row \(0\) with columns \((i, i)\) for \(i=1\dots d\). The rows and columns are completely disjoint, so \(\operatorname{rank}(\{1\}|\{2,3\}) = d + 1\)? Wait—careful! The second term has **rank 1** in cut \(\{1\}|\{2,3\}\) (everything shares row \(e_0^{(1)}\))! Check the matrix flattening:
-   - Row \(0\) holds \(\sum_{i=1}^d e_i \otimes e_i\), which is a single nonzero vector → rank `1`!
-   - Rows \(1\dots d\) hold \(e_i \otimes e_0\), which are `d` independent vectors → rank `d`!
-   So \(\operatorname{rank}(\{1\}|\{2,3\}) = d + 1\), and symmetrically \(\operatorname{rank}(\{1,2\}|\{3\}) = d + 1\).
-2. Adding the two log-ranks gives \(2\log_2(d+1)\). At \(d = 16\), \(2\log_2(17) \approx 8.175\) bits. Meanwhile, the true soft-max ceiling of two wires of cost \(\log_2 d\) each is \(\log_2(d + d) = \log_2 d + 1 = 5.0\) bits (or `6.0` bits if we count a `d=16` wire sum with baseline \(2d\) on a slightly different normalization—see [[C4]], which gets `2.1749` bits of excess over `6.0` bits!).
-3. Thus \(\tilde{\mathcal{P}}(T)\) **wildly violates the sum rule**! Why? Because `log` of a sum is subadditive, *not* a sum of two independent `log`s. Adding cut ranks double-counts the *alternative* branches of a direct sum as if they ran in parallel!
+1. In cut \(\{1\} \mid \{2,3\}\), watch the rows carefully: row \(0\) holds \(\sum_{i=1}^d e_i \otimes e_i\) (a single nonzero vector → rank `1`), while rows \(1\dots d\) hold \(e_i \otimes e_0\) (`d` independent vectors → rank `d`). Thus \(\operatorname{rank}(\{1\}|\{2,3\}) = d + 1\), and symmetrically \(\operatorname{rank}(\{1,2\}|\{3\}) = d + 1\).
+2. Adding the two log-ranks gives \(2\log_2(d+1)\). At \(d = 16\), \(2\log_2(17) \approx 8.175\) bits—far above even a **4-term** direct sum of unit wires (whose soft-max ceiling in [[C4]] is \(\log_2(16) + 2 = 6.0\) bits, an excess of `+2.1749` bits!).
+3. Thus \(\tilde{\mathcal{P}}(T)\) **wildly violates the sum rule**! Because `log` of a sum is subadditive rather than a sum of two independent `log`s, adding cut ranks double-counts the *alternative* branches of a direct sum as if they ran in parallel!
 :::
 :::
 
