@@ -59,6 +59,11 @@ export const JUSTIFICATION_LEDGER = [
   { claim: 'Adelic comparison over K (+λ/2 at infinity)', source: 'Adelic §A.1 (Thm A.1, Lem A.11)', grade: 'reported', lean: 'None (382.md:24)', checks: ['C18'] },
   { claim: 'Simultaneous adelic comparison over ℚ̄ across all λ', source: 'Simultaneous §1–2 (Thm 1.3)', grade: 'reported', lean: 'None', checks: [] },
   { claim: 'Aside: ω = 9/4 via non-Euclidean CAT(0) tripod', source: 'MM 9/4 §1.3 (prop:tripod)', grade: 'reported', lean: 'MatrixExponent.lean', checks: ['C17'] },
+  { claim: 'Leopoldt Strassen slope-split & naive truncation det = −1', source: 'leopoldt/main.tex:2471, 2897–2903', grade: 'derived', lean: 'None', checks: ['C24'] },
+  { claim: 'abc sharpness family, placewise choice & m² → 2m grouping', source: 'abc/main.tex:3661–3675 (Thm A via EffectiveVojta)', grade: 'derived', lean: 'None', checks: ['C25'] },
+  { claim: 'ERH masking-digit rank jump, bit identity Pₖ(X) & Δ integral', source: 'erh/main.tex:2996, 7020–7024 (Thm 5.5/5.6)', grade: 'derived', lean: 'None', checks: ['C26'] },
+  { claim: 'Odd Zeta Zagier dims & Schanuel contact codimension', source: 'oddzeta/main.tex:92 & schanuel/main.tex:1736 (via [Est])', grade: 'derived', lean: 'Schanuel Proof.lean (partial)', checks: ['C27'] },
+  { claim: 'Adversarial diagnostics: ℓ^∞ violation, b ≥ q & missing λ/2', source: 'Ch. 7 synthesis', grade: 'derived', lean: 'None', checks: ['C28'] },
 ];
 
 export const LEAN_REALITY_FINDINGS = [

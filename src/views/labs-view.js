@@ -4,6 +4,8 @@ import { createFermionLabWidget } from '../widgets/lab-fermion.js';
 import { createGridSignsLabWidget } from '../widgets/lab-grid-signs.js';
 import { createTransferToyLabWidget } from '../widgets/lab-transfer-toy.js';
 import { createSliceRankLabWidget } from '../widgets/lab-slice-rank.js';
+import { createErhMaskingLabWidget } from '../widgets/lab-erh-masking.js';
+import { createAbcPlacewiseLabWidget } from '../widgets/lab-abc-placewise.js';
 
 const UNVERIFIED_WALLS = [
   {
@@ -39,12 +41,14 @@ export function renderLabsView({ navigate }) {
     el('nav', { class: 'subnav', 'aria-label': 'Deep Dive labs' }, [
       el('div', { class: 'subnav-inner' }, [
         el('span', { class: 'subnav-label' }, 'Labs'),
-        el('a', { class: 'subnav-link', href: '#labs:impostor' }, 'Lab 1 · 2×2 Impostor'),
-        el('a', { class: 'subnav-link', href: '#labs:fermions' }, 'Lab 2 · Fermionic Crossing'),
-        el('a', { class: 'subnav-link', href: '#labs:grid' }, 'Lab 3 · Signs & Grid.lean'),
-        el('a', { class: 'subnav-link', href: '#labs:laurent' }, 'Lab 4 · Laurent Truncation'),
-        el('a', { class: 'subnav-link', href: '#labs:slicerank' }, 'Lab 5 · Slice Rank'),
-        el('a', { class: 'subnav-link', href: '#labs:walls' }, 'Unverified Walls'),
+        el('a', { class: 'subnav-link', href: '#labs:impostor' }, '1 · 2×2 Impostor'),
+        el('a', { class: 'subnav-link', href: '#labs:fermions' }, '2 · Fermions'),
+        el('a', { class: 'subnav-link', href: '#labs:grid' }, '3 · Grid.lean'),
+        el('a', { class: 'subnav-link', href: '#labs:laurent' }, '4 · Laurent'),
+        el('a', { class: 'subnav-link', href: '#labs:slicerank' }, '5 · Slice Rank'),
+        el('a', { class: 'subnav-link', href: '#labs:erh' }, '6 · ERH Masking'),
+        el('a', { class: 'subnav-link', href: '#labs:abc' }, '7 · abc Choice'),
+        el('a', { class: 'subnav-link', href: '#labs:walls' }, 'Walls'),
       ]),
     ])
   );
@@ -53,8 +57,8 @@ export function renderLabsView({ navigate }) {
   const intro = el('section', { class: 'section' }, [
     el('div', { class: 'container' }, [
       el('div', { class: 'section-header', style: 'margin-bottom: 0;' }, [
-        el('div', { class: 'section-kicker' }, 'View 3 · Live Dissection Labs'),
-        el('h2', {}, 'Five load-bearing joints, opened up to the exact matrix level'),
+        el('div', { class: 'section-kicker' }, 'Interactive Dissection Labs'),
+        el('h2', {}, 'Seven load-bearing joints, opened up to the exact matrix level'),
         el(
           'p',
           { class: 'section-lead' },
@@ -313,6 +317,70 @@ export function renderLabsView({ navigate }) {
     ])
   );
 
+  // Lab 6: ERH Masking-Digit & Bit-Identity Polynomial
+  frag.appendChild(
+    el('section', { class: 'section', id: 'labs:erh' }, [
+      el('div', { class: 'container split-grid' }, [
+        el('div', { class: 'prose-col' }, [
+          el('div', { class: 'section-kicker' }, 'Joint 6 · ERH Case Study'),
+          el('h3', { style: 'margin-top:0.2rem; font-size:1.55rem;' }, 'Masking digits & the bit-identity polynomial'),
+          el('p', {}, [
+            'In ',
+            el('code', {}, 'erh/main.tex'),
+            ', encoding ',
+            el('span', { html: '\\(y = u + q^m v\\)' }),
+            ' with the naive digit ',
+            el('span', { html: '\\(c = v \\bmod q\\)' }),
+            ' collapses the joint rank of ',
+            el('span', { html: '\\((u, c, y)\\)' }),
+            ' to ',
+            el('span', { html: '\\(q^{m+1}\\)' }),
+            '. Masking via ',
+            el('span', { html: '\\(c = (v - b) \\bmod q\\)' }),
+            ' gains a full ',
+            el('span', { html: '\\(\\log_2 q\\)' }),
+            ' bits of joint rank, while the binomial polynomial ',
+            el('span', { html: '\\(P_k(X)\\)' }),
+            ' handles high-digit rounding with zero loss up to order ',
+            el('span', { html: '\\(k\\)' }),
+            '.',
+          ]),
+          provenanceBar({ gradeLabel: 'Derived · C26', gradeTone: 'teal', checks: ['C26'] }),
+        ]),
+        createErhMaskingLabWidget(),
+      ]),
+    ])
+  );
+
+  // Lab 7: abc Placewise-Choice & Sharpness Family
+  frag.appendChild(
+    el('section', { class: 'section section-alt', id: 'labs:abc' }, [
+      el('div', { class: 'container split-grid' }, [
+        el('div', { class: 'prose-col' }, [
+          el('div', { class: 'section-kicker' }, 'Joint 7 · abc Case Study'),
+          el('h3', { style: 'margin-top:0.2rem; font-size:1.55rem;' }, 'Placewise choice without degree dependence'),
+          el('p', {}, [
+            'When the ',
+            el('em', {}, 'abc'),
+            ' preprint swaps between three prime-tailored Witt probes at each place ',
+            el('span', { html: '\\(v\\)' }),
+            ', Proposition ',
+            el('code', {}, 'prices:menu'),
+            ' keeps the global loss bounded by ',
+            el('span', { html: '\\(w\\ln\\frac{3}{2^\\alpha - 1}\\)' }),
+            ' uniformly in the field degree ',
+            el('span', { html: '\\([K:\\mathbb Q]\\)' }),
+            ' and menu size. Test the curve alongside the LTE sharpness family ',
+            el('span', { html: '\\(1 + (3^{2^j}-1) = 3^{2^j}\\)' }),
+            '.',
+          ]),
+          provenanceBar({ gradeLabel: 'Derived · C25', gradeTone: 'teal', checks: ['C25', 'C18'] }),
+        ]),
+        createAbcPlacewiseLabWidget(),
+      ]),
+    ])
+  );
+
   // Explicit Unverified Walls & Attack Surfaces
   frag.appendChild(
     el('section', { class: 'section', id: 'labs:walls' }, [
@@ -344,8 +412,8 @@ export function renderLabsView({ navigate }) {
 
   frag.appendChild(
     el('div', { class: 'container view-pager' }, [
-      el('button', { type: 'button', class: 'btn', onClick: () => navigate('transfer') }, '← View 2: Arithmetic & Transfer'),
-      el('button', { type: 'button', class: 'btn is-active', onClick: () => navigate('audit') }, 'Next: View 4 — Proof Map & Audit →'),
+      el('button', { type: 'button', class: 'btn', onClick: () => navigate('book') }, '← Read the Book'),
+      el('button', { type: 'button', class: 'btn is-active', onClick: () => navigate('audit') }, 'Next: Proof Map & Audit →'),
     ])
   );
 
