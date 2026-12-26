@@ -215,8 +215,8 @@ export function renderAuditView({ navigate }) {
   // Bottom Pager
   frag.appendChild(
     el('div', { class: 'container view-pager' }, [
-      el('button', { type: 'button', class: 'btn', onClick: () => navigate('labs') }, '← View 3: Deep Dive Labs'),
-      el('button', { type: 'button', class: 'btn is-active', onClick: () => navigate('reference') }, 'Next: View 5 — Glossary & Reading →'),
+      el('button', { type: 'button', class: 'btn', onClick: () => navigate('labs') }, '← Labs'),
+      el('button', { type: 'button', class: 'btn is-active', onClick: () => navigate('reference') }, 'Next: Reference →'),
     ])
   );
 

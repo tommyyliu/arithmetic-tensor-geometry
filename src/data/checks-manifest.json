@@ -41,7 +41,7 @@
           "angularW": 2.938926
         }
       ],
-      "durationMs": 18.8
+      "durationMs": 18.79
     },
     {
       "id": "C2",
@@ -76,7 +76,7 @@
           "cwUpper": 7.662845969943983
         }
       },
-      "durationMs": 3.92
+      "durationMs": 4.83
     },
     {
       "id": "C3",
@@ -91,7 +91,7 @@
       "metrics": {
         "smAt1e4": 4.7
       },
-      "durationMs": 0.77
+      "durationMs": 0.7
     },
     {
       "id": "C4",
@@ -110,7 +110,7 @@
         "cutIntegral": 8.174925682500678,
         "excess": 2.174925682500678
       },
-      "durationMs": 1.3
+      "durationMs": 1.28
     },
     {
       "id": "C5",
@@ -128,7 +128,7 @@
         "v2": 1.7763568394002505e-15,
         "v3": 0.30826032108039225
       },
-      "durationMs": 2.01
+      "durationMs": 2.07
     },
     {
       "id": "C6",
@@ -146,7 +146,7 @@
         "detB": 0.95,
         "upperD": 1.128897
       },
-      "durationMs": 0.72
+      "durationMs": 0.49
     },
     {
       "id": "C7",
@@ -187,7 +187,7 @@
       "metrics": {
         "exteriorDim": 16
       },
-      "durationMs": 7.39
+      "durationMs": 8.22
     },
     {
       "id": "C9",
@@ -212,7 +212,7 @@
         },
         "scrambledFrobSq": 816
       },
-      "durationMs": 1.37
+      "durationMs": 1.25
     },
     {
       "id": "C10",
@@ -230,7 +230,7 @@
         "l1LHS": 1,
         "l1RHS": 0
       },
-      "durationMs": 0.37
+      "durationMs": 0.31
     },
     {
       "id": "C11",
@@ -258,7 +258,7 @@
           "criticalG": 0.2581988897471611
         }
       },
-      "durationMs": 0.24
+      "durationMs": 0.18
     },
     {
       "id": "C12",
@@ -278,7 +278,7 @@
         ],
         "recoveredSize": 30
       },
-      "durationMs": 0.64
+      "durationMs": 0.55
     },
     {
       "id": "C13",
@@ -295,7 +295,7 @@
         "sqW": 2,
         "sqSteiner": 2.732050807568877
       },
-      "durationMs": 22.58
+      "durationMs": 26.59
     },
     {
       "id": "C14",
@@ -312,7 +312,7 @@
         "H": 400,
         "log2DoverSqrtH": 2.4219380844856575
       },
-      "durationMs": 6.46
+      "durationMs": 7.45
     },
     {
       "id": "C15",
@@ -328,7 +328,7 @@
         "Q2": 12.494354520196264,
         "M2": 6.247177260098129
       },
-      "durationMs": 0.16
+      "durationMs": 0.21
     },
     {
       "id": "C16",
@@ -360,7 +360,7 @@
           "coveringUpper": 0.3536
         }
       ],
-      "durationMs": 0.15
+      "durationMs": 0.25
     },
     {
       "id": "C17",
@@ -376,7 +376,7 @@
         "euclideanRatio": 2,
         "tripodOmega": 2.25
       },
-      "durationMs": 0.52
+      "durationMs": 0.43
     },
     {
       "id": "C18",
@@ -392,7 +392,7 @@
         "k": 2,
         "avgSurvivalProb": 0.25
       },
-      "durationMs": 0.97
+      "durationMs": 0.87
     },
     {
       "id": "C19",
@@ -475,7 +475,7 @@
           }
         ]
       },
-      "durationMs": 3.92
+      "durationMs": 4.27
     },
     {
       "id": "C21",
@@ -491,7 +491,7 @@
         "expectedDiag": 8,
         "edgeCount": 27
       },
-      "durationMs": 1.24
+      "durationMs": 1.2
     },
     {
       "id": "C22",
@@ -510,7 +510,7 @@
         "tailError": 0.125,
         "traceVal": 384
       },
-      "durationMs": 0.56
+      "durationMs": 0.54
     },
     {
       "id": "C23",
@@ -546,7 +546,7 @@
           "naiveBound": 4.918829810670406
         }
       },
-      "durationMs": 0.44
+      "durationMs": 0.46
     },
     {
       "id": "C24",
@@ -574,7 +574,7 @@
         ],
         "detFloored": -1
       },
-      "durationMs": 1.42
+      "durationMs": 1.3
     },
     {
       "id": "C25",
@@ -636,7 +636,7 @@
           "lossNats": 6.397132790771629
         }
       },
-      "durationMs": 0.55
+      "durationMs": 0.57
     },
     {
       "id": "C26",
@@ -718,7 +718,7 @@
           }
         ]
       },
-      "durationMs": 0.35
+      "durationMs": 0.39
     },
     {
       "id": "C28",
@@ -736,7 +736,7 @@
         "brokenCut": 2.723085116826762,
         "withoutShift": -2.079441541679836
       },
-      "durationMs": 0.14
+      "durationMs": 0.5
     }
   ]
 }

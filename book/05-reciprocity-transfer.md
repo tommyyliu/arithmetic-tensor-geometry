@@ -47,7 +47,7 @@ Slide \(g\) and \(\gamma\) below to watch the budget cross zero right at \(1/\sq
 **Gear 3 · Rounding Parameters, *Not* Products (`Lemma 16.2`, [[C22]]):**
 Wait—here is the subtlest trap in all of arithmetic tensor geometry!
 Suppose your tensor entries are **products of \(d\) numbers**, each rounded to \(s\) binary digits (i.e., living in \(2^{-s}\mathbb{Z}\)).
-If you expand the product, the result lives in **`2^{-ds}ℤ`**—meaning the denominator exponent is **`b = ds`**, which blows right past \(q\) and triggers Chapter 4's `2×2` impostor! (And remember Case Study 3: naive entrywise flooring of \(\frac{1}{32}\begin{psmallmatrix}25&35\\35&49\end{psmallmatrix}\) jumps from rank `1` to `det = -1`!)
+If you expand the product, the result lives in **`2^{-ds}ℤ`**—meaning the denominator exponent is **`b = ds`**, which blows right past \(q\) and triggers Chapter 4's `2×2` impostor! (And remember Case Study 3: naive entrywise flooring of \(\frac{1}{32}\begin{pmatrix}25&35\\35&49\end{pmatrix}\) jumps from rank `1` to `det = -1`!)
 
 **Lemma 16.2's astonishing fix:** Replace the base `2` by a formal indeterminate \(z\)! Keep the rounded parameters **factored** inside a Laurent polynomial \(W(z) = \sum_{e=-ds}^{ds} c_e z^e\) of degree at most `2ds`.
 Then the truncated matrix you actually want—\(Z_0 = [z^{\ge -b} W(z)]_{z=2}\), keeping only exponents \(\ge -b\)—is a **linear functional** on the `(2ds + 1)`-dimensional space of Laurent polynomials!

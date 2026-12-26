@@ -15,30 +15,34 @@ import './styles/main.css';
 import { SOURCE_PAPERS } from './data/audit.js';
 import { CHECK_MANIFEST, CHECK_MAP, el, setOpenCheckHandler } from './utils/dom.js';
 import { renderMathInElement, texDisplay } from './utils/render-math.js';
-import { renderGuideView } from './views/guide-view.js';
-import { renderTransferView } from './views/transfer-view.js';
+import { renderBookView } from './views/book-view.js';
 import { renderLabsView } from './views/labs-view.js';
 import { renderAuditView } from './views/audit-view.js';
 import { renderReferenceView } from './views/reference-view.js';
 
 const VIEWS = [
-  { id: 'guide', label: '1. Geometry', render: renderGuideView },
-  { id: 'transfer', label: '2. Arithmetic', render: renderTransferView },
-  { id: 'labs', label: '3. Deep Dives', render: renderLabsView },
-  { id: 'audit', label: '4. Proof Map', render: renderAuditView },
-  { id: 'reference', label: '5. Reference', render: renderReferenceView },
+  { id: 'book', label: 'Book', render: renderBookView },
+  { id: 'labs', label: 'Labs', render: renderLabsView },
+  { id: 'audit', label: 'Proof Map', render: renderAuditView },
+  { id: 'reference', label: 'Reference', render: renderReferenceView },
 ];
 
 const VIEW_IDS = new Set(VIEWS.map((v) => v.id));
 
 function parseHash() {
   const raw = window.location.hash.replace(/^#/, '');
-  if (!raw) return { view: 'guide', anchor: null };
-  const [viewCandidate] = raw.split(':');
-  if (VIEW_IDS.has(viewCandidate)) {
-    return { view: viewCandidate, anchor: raw.includes(':') ? raw : null };
+  if (!raw) return { view: 'book', subRoute: 'preface', anchor: null };
+  const [viewCandidate, second] = raw.split(':');
+  // Preserve legacy links from earlier 5-view layout
+  if (viewCandidate === 'guide') return { view: 'book', subRoute: 'ch1', anchor: null };
+  if (viewCandidate === 'transfer') return { view: 'book', subRoute: 'ch4', anchor: null };
+  if (viewCandidate === 'book') {
+    return { view: 'book', subRoute: second || 'preface', anchor: null };
   }
-  return { view: 'guide', anchor: null };
+  if (VIEW_IDS.has(viewCandidate)) {
+    return { view: viewCandidate, subRoute: null, anchor: raw.includes(':') ? raw : null };
+  }
+  return { view: 'book', subRoute: 'preface', anchor: null };
 }
 
 function buildApp() {
@@ -80,10 +84,10 @@ function buildApp() {
         'a',
         {
           class: 'brand',
-          href: '#guide',
+          href: '#book',
           onClick: (e) => {
             e.preventDefault();
-            navigate('guide');
+            navigate('book', 'book:preface');
           },
         },
         [
@@ -118,7 +122,7 @@ function buildApp() {
       el(
         'div',
         {},
-        'Also reconciled against lean/docs/379.md, lean/docs/382.md, Price.lean, Spec.lean, Final.lean, and PrimeFlats.lean. Executable checks live in checks/checks.mjs.'
+        'Also reconciled against lean/docs/379.md, lean/docs/382.md, Price.lean, Spec.lean, Final.lean, and PrimeFlats.lean. Executable checks live in checks/checks.mjs; book chapters live in book/*.md.'
       ),
     ]),
   ]);
@@ -177,11 +181,12 @@ function buildApp() {
 
   setOpenCheckHandler(showCheckModal);
 
-  let activeViewId = null;
+  let activeRouteKey = null;
 
   function renderCurrentView() {
-    const { view, anchor } = parseHash();
+    const { view, subRoute, anchor } = parseHash();
     const spec = VIEWS.find((v) => v.id === view) || VIEWS[0];
+    const routeKey = `${spec.id}:${subRoute || ''}`;
 
     for (const [id, btn] of tabButtons.entries()) {
       const isAct = id === spec.id;
@@ -193,10 +198,10 @@ function buildApp() {
       }
     }
 
-    if (activeViewId !== spec.id) {
-      activeViewId = spec.id;
+    if (activeRouteKey !== routeKey) {
+      activeRouteKey = routeKey;
       mainEl.innerHTML = '';
-      mainEl.appendChild(spec.render({ navigate }));
+      mainEl.appendChild(spec.render({ navigate, subRoute }));
       renderMathInElement(mainEl);
     }
 

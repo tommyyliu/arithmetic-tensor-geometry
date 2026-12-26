@@ -24,8 +24,8 @@ export function createAbcPlacewiseLabWidget() {
   const jSlider = el('input', { type: 'range', min: '1', max: '5', step: '1', value: String(j), 'aria-label': 'Sharpness index j' });
 
   const plotLegend = el('div', { class: 'plot-legend' }, [
-    el('span', { class: 'legend-item' }, [el('span', { class: 'legend-swatch', style: 'background: var(--accent);' }), 'Loss w·ln(3/(2^α−1)) (nats)']),
-    el('span', { class: 'legend-item' }, [el('span', { class: 'legend-swatch', style: 'background: var(--coral);' }), 'Selected (σ, loss)']),
+    el('span', { class: 'plot-legend-item' }, [el('span', { class: 'plot-swatch', style: 'background: var(--accent);' }), 'Loss w·ln(3/(2^α−1)) (nats)']),
+    el('span', { class: 'plot-legend-item' }, [el('span', { class: 'plot-swatch', style: 'background: var(--coral); height: 7px; width: 7px; border-radius: 999px;' }), 'Selected (σ, loss)']),
   ]);
   const svg = svgEl('svg', { viewBox: '0 0 420 165', class: 'plot-svg', role: 'img', 'aria-label': 'Placewise choice loss curve versus saving sigma' });
   const sharpnessHost = el('div', { style: 'padding: 0.65rem 0.8rem; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 8px; margin: 0.65rem 0; font-family: var(--font-mono); font-size: 0.78rem;' });

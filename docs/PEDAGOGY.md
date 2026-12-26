@@ -1,31 +1,29 @@
-# Pedagogical Design & Progression of Ideas
+# Pedagogical Design & Full Book Architecture
 
-This document explains why we restructured the earlier single-page explainer into a four-view, progression-driven interactive guide, and lists the specific "slop tendencies" and pedagogical friction points it eliminates.
+This document records why the repository evolved from an interactive two-view explainer into a **problem-agnostic book (Part I) followed by six source-grounded case studies (Part II)**, maintained directly as Markdown in `book/*.md` and rendered live inside the Vite app.
 
-## 1. Guiding Question
+## 1. Why General Ideas First?
 
-Rather than presenting a 10-section reference dump from the outset, the entire explainer follows one escalating question:
+Teaching *abc*, Leopoldt, ERH, and odd zeta values one summary after another mirrors the hype cycle of a preprint cluster while obscuring the small set of reusable ideas underneath. Separating **general theory (Part I, Chapters 1–7)** from **applications (Part II, Case Studies 1–6)** fixes three structural problems:
 
-> **How do you prove a tensor isn't secretly simple—even approximately, modulo powers of 2, and across all places of a number field?**
+1. **Zero forward dependencies:** A reader learns *why* cuts lie, *why* crossings force `ℓ²`/`CAT(0)`, *why* `b ≪ q` kills the `2×2` impostor, *why* Lagrange interpolation beats naive rounding, and *why* `+λ/2` appears at infinity before encountering a single Diophantine conjecture.
+2. **Transferable intuition via axis-swaps:** Every chapter explicitly asks what changes when you swap the field (`ℚ` → `𝔽_q(t)`), norm (`ℓ²` → `ℓ^∞`), resource model (tensors → quantum states/LOCC), or error model (modular → stabilizers).
+3. **Honest audit discipline:** Case studies open with the **4-Question Encoding Card** from Chapter 7 and surface primary-source delegations (`EffectiveVojta` for *abc* `Theorem A`; `[Est]` / `[Estimates]` for Schanuel and Odd Zeta) instead of pretending every preprint is self-contained.
 
-## 2. Four-View Architecture
+## 2. Six-Beat Chapter Rhythm
 
-| View | Role in Progression | What Moves Here & Why |
-| --- | --- | --- |
-| **1. Geometry (`#guide`)** | Concrete game $\to$ forced geometry $\to$ mean width | Starts with shared bits vs. wires on 3 points, demonstrates cut-rank failure via little Coppersmith–Winograd (`ATG §1.1`), shows crossing rigidity forcing $\ell^2$/CAT(0), and embeds the *optional* free-fermion / diagonalisation drawers right where the reader asks *how*. |
-| **2. Arithmetic (`#transfer`)** | 5-rung escalation $\to$ two errors $\to$ transfer $\to$ adelic | Introduces the 5-rung ladder and scalar-tensor dictionary *after* Rungs 1–2 are intuitive. Fixes the missing `s = rank(I_r - E_0)` definition in `ATG §2`, clarifies base-2 vs. natural-log unit shift in `Adelic`, and maps the `g^{-4}` threshold and `p`-adic depth curve. |
-| **3. Audit (`#audit`)** | Proof dependency DAG, Lean scope, live checks | Defines verification grades **above** the interactive DAG (fixing forward-reference confusion). Links every `C1`–`C18` pill directly to executable code and live computed results in `checks/`. |
-| **4. Reference (`#reference`)** | Symbol clashes, glossary, outside reading, open questions | Disambiguates overloaded letters ($\Delta, q, D, h, g, k, \log, W/w, \delta/d, F/\varphi, H/M$), links glossary terms back to their first appearance, and provides tailored **Outside Reading** notes for broader technical audiences. |
+Every chapter in `book/*.md` follows:
 
-## 3. Specific Anti-Slop Improvements
+1. **Anchor** — A minimal concrete toy (`2×2` matrix, unit square, `P₂(X) = 3X²−2X³`, `1+8=9`).
+2. **Principle** — The general mechanism abstracted cleanly with explicit hypotheses.
+3. **Axis-Swap** — Varying the ring, metric, curvature, or model to test which hypotheses are essential.
+4. **Break-This Exercise** — Adversarial prompt with collapsible `:::hint` and `:::solution` drawers.
+5. **Conceptual Limit** — Exact boundary where the idea stops or hits an unverified wall.
+6. **In `openai/math`** — Primary LaTeX lines, log-base unit (`log₂` vs. `ln`), Lean status, and live `[[C#]]` check pills.
 
-1. **No repeated horizontal-bar template:** Replace identical slider+bar cards with problem-native diagrams:
-   - Interactive draggable 2D polygon + rotating strip + Steiner hub (`#guide` hero)
-   - Cut-rank vs. spectral-price crossover plot (`d >= 25`) for little Coppersmith–Winograd
-   - Interactive crossing-wires & dual parallelogram ball visualizer for $\ell^2$ rigidity
-   - Multi-curve comparison (`log2 d`, ceiling `log2 d + 2`, cut integral `2 log2(d + 1)`) showing *why* cut integrals overshoot
-   - Feasible-region / tradeoff plotter for Theorem 2.1 & Theorem 8.1
-   - 2D `(g, rho*Q)` phase boundary diagram (`g < 1/sqrt(15)`) for Archimedean covering budgets
-   - Scale-curve plot ($\lambda \mapsto$ loss at $p$) for $p$-adic divisibility depth vs. $\operatorname{rank}\bmod p$
-2. **No orphaned numbers or broken symbol scope:** Every check badge (`C1`–`C18`) is generated from one JSON manifest produced by `npm run checks`—eliminating count drift (`48` vs. `53`).
-3. **Outside-reading isolation:** Digressions like the non-Euclidean tripod bound for matrix multiplication ($\omega = 9/4$) and advanced prerequisites (Strassen spectra, CAT(0) spaces, Banaszczyk transference, free fermions) live in dedicated expandable notes rather than interrupting core proofs.
+## 3. Single Source of Truth
+
+* `book/00-preface.md`–`book/13-case-schanuel-oddzeta.md` are imported via Vite `?raw` imports inside `src/data/book-registry.js` and rendered by `src/utils/render-book-md.js`.
+* Editing a chapter updates **both** GitHub Markdown browsing and the live GitHub Pages reader simultaneously.
+* Executable checks (`C1`–`C28`) live in `checks/checks.mjs` and generate `src/data/checks-manifest.json` on every build.
+* Legacy `#guide` and `#transfer` links remain aliased to `#book:ch1` and `#book:ch4`.

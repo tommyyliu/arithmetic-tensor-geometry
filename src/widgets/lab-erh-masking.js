@@ -28,9 +28,9 @@ export function createErhMaskingLabWidget() {
   const tableHost = el('div', { style: 'overflow-x: auto; margin: 0.65rem 0;' });
   const polyHost = el('div', { style: 'padding: 0.6rem 0.75rem; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 8px; font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 0.65rem; overflow-x: auto;' });
   const plotLegend = el('div', { class: 'plot-legend' }, [
-    el('span', { class: 'legend-item' }, [el('span', { class: 'legend-swatch', style: 'background: var(--accent);' }), 'Pₖ(x)']),
-    el('span', { class: 'legend-item' }, [el('span', { class: 'legend-swatch', style: 'background: var(--teal);' }), '1 − Pₖ(1−x) (coincides)']),
-    el('span', { class: 'legend-item' }, [el('span', { class: 'legend-swatch', style: 'background: var(--coral);' }), 'xᵏ slope vanishes near 0']),
+    el('span', { class: 'plot-legend-item' }, [el('span', { class: 'plot-swatch', style: 'background: var(--accent);' }), 'Pₖ(x)']),
+    el('span', { class: 'plot-legend-item' }, [el('span', { class: 'plot-swatch is-dashed', style: 'border-color: var(--teal);' }), '1 − Pₖ(1−x) (coincides)']),
+    el('span', { class: 'plot-legend-item' }, [el('span', { class: 'plot-swatch is-dashed', style: 'border-color: var(--coral);' }), 'xᵏ slope vanishes near 0']),
   ]);
   const svg = svgEl('svg', { viewBox: '0 0 420 155', class: 'plot-svg', role: 'img', 'aria-label': 'Plot of bit-identity polynomial P_k(x) on [0, 1]' });
   const banner = el('div', { class: 'stat-banner is-ok' });
