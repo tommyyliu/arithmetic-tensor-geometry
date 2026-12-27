@@ -23,7 +23,7 @@ What `abc/main.tex` **directly proves** using `Adelic Thm A.1` (Ch. 6) is **`The
 :::
 
 :::principle Problem → Tensor Hook (What Is *Reported* vs. Derived Here!)
-In **`abc/main.tex`** (graded ***Reported*** outside `C25`), a putative *abc*-violating triple `a + b = c` produces two integer matrices—one with a large common prime-power divisor across the primes dividing `abc`, the other with small entries. Approximating their difference modulo high powers of each prime `p | abc` by three competing Witt probes `S_{i,1}, S_{i,2}, S_{i,3}` creates a placewise decomposition `X = E_v + Y_v` (minimizing probe `E_v` + difference `Y_v`). Comparing `Adelic Thm A.1` in two regimes (`θ → 0` and `θ > W_0 D_0 + 1`) against `Proposition prices:menu` rules out having many widely separated exceptional intervals `ℐ_j`.
+In **`abc/main.tex`** (graded ***Reported*** outside `C25`), a putative *abc*-violating triple `a + b = c` produces two integer matrices—one with a large common prime-power divisor across the primes dividing `abc`, the other with small entries. Approximating their difference modulo high powers of each prime `p | abc` by three competing Witt probes `S_{i,1}, S_{i,2}, S_{i,3}` creates a placewise decomposition `X = E_v + Y_v` (balancing small local norm of `E_v` against small global height `H(Y_v)`). Comparing `Adelic Thm A.1` in two regimes (`θ → 0` and `θ > W_0 D_0 + 1`) against `Proposition prices:menu` rules out having many widely separated exceptional intervals `ℐ_j`.
 :::
 
 ## The Ch. 7 Encoding Card
@@ -102,7 +102,7 @@ As `σ → ∞`, `α → 1/2`, so `2^α − 1 → √2 − 1 ≈ 0.4142`.
 :::
 
 :::solution
-1. **No!** As `σ → ∞`, `α → ½`, so `loss(σ, w) → w ln(3 / (√2 − 1)) = w ln(3(√2 + 1)) ≈ 1.980·w` nats—an **absolute constant** from the `m`-power binomial split in `prices:menu` (independent of both `[K : ℚ]` and how many decompositions are in the menu!). And when applied to a large tensor power `X^{⊗m}`, a fixed `1.980·w` overhead **vanishes per copy** (`(1.980·w)/m → 0`)!
+1. **No!** As `σ → ∞`, `α → ½`, so `loss(σ, w) → w ln(3 / (√2 − 1)) = w ln(3(√2 + 1)) ≈ 1.980·w` nats—an **absolute constant** from the `m`-power binomial split in `prices:menu` (independent of both `[K : ℚ]` and how many decompositions are in the menu!). Thus when `prices:menu` is invoked with a large normalized input tensor (such as `X_m` at scale `m`), that fixed `1.980·w` additive overhead vanishes per unit of `m` (unlike naively plugging a single-copy decomposition into `X^{⊗m}`, which would alter the local saving!).
 2. At `σ = 0.1`: `α = 0.1 / 40.2 ≈ 0.002488`, `2^α − 1 ≈ 0.001726`, `loss ≈ 7.461·w` nats, and `h₀ > 2 ln(2) / 0.1 ≈ 13.863`. Tiny local savings force both larger heights and larger placewise loss.
 :::
 :::

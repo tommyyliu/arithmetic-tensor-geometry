@@ -12,7 +12,7 @@ Now enter the December 2026 number-theory preprints! Start with **`leopoldt/main
   \[
   \mathcal{O}_F[1/p]^\times \otimes_{\mathbb{Z}} \mathbb{Q}_p \longrightarrow \mathbb{Q}_p^{S_p(F)}, \qquad u \longmapsto \bigl(\log_p N_{F_v/\mathbb{Q}_p}(u)\bigr)_{v \mid p}
   \]
-  is the hyperplane `∑_{v|p} x_v = 0` (hence has rank `|S_p(F)| − 1`).
+  is the hyperplane `∑_{v|p} x_v = 0` (hence has rank `|S_p(F)| − 1`), using the **Iwasawa `p`-adic logarithm** (`log_p(p) = 0`, which ensures `log_p N_{F_v/ℚ_p}(u)` vanishes on `p`-powers and sums to `0` across `v | p`).
 - **Weak `p`-adic Schanuel (`l.205–214`, implying both above):** If `L_i = log_p ι_p(α_i)` (`α_i ∈ ℚ̄^×`) are `ℚ`-linearly independent, they are algebraically independent over `ι_p(ℚ̄)`.
 - **Key symbols decoded:**
   - `A_0(L)`: a nonzero polynomial with integer/algebraic coefficients evaluated at `L = (L_1, …, L_s)`.
@@ -55,7 +55,7 @@ Entrywise rounding instantly turned a **rank-1** matrix into a **unimodular full
 
 **1 · The Nearly-Collinear Bent Path (`η = U^{-20}`, `W(S) = 1 + γ/2`):**
 Put endpoints at `x_0 = (0, 0)` and `x_{n+1} = (1, 0)`. Remember Ch. 3: placing intermediate points *exactly on* `[0, 1]` adds `0` width—*except* if all points are strictly collinear, any triangle `x_0, x_j, x_{n+1}` becomes degenerate (area `0`), and in `leopoldt`'s geometric argument the intermediate points need slight vertical separation off the baseline `[0, 1]` to isolate the 3-party factors `D_{x_0, x_j, x_{n+1}}(2)` from the flat endpoint wire `D_{x_0, x_{n+1}}(d_0)`.
-Bumping each apex to height `η = U^{-20}` breaks collinearity while Pythagoras guarantees the bent path length grows by only `γ = 2(√(¼ + η²) − ½) ≈ 2η² = O(U^{-40})`—so the mean width `W(S) = ½ perim(conv S)` grows by only **`γ/2 ≈ η² = O(U^{-40})`**! *(Be careful not to confuse path excess `γ ≈ 2η²` with mean-width excess `W(S) − 1 = γ/2 ≈ η²`!)*
+Bumping a midpoint apex `(½, η)` to height `η = U^{-20}` breaks collinearity while Pythagoras guarantees the bent path length grows by only `γ = 2(√(¼ + η²) − ½) ≈ 2η² = O(U^{-40})`—so the mean width `W(S) = ½ perim(conv S)` grows by only **`γ/2 ≈ η² = O(U^{-40})`**! *(Be careful not to confuse path excess `γ ≈ 2η²` with mean-width excess `W(S) − 1 = γ/2 ≈ η²`; and notice the quadratic `2η²` scaling assumes the bend sits near the midpoint rather than arbitrarily close to an endpoint.)*
 
 **2 · Strassen Slope-Intercept Routing (`leopoldt/main.tex:2471`):**
 Inside a chain of matrix-product stations `A_{j,z}(x)` tracking a state `y` (moving from `y` to `y'` across station `j`, with `(y', y)` entry weighted by `x^{(y' - y - s)^2}`), you want to enforce transitions with shift **`y' − y = s`** while keeping the matrix-product price independent of `s`.
@@ -66,7 +66,7 @@ Define the diagonal matrix **`D_j = diag_y(x^{-2sy + js²})`** and conjugate sta
   (y' - y - s)^2 \;+\; (2sy' - js^2) \;+\; \bigl(-2sy + (j-1)s^2\bigr) \;=\; (y' - y)^2.
   \]
 - Every internal station keeps weight **`x^{(y' - y)^2}`**—completely independent of `s`! Only the **two uncancelled boundary diagonals** `D_n` (on the far left) and `D_0^{-1}` (on the far right) survive at the ends of the product!
-- Finally, **Bini specialization (`x → 0`)** divides out the leading factor `x^2` from a degree-`2` split `{(2, 0), (1, 1), (0, 2)}` and lets `x → 0`, killing the strictly positive excess exponents and isolating the diagonal **`(1, 1)`** term (checked in [[C24]]!).
+- Finally, **Bini specialization (`x → 0`)** weights a degree-`2` split `(a, b) ∈ {(2, 0), (1, 1), (0, 2)}` by `x^{a² + b²}` (exponents `4, 2, 4`), divides out `x²`, and lets `x → 0`—killing the strictly positive excess exponents and isolating the diagonal **`(1, 1)`** term (checked in [[C24]]!).
 :::
 
 :::axisswap Single Prime (`Leopoldt`) vs. All Places (`abc`)
@@ -117,7 +117,7 @@ Expand `(y' − y − s)^k` via the binomial theorem! Which `k` produces *zero* 
 - **`k = 0` (`1`):** Trivial constant—carries no transition constraint at all!
 - **`k = 1` (`|y' − y − s|`):** Not smooth (non-polynomial!), so sign flips prevent telescoping altogether. (Plain `y' − y − s` telescopes, *but* can turn negative, so `x → 0` blows up on negative exponents!)
 - **`k = 2` (`(y' − y − s)²`):** `(y'−y)² − 2s(y'−y) + s²`—the **only** cross-term is linear in `(y' − y)`, which splits cleanly as `(−2sy' + js²) − (−2sy + (j−1)s²)` **AND** `(y' − y)² ≥ 0` everywhere!
-- **`k = 3` (or any `k ≥ 4`):** For `s ≠ 0`, expanding `(y' − y − s)^k − (y' − y)^k` contains `−k s (y' − y)^{k-1}`, whose mixed partial derivative `∂²/∂y∂y'` equals `k(k−1)(k−2) s (y' − y)^{k-3} ≠ 0`—a nonzero mixed term (e.g., `+6syy'` at `k = 3`) that **cannot** separate into `g(y') − g(y)`!
+- **`k = 3` (or any `k ≥ 4`):** For `s ≠ 0`, expanding `(y' − y − s)^k − (y' − y)^k` contains `−k s (y' − y)^{k-1}`, whose mixed partial derivative `∂²/∂y∂y'` has nonzero leading term `k(k−1)(k−2) s (y' − y)^{k-3}` (lower-degree terms cannot cancel it; e.g., `+6syy'` at `k = 3`)—so it **cannot** separate into `g(y') − g(y)`!
 **So `k = 2` (quadratic) is uniquely nontrivial**—which is why Strassen's trick pops up in both Leopoldt and *abc*!
 :::
 :::

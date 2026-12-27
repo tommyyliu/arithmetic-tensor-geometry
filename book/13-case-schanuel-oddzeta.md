@@ -16,7 +16,7 @@ Think of this final case study as an **architectural X-ray**, separating the geo
   \]
   (Example: if `z_1, …, z_m` are `ℚ`-linearly independent, at least `m` of the `2m` numbers `z_i, e^{z_i}` are algebraically independent—implying Lindemann–Weierstrass and algebraic independence of `e` and `π` via `z = (1, iπ)`!)
 - **Inside the paper (plain-English gloss, graded *Reported*):**
-  - `A_d`: polynomials of total degree `≤ d` over `ℚ` carrying a group action (`ρ(g)p(u) = p(g^{-1}u)`), paired with its twist `A_d^{𝒯}` to form the ambient space `U = A_d ⊕ A_d^{𝒯}` of dimension `n = Ld` (with integer multiplicity `L`).
+  - `A_d`: polynomials of total degree `≤ d` over `ℚ` carrying a group action (`ρ(g)p(u) = p(g^{-1}u)`), paired with its twist `A_d^{𝒯}` to form the ambient space `U = A_d ⊕ A_d^{𝒯}` (with total dimension `n = Ld`, where `L` absorbs multiplicity/rank relative to the degree parameter `d`).
   - `y_1`: a local polydisk coordinate along a moving-endpoint family (when `y_1` is constant/algebraic, the fixed-line test applies immediately).
   - `h(F'_p) / q`: normalized **contact order** of a filtration element `F'_p` at precision `q` (vanishing order along a period leaf divided by `q`).
   - `η_0 ∈ (0, 1)` (from `[Est, Prop 7.1]`), `h = dim H` (`1 ≤ h ≤ s + 1`, subgroup/jet dimension), and `C_1 ≥ 0` (structural constant): **all independent of `d` and `L`!**
@@ -36,7 +36,7 @@ Think of this final case study as an **architectural X-ray**, separating the geo
      \[
      \frac{h(F'_p)}{q} \;\le\; \frac{3 - \eta_0}{\eta_0}\,d.
      \]
-   **Scaling separation (and why you can't just send `L → ∞` at fixed `d`!):** Fix `L > (3 − η_0) / η_0` **first**, *then* send `d → ∞`: the linear term `Ld` beats `((3−η_0)/η_0) d` while the constant loss `C_1 h! L^h` falls behind! (If instead you held `d` fixed and increased `L`, for `h ≥ 2` the penalty `−C_1 h! L^h` would overpower `+Ld` and destroy the bound!)
+   **Scaling separation (and why you can't just send `L → ∞` at fixed `d`!):** Fix `L > (3 − η_0) / η_0` **first**, *then* send `d → ∞`: the linear term `Ld` beats `((3−η_0)/η_0) d` while the constant loss `C_1 h! L^h` falls behind! (If instead you held `d` fixed and increased `L`, for `C_1 > 0` and `h ≥ 2` the penalty `−C_1 h! L^h` would overpower `+Ld` and destroy the bound!)
 
 ## Part B: Algebraic Independence of `π` and Odd Zeta Values (`oddzeta/main.tex`, Dec 11)
 
@@ -92,7 +92,7 @@ Differentiate `L^h / (L − S)` with respect to `L` and set the numerator to `0`
 
 :::solution
 1. At `L = 6`: `d > 2(36)/(6 − 5) = 72`, so **`d = 73`** is the first contradiction (`366 > 365`). At `L = 4 < 5`, the lower-bound slope is smaller than the upper-bound slope, so sending `d → ∞` makes the inequality strictly *easier* to satisfy and never yields a contradiction!
-2. Setting `d/dL [L^h / (L − S)] = 0` gives `h(L − S) = L`, hence **`L* = hS / (h − 1)`**! For `h = 2, S = 5`: **`L* = 10`**, dropping the threshold from `d > 72` down to **`d > 2(100)/5 = 40`** (so **`d = 41`** works!) — while pushing `L` even higher (e.g. `L = 12 → 41.14`) raises it again because `−C_1 h! L^h` grows quadratically!
+2. Setting `d/dL [L^h / (L − S)] = 0` gives `h(L − S) = L`, hence **`L* = hS / (h − 1)`**! For `h = 2, S = 5`: **`L* = 10`** uniquely minimizes the continuous bound, dropping it from `d > 72` down to **`d > 2(100)/5 = 40`** (so **`d = 41`** works; note integer neighbors `L = 9 → 40.5` and `L = 11 → 40.33` also hit `d = 41`!) — while pushing `L` higher (e.g. `L = 12 → 41.14`) raises it again because `−C_1 h! L^h` grows quadratically!
 :::
 :::
 

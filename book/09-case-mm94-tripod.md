@@ -40,8 +40,15 @@ Careful reading of `mm94/intro.tex:188–197` reveals a **surprisingly subtle ro
 - **Why `ω_F < 9/4` *excludes* this tripod instead of contradicting `D = 8/3`:** In `mm94`, `ω_F = lim_{n→∞} log_n R(T_n)` bounds the shared-label ratio *across the spectral space* (`perim / D ≤ ω_F`). Under the **strict-saving hypothesis** (assuming `ω_F < 9/4` for contradiction!), no point of the spectral space can carry a unit-arm tripod with `D = 8/3` (since `6/(8/3) = 9/4 > ω_F`). That **rules out** preferred-site motions that would otherwise spawn such a tripod—locking down an entire family of tensors in one extension of sites to feed the list-distinctness routing contradiction (`thm:many` / `thm:shaving`)!
 :::
 
-:::axisswap Comparing Flat `ℝ²`, the Tripod (`D = 8/3`), and Rectangular `α_F`
-Look at **`cor:rectangular`** in `mm94/intro.tex:67–72`: multiplying `(a × b)` by `(b × c)` gives the lower bound `max{ab, bc, ca, (abc)^{3/4}}`. Notice why the exponent is **`3/4`**: cycling three copies `(a,b,c) ⊗ (b,c,a) ⊗ (c,a,b)` produces square matrix multiplication of side **`n = abc`**, so `(abc)^{3/4}` is literally `(n^{9/4})^{1/3}`! And setting `a = c = n, b = n^β` with `(n^{2+β})^{3/4} ≤ n²` gives the **necessary** condition `β ≤ 2/3` (`α_F ≤ 2/3`, matching `mm94`!).
+:::axisswap Tripod Inequality, AM–HM, and Goemans–Williamson on `K_3`
+Writing any 3-point metric's pairwise distances as `d(A,B) = a + b`, `d(B,C) = b + c`, `d(C,A) = c + a` (a tripod with legs `a, b, c ≥ 0` and perimeter `2(a+b+c)`), M. Maaz's exposition (*An optimization view on tensor geometry*, Dec 25, 2026) highlights the key `mm94` inequality (graded ***Reported***):
+\[
+H_\phi(\Delta_{ABC}(2)) \;\ge\; a + b + c - \left(\frac{1}{a} + \frac{1}{b} + \frac{1}{c}\right)^{-1}.
+\]
+- **Check at `a = b = c = 1`:** `3 − 1/3 = 8/3`, giving **`perim / D = 6 / (8/3) = 9/4`**!
+- **One-line AM–HM bound (`ω_F ≤ 9/4`):** Normalizing `H_φ(Δ_{ABC}(2)) = 1`, AM–HM says `(1/a + 1/b + 1/c)^{-1} ≤ (a+b+c)/9`, so `(8/9)(a+b+c) ≤ 1` ⇒ **`a + b + c ≤ 9/8`** ⇒ **`2(a+b+c) ≤ 9/4`**, uniquely maximized at **`a = b = c = 3/8`** (`d = 3/4` per edge)!
+- **Why `9/4` shows up in Goemans–Williamson (analogy, not a proof):** On `K_3`, maximizing `¼ ∑ ‖u_i − u_j‖²` over unit vectors puts them `120°` apart (`‖u_i − u_j‖² = 3`), giving `3/4` per edge and **`3 × 3/4 = 9/4`** total! (Bubeck; explored via copositive bounds in H. Zhou, `arXiv:2610.34273`.)
+- **Rectangular `α_F`:** Look also at **`cor:rectangular`** (`mm94/intro.tex:67–72`): multiplying `(a × b)` by `(b × c)` gives `max{ab, bc, ca, (abc)^{3/4}}`. Cycling three copies `(a,b,c) ⊗ (b,c,a) ⊗ (c,a,b)` produces square matrix multiplication of side **`n = abc`**, so `(abc)^{3/4} = (n^{9/4})^{1/3}`, and `a = c = n, b = n^β` with `(n^{2+β})^{3/4} ≤ n²` gives the **necessary** condition `β ≤ 2/3` (`α_F ≤ 2/3`)!
 :::
 
 ## Exercises

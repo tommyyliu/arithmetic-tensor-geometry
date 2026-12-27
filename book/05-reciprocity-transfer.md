@@ -5,11 +5,11 @@ Chapter 4 gives us a two-error tensor bound over `ℤ`: *"if `Y = Z + G + E` wit
 Now we export that tool to **algebraic numbers** inside a number field `K` (like `ℚ(√2)` or `ℚ(ζ_m)`). Before touching a single lemma, take 60 seconds for the exact algebraic number theory vocabulary this chapter uses—starting right from `ℚ`!
 
 :::reading A CS Student's 60-Second ANT Survival Kit (via `ℚ` and `ℚ(√2)`)
-- **Product formula on `ℚ`:** Every nonzero rational `a/b` satisfies `|a/b|_∞ · ∏_p |a/b|_p = 1`, so taking `log₂` gives `log₂|a/b|_∞ + ∑_p log₂|a/b|_p = 0`.
-- **Number field `K` & ring of integers `𝒪_K`:** A finite extension of `ℚ` of degree `d_K = [K : ℚ]` (e.g. `K = ℚ(√2)`, `d_K = 2`, `𝒪_K = ℤ[√2]`). It has `d_K` embeddings `σ : K ↪ ℂ` (real or conjugate complex pairs).
-- **Places `v`, local degrees `d_v`, weights `n_v = d_v / d_K`:** Each embedding (or complex pair, `d_v = 2`) is an **archimedean place `v | ∞`** (`∑_{v|∞} d_v = d_K`, `∑_{v|∞} n_v = 1`). Each prime ideal `𝔭 ⊂ 𝒪_K` above a rational prime `p` is a **finite place `v | p`**: in `ℚ(√2)`, **`5`** stays prime (*inert*, 1 place with `d_v = 2, n_v = 1`), while **`7 = (3+√2)(3−√2)`** splits into two places (`d_v = 1, n_v = ½` each). The normalized product formula is **`∑_v n_v log₂ |c|_v = 0`**, and the logarithmic **height** is `h₂(c) := ∑_v n_v log₂⁺ |c|_v` (where `log₂⁺ x = max(0, log₂ x)`).
-- **Field trace & discriminant:** `Tr_{K/ℚ}(x) = ∑_σ σ(x) ∈ ℤ` (for `x ∈ 𝒪_K`). Embedding `𝒪_K` into `ℝ^{d_K}` via its `d_K` embeddings gives a lattice of covolume **`|disc K|^{1/2}`** (`disc ℚ(√2) = 8`, `disc ℚ(√5) = 5`, `disc ℚ(i) = −4`).
-- **Dual lattice `L*`, `λ_1(L*)`, covering radius `μ(L)`:** `L* = {y : ⟨y, x⟩ ∈ ℤ ∀x ∈ L}`, `λ_1(L*)` is the length of its shortest nonzero vector, and `μ(L)` is the maximum distance from any point of `ℝ^{d_K}` to the nearest point of `L`.
+- **Product formula on `ℚ`:** Every nonzero rational `a/b` satisfies `|a/b|_∞ · ∏_p |a/b|_p = 1` (with `|p|_p = p^{-1}`), so taking `log₂` gives `log₂|a/b|_∞ + ∑_p log₂|a/b|_p = 0`.
+- **Number field `K` & ring of integers `𝒪_K`:** A finite extension of `ℚ` of degree `d_K = [K : ℚ]`; `𝒪_K` is the ring of **algebraic integers** inside `K` (monic integer polynomials; e.g., `𝒪_{ℚ(√2)} = ℤ[√2]`, while `𝒪_{ℚ(√5)} = ℤ[(1+√5)/2]`). `K` has `d_K` embeddings `σ : K ↪ ℂ` (`r_1` real, `r_2` conjugate complex pairs, `r_1 + 2r_2 = d_K`).
+- **Places `v`, local degrees `d_v`, weights `n_v = d_v / d_K`, and `|c|_v`:** Each real embedding (`d_v = 1`) or complex pair (`d_v = 2`) is an **archimedean place `v | ∞`** (`∑_{v|∞} d_v = d_K`, `∑_{v|∞} n_v = 1`). Each prime ideal `𝔭 ⊂ 𝒪_K` above a rational prime `p` is a **finite place `v | p`**, with normalized absolute value **`|c|_v := N(𝔭)^{-v_𝔭(c)/d_v}`** extending `|·|_p` on `ℚ` (so **`|p|_v = p^{-1}`**, e.g. in `ℚ(√2)`, **`5`** stays prime/*inert* with `d_v = 2, n_v = 1, |1/5|_5 = 5`, while **`7 = (3+√2)(3−√2)`** splits into two places with `d_v = 1, n_v = ½, |1/7|_v = 7`!). The normalized product formula is **`∑_v n_v log₂ |c|_v = 0`**, and the logarithmic **height** is `h₂(c) := ∑_v n_v log₂⁺ |c|_v` (`log₂⁺ x = max(0, log₂ x)`).
+- **Field trace, discriminant & Minkowski embedding:** `Tr_{K/ℚ}(x) = ∑_σ σ(x) ∈ ℤ` for `x ∈ 𝒪_K`. For a `ℤ`-basis `{b_j}` of `𝒪_K`, **`disc K := det(Tr(b_j b_k))`** (`disc ℚ(√2) = 8`, `disc ℚ(√5) = 5`, `disc ℚ(i) = −4`). Under the `√2`-scaled Minkowski embedding `(σ_ℝ(x), √2 Re σ_ℂ(x), √2 Im σ_ℂ(x)) ∈ ℝ^{d_K}`, `𝒪_K` is a lattice of covolume **`|disc K|^{1/2}`** (equivalently `2^{-r_2} |disc K|^{1/2}` without the `√2`).
+- **Dual lattice `L*`, inverse different `𝔇_K^{-1}`, `λ_1(L*)`, covering radius `μ(L)`:** `L* = {y : ⟨y, x⟩ ∈ ℤ ∀x ∈ L}`, `λ_1(L*)` is its shortest nonzero vector length, and `μ(L)` is the max distance from any point of `ℝ^{d_K}` to the nearest point of `L`. For `𝒪_K`, the dual lattice `𝒪_K*` is the **inverse different** `𝔇_K^{-1} = {z ∈ K : Tr(z 𝒪_K) ⊂ ℤ}`, whose nonzero elements satisfy **`|N_{K/ℚ}(z)| ≥ |disc K|^{-1}`** (taking the `d_K`-th root yields the `|disc K|^{-1/d_K}` factor below!).
 :::
 
 :::toy Anchor: The 1-Dimensional Scalar Liouville Shadow (`ATG §1.3`)
@@ -22,19 +22,19 @@ Splitting `∑_v n_v log₂ |c|_v = 0` gives:
 *(If archimedean and finite heights are each bounded by `M` separately, this relaxes to `ρQ ≤ 2M`, checked in [[C15]].)*
 Try `c = (√2 − 1)^{10}` in `ℚ(√2)` ([[C15]]): finite `|c|_v = 1`, tiny at `σ₁` (`ρ = ½`, `Q = 10 log₂(√2 + 1) ≈ 12.716`), huge at `σ₂` (`M = Q/2 ≈ 6.358`) → **`ρQ = M`!**
 
-**Goal of tensor transfer (`atg/main.tex:368–383`):** Prove **`ρQ < H / g^4`** for a tensor `T` over `K` (log-size/denominator bound `H`) whenever `T` is within `2^{-Q}` of a **polynomial certificate**—a low-degree algebraic tensor family whose price is `≤ w(Y) − g` at the selected places (and `≤ w(Y) + 1` at all other conjugates)!
+**Goal of tensor transfer (`atg/main.tex:368–383`):** Given a clean target `Y` (with price `w(Y)`) and a tensor `T` over `K` (log-size/denominator bound `H`), prove **`ρQ < H / g^4`** whenever `T` is within `2^{-Q}` (at selected archimedean places of total weight `ρ`) of a **polynomial certificate**—a low-degree tensor family approximating `Y` whose price is `≤ w(Y) − g` at those places (and `≤ w(Y) + 1` at all other conjugates)!
 :::
 
 :::principle The Three Gears of the Transfer Machine (`ATG §16`)
 
 **Gear 1 · Why `ξ = 2^q` Alone Fails — Field Trace & Banaszczyk Covering (`Lem 16.3`, [[C16]]):**
-On `K = ℚ(√2)`, multiplying `x = a + b√2 ∈ ℤ[√2]` by `ξ = 2^q` yields `Tr(2^q x) = 2^{q+1} a ∈ 2^q ℤ` ([[C22]]). **Wait—why isn't `ξ = 2^q` enough?** Because if `T` is *close* to `Y` at `σ₁`, multiplying by a giant `ξ = 2^q` blows up the conjugate errors `σ₂(ξ T)` by `2^q`, wrecking Hadamard's bound!
-Instead, we need a **small** multiplier `ξ ∈ L` in a scaled lattice `L = diag(2^{-r_v}) 𝒪_K` (shifted to hit prescribed remainders mod `2^q`). By AM–GM on the `d_K` coordinates of `L*` (`‖y‖₂ ≥ √d_K · 2^{∑ n_v r_v} · |disc K|^{-1/d_K}`), choosing radii `r_v` with the **exact** threshold
+On `K = ℚ(√2)`, multiplying `x = a + b√2 ∈ ℤ[√2]` by `ξ = 2^q` yields `Tr(2^q x) = 2^{q+1} a ∈ 2^q ℤ` ([[C22]]). **Wait—why isn't `ξ = 2^q` enough?** Because multiplying by a giant `ξ = 2^q` blows up *both* the real error `σ₁(ξ E)` *and* the conjugate entries `σ₂(ξ T)` by `2^q`, wrecking Hadamard's bound!
+Instead, we need a **small** multiplier `ξ ∈ L` in the archimedean-scaled lattice `L = diag(2^{-r_v}) 𝒪_K` (shifted mod `2^q 𝒪_K` to hit prescribed remainders at `v | 2`). Here the `r_v` are archimedean scaling exponents (`∑_{v|∞} n_v r_v`). Because `𝒪_K* = 𝔇_K^{-1}` obeys `|N(z)| ≥ |disc K|^{-1}`, AM–GM on the `d_K` coordinates of `L*` gives `‖y‖₂ ≥ √d_K · 2^{∑ n_v r_v} · |disc K|^{-1/d_K}`! Choosing radii `r_v` with the **exact** threshold
 \[
-\sum_v n_v r_v \;\ge\; \log_2\!\bigl(\sqrt{d_K}\,|\operatorname{disc} K|^{1/d_K}\bigr)
-\quad\bigl(\text{equiv. } \sum_v d_v r_v \ge \log_2(d_K^{d_K/2}\,|\operatorname{disc} K|)\bigr)
+\sum_{v \mid \infty} n_v r_v \;\ge\; \log_2\!\bigl(\sqrt{d_K}\,|\operatorname{disc} K|^{1/d_K}\bigr)
+\quad\bigl(\text{equiv. } \sum_{v \mid \infty} d_v r_v \ge \log_2(d_K^{d_K/2}\,|\operatorname{disc} K|)\bigr)
 \]
-guarantees **`λ_1(L*) ≥ d_K`**. By **Banaszczyk's transference theorem**, the covering radius satisfies **`μ(L) ≤ d_K / (2 λ_1(L*)) ≤ ½ < 1`**—so every target shift sits within distance `½` of a lattice vector `ξ`! *(Verified tightly across `ℚ(√5)`, `ℚ(√2)`, `ℚ(i)`, and `ℚ(√101)` in [[C16]].)*
+guarantees **`λ_1(L*) ≥ d_K`**. By **Banaszczyk's transference theorem** (`μ(L) · λ_1(L*) ≤ d_K / 2`, *Reported*), the covering radius satisfies **`μ(L) ≤ d_K / (2 λ_1(L*)) ≤ ½ < 1`**—so every target shift sits within distance `½` of a lattice vector `ξ`! *(Verified tightly across `ℚ(√5)`, `ℚ(√2)`, `ℚ(i)`, and `ℚ(√101)` in [[C16]].)*
 
 **Gear 2 · The `g < 1/√15` Small-Gap Budget (`Thm 16.4`, [[C11]]):**
 Assuming for contradiction that **`ρQ = γ H / g^4`** (`γ ≥ 1`, `g` the certificate gap), `ATG §16.3` normalizes the tensor-power inequality per unit of `H/g²`: the selected places yield signal `γ / (3g²)`, while the covering radius (`1`) and the four archimedean/conjugate/truncation/error losses (`4`) subtract `5`:
@@ -49,14 +49,14 @@ Instead, replace `2` by a formal variable `z` and keep the product **factored** 
 \[
 Z_0 \;:=\; \bigl[z^{\ge -b} W(z)\bigr]_{z=2} \;=\; \sum_{e=-b}^{ds} c_e 2^e,
 \]
-is a linear functional on the `(2ds + 1)`-dimensional space `span{z^{-ds}, …, z^{ds}}`. By **Lagrange interpolation** at `2ds + 1` distinct **odd** integer nodes `x_1, …, x_{2ds+1}`:
+is a linear functional on the `(2ds + 1)`-dimensional space `span{z^{-ds}, …, z^{ds}}`. By **Lagrange interpolation** at `2ds + 1` **consecutive odd** integer nodes `x_1, …, x_{2ds+1}` (e.g., `1, 3, …, 4ds + 1`, so `x_k − x_j = 2(k − j)`):
 \[
 Z_0 \;=\; \sum_{k=1}^{2ds+1} \lambda_k\,W(x_k)!
 \]
 **The punchline:**
-- Each `W(x_k)` stays **factored**, preserving its low tensor price (so the sum rule only adds **`+ log₂(2ds + 1)`** instead of breaking the factorization!).
+- Each `W(x_k)` stays **factored**, preserving its low tensor price (adding only **`+ α log₂(2ds + 1)`** to the spectral price `P`, or `+ log₂(2ds + 1)` to `log₂ rank`, instead of breaking the factorization!).
 - The discarded `e < −b` tail becomes part of the tiny real error `E`!
-- Picking **odd** integer nodes `x_k` keeps `x_k` invertible mod `2^q` (`v_2 = 0`), and although Lagrange denominators divide `(2ds + 1)!` (odd denominator height `Θ(ds log ds)`), their **`2`-adic** denominator exponent is only `O(ds)` and can be cleared cleanly by a single scalar independent of `H` and `q`!
+- Because the nodes are **consecutive odd** integers, `x_k` is invertible mod `2^q`, the **odd part** of each denominator `∏_{j≠k}(x_k − x_j)` divides `(2ds + 1)!` (height `Θ(ds log ds)`), and its `2`-adic valuation is at most `4ds − 1 = O(ds)`! Clearing the Lagrange denominators shifts `b` only to `b' = b + O(ds)`—completely independent of `H` and `q`!
 :::
 
 [[WIDGET:covering-budget]]
@@ -104,7 +104,7 @@ Build `P(z) = z^{-20} ∏_{k=1}^{40} (z − x_k)`. For the `ds = 1` accident, so
 :::
 
 :::exercise Exercise 5.3 · Creative: Derive Exact `ds = 1` Lagrange Weights by Hand!
-For `ds = 1` (`W(z) = c_{-1} z^{-1} + c_0 + c_1 z`) and `Z_0 = c_0 + 2c_1`, pick nodes `x_1 = −1, x_2 = 1, x_3 = 2` and solve for `λ_1, λ_2, λ_3` such that `λ_1 W(−1) + λ_2 W(1) + λ_3 W(2) = Z_0` identically.
+For `ds = 1` (`W(z) = c_{-1} z^{-1} + c_0 + c_1 z`) and `Z_0 = c_0 + 2c_1`, pick nodes `x_1 = −1, x_2 = 1, x_3 = 2` *(using an even node here just for a tiny toy solve)* and solve for `λ_1, λ_2, λ_3` such that `λ_1 W(−1) + λ_2 W(1) + λ_3 W(2) = Z_0` identically.
 
 :::hint
 Evaluate at the basis monomials `z^{-1}, 1, z` to get a `3 × 3` linear system.

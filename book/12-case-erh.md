@@ -3,7 +3,7 @@
 Of all the December 2026 preprints, **`erh/main.tex`** (*The extended Riemann hypothesis for Dedekind zeta functions*, `l.13`) is the cleanest **engineering testbed** for arithmetic tensor geometry—because it states **two opposing theorems side by side**, isolating both the upper bound (`Theorem 5.5`) and an explicit barrier construction (`Theorem 5.6`) proving why a prime-excess hypothesis is indispensable!
 
 :::principle Problem & Symbol Decoder (`erh/main.tex`)
-- **What is ERH here (`erh/main.tex:13`)?** The Extended Riemann Hypothesis for **Dedekind zeta functions `ζ_K(s)`** of number fields `K` (generalizing Dirichlet `L`-functions `L(s, χ)`): all nontrivial zeros lie on `Re(s) = 1/2`. *(Log base throughout `erh`: **`ln`**, written `log`.)*
+- **What is ERH here (`erh/main.tex:13`)?** The Extended Riemann Hypothesis for **Dedekind zeta functions `ζ_K(s)`** of number fields `K` (whose abelian factorizations recover Dirichlet `L`-functions `L(s, χ)`): all nontrivial zeros lie on `Re(s) = 1/2`. *(Log base throughout `erh`: **`ln`**, written `log`.)*
 - **What is `e(T)` (`erh/main.tex:1027–1032`)?** Not an exponential sum! It is the **excess price per output** for an admissible tensor family `T` with `n` outputs:
   \[
   e(T) \;:=\; \frac{J(T^+) - H(T) - \mathcal{B}_{\mathrm{low}}}{n},
@@ -26,7 +26,7 @@ In **`erh/main.tex`** (graded ***Reported*** outside `C26`), an off-line zero of
 | **Transfer / Log base** | Calls **`[ACH] Thm A.1(1)–(3)`** (`Adelic`), upgraded via Tychonoff compactness in **`ERH Thm 4.2`** to a simultaneous `H` over `ℚ̄`; **`ln` (nats)**. |
 
 :::toy Anchor: The Masking Digit — Concrete `q = 2, m = 1` Table (`+1` Bit of Support!)
-Encode `y = u + 2v` with `u ∈ {0, 1}`, `v ∈ {0, 1}`, and secret bit `b ∈ {0, 1}` (`2³ = 8` states total). Compare publishing `c = v mod 2` (direct) versus **`c = (v − b) mod 2`** (masked), counting the **distinct `(u, c, y)` triples** (= support size, i.e., rank of the indicator `I_S` viewed as a linear combination of basis triples `e_u ⊗ e_c ⊗ e_y`—or a 4-party tensor holding `b` separately!):
+Encode `y = u + 2v` with `u ∈ {0, 1}`, `v ∈ {0, 1}`, and secret bit `b ∈ {0, 1}` (`2³ = 8` states total). Compare publishing `c = v mod 2` (direct) versus **`c = (v − b) mod 2`** (masked), counting the **distinct `(u, c, y)` triples** (support size):
 
 | `(u, v, b)` | `y = u + 2v` | Direct `(u, c=v, y)` | Masked `(u, c=v−b, y)` |
 | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ Because `erh/main.tex` is dated **Dec 11, 2026**—three days *before* `Simultan
   Now **`z = (qb)^m` is an exact `m`-th power**, while `w mod q^{m+1}` *still* reveals only `c`—retaining all `q` choices for `v`!
 - **High-digit Bit identity (`k = q`):** Define the exact integer polynomial
   \[
-  P_k(X) \;:=\; \sum_{u=k}^{2k-1} \binom{2k-1}{u} X^u (1 - X)^{2k-1-u}.
+  P_k(X) \;:=\; \sum_{j=k}^{2k-1} \binom{2k-1}{j} X^j (1 - X)^{2k-1-j}.
   \]
   It satisfies **(i)** `P_k(X) ≡ 0 (mod X^k)` (`P₂(X) = 3X² − 2X³`, `P₃(X) = 10X³ − 15X⁴ + 6X⁵` — [[C26]]!) and **(ii)** `P_k(1 − X) = 1 − P_k(X)`, hence `P_k(X) ≡ 1 (mod (1 − X)^k)`.
 :::
@@ -123,7 +123,7 @@ In part 1, `2^4 = 16`. In part 2, subtract `c_1 − c_2`!
    - `5 · (1/256) · (3/4) = 15/1024`
    - `1 · (1/1024) = 1/1024`
    Total: **`P₃(1/4) = 106/1024 ≈ 0.1035`** (down from `0.25 → 0.156 → 0.104`!).
-2. Algebraically, for **any** integer `q ≥ 2` (prime *or* composite!), if `X ≡ 0 (mod q)` then `P_k(X) ≡ 0 (mod q^k)`, and if `X ≡ 1 (mod q)` then `P_k(X) ≡ 1 (mod q^k)`—so `P_k` lifts **both** `0` and `1` simultaneously to precision `q^k` using a single fixed polynomial over **`ℤ`** (zero divisions, zero denominators!). Plus, reaching precision `q^k` costs degree only **`2k − 1`** (linear in `k`!) instead of `3^t` when composing `P_2` `t` times (`k = 2^t` gives degree `2^{t+1} − 1 < 3^t`!).
+2. Algebraically, for **any** integer `q ≥ 2` (prime *or* composite!), if `X ≡ 0 (mod q)` then `P_k(X) ≡ 0 (mod q^k)`, and if `X ≡ 1 (mod q)` then `P_k(X) ≡ 1 (mod q^k)`—so `P_k` lifts **both** `0` and `1` simultaneously to precision `q^k` using a single fixed polynomial over **`ℤ`** (zero divisions, zero denominators!). Plus, reaching precision `q^k` costs degree only **`2k − 1`** (linear in `k`!) instead of `3^t` when composing `P_2` `t` times (`k = 2^t` gives degree `2^{t+1} − 1 < 3^t` for all `t ≥ 2`, tying at `t = 1` with `deg = 3`)!
 :::
 :::
 
