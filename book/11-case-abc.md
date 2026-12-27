@@ -59,7 +59,7 @@ Inside `prices:input`, `abc` evaluates `Adelic Thm A.1` (Ch. 6, where `abc`'s `�
 - Sending **`θ > W₀ D₀ + 1`** yields **`prices:residue`** (extracting residue-field approximations accurate to `o(1)` as residue characteristic grows).
 
 **2 · Placewise Choice Uniform in Degree *and* Menu Size (`Proposition prices:menu`, `l.3658–3675`):**
-A naive union bound over places swapping among probes would blow up with both `[K : ℚ]` and the number of available decompositions. Instead, expanding `(E_v + Y_v)^{\otimes m}` and separating terms with `≤ αm` copies of `Y_v` gives a loss **uniform in both `[K : ℚ]` and the number of available choices** (for `h₀ > 2 ln(2) / σ`, checked in [[C25]]):
+A naive union bound over places swapping among probes would blow up with both `[K : ℚ]` and the number of available decompositions. Instead, expanding `(E_v + Y_v)^{⊗m}` and separating terms with `≤ αm` copies of `Y_v` gives a loss **uniform in both `[K : ℚ]` and the number of available choices** (for `h₀ > 2 ln(2) / σ`, checked in [[C25]]):
 \[
 H(X) \;\le\; \max_v H(Y_v) \;+\; w \ln\!\left(\frac{3}{2^\alpha - 1}\right),
 \qquad \alpha = \frac{\sigma}{2(\sigma + 20)}.
