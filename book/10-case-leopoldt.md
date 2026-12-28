@@ -93,7 +93,7 @@ The shifted steps `y_j − y_{j-1} − s` are `−2, −7, 1`; the unshifted ste
 :::
 
 :::exercise Exercise 3.2 (CS 3) · Break-This: Check Pythagoras for the Bent Path & Floor Another Rank-1 Matrix!
-1. Put `x_0 = (0, 0)`, `x_1 = (½, η)`, `x_2 = (1, 0)`. Compute the exact path-length excess `γ = d(x_0, x_1) + d(x_1, x_2) − 1` (and mean-width excess `W(S) − 1 = γ/2`) for `η = 1/10`, and check why `γ ≈ 2η²` as `η → 0`.
+1. Put `x_0 = (0, 0)`, `x_1 = (½, η)`, `x_2 = (1, 0)`. Compute the exact path-length excess `γ = dist(x_0, x_1) + dist(x_1, x_2) − 1` (and mean-width excess `W(S) − 1 = γ/2`) for `η = 1/10`, and check why `γ ≈ 2η²` as `η → 0`.
 2. Find a **different** `2 × 2` rank-1 integer matrix `M = u vᵀ` (not `[[25,35],[35,49]]`) whose entrywise floor `⌊M / 16⌋` jumps to **nonzero determinant**!
 
 :::hint

@@ -11,7 +11,7 @@ Before auditing 100-page number-theory preprints, test every tool from Part I on
   \]
   where \(u_\ell \in V_A\) and \(M_\ell \in V_B \otimes V_C\) (over \(\mathbb{R}\), and cyclically for \(Z_B, Z_C\)). Then \(\operatorname{sr}(Z) := \min(r_A + r_B + r_C)\).
 - **Question:** If \(\Delta_{ABC}(d) = Z + G + L\) with \(Z \in 2^{-b}\mathbb{Z}\), \(G \in 2^q\mathbb{Z}\), and \(\|L\|_F \le \varepsilon \sqrt{d}\) (so \(\|L\|_F / \|\Delta_{ABC}(d)\|_F \le \varepsilon\), matching `ATG Thm 8.1`!), how large must `r := sr(Z)` be?
-- **Error budget `t`:** Using `ATG Thm 8.1` (Ch. 4), set \(t := \alpha + \beta = \log_2(1 + 3\varepsilon) + \frac{b}{b+q}\), so \(\theta = 1 - t\).
+- **Error budget `t`:** Using `ATG Thm 8.1` (Ch. 4), set \(t := \alpha + \beta = \log_2(1 + 3\varepsilon) + \frac{b}{b+q}\), so \(\theta = 1 - t\) *(here `α = log₂(1 + 3ε)` is Ch. 4's real-error weight, distinct from Ch. 1's price scale `α`!)*.
 :::
 
 ## The Ch. 7 Encoding Card
@@ -45,13 +45,13 @@ Look at who holds which index:
 - Party **`B`** holds **`(ℓ, j)`** (range `r_A · d`) — relays both!
 - Party **`C`** holds **`j`** (range `d`) — **never learns `ℓ`!**
 
-That is literally a local restriction of **two unit-length wires**: `E_{AB}(r_A) ⊗ E_{BC}(d)`. By Axiom 1 (multiplicativity, Ch. 1):
+That is literally a local restriction (`⪯`) of **two unit-length wires**: `E_{AB}(r_A) ⊗ E_{BC}(d)`. By multiplicativity (Ch. 1, Property 1):
 \[
 \mathcal{P}(Z_A) \;\le\; \log_2 r_A + \log_2 d,
 \]
 and cyclically \(\mathcal{P}(Z_B) \le \log_2 r_B + \log_2 d\), \(\mathcal{P}(Z_C) \le \log_2 r_C + \log_2 d\).
 
-Now combine the three pieces via the **Ch. 1 `soft_{W(S)}` sum rule** with \(\alpha = W(\{A,B,C\}) = 3/2\) (remembering an ordinary sum `Z_A + Z_B + Z_C` is a local restriction of `Z_A ⊕ Z_B ⊕ Z_C` obtained by projecting out the 3-way summand tag with `⟨1, ·⟩` on each leg):
+Now combine the three pieces via the **Ch. 1 `soft_α` sum rule** at mean width \(\alpha = W(\{A,B,C\}) = 3/2\) (Ch. 3; remembering an ordinary sum `Z_A + Z_B + Z_C` is a local restriction of `Z_A ⊕ Z_B ⊕ Z_C` obtained by projecting out the 3-way summand tag with `⟨1, ·⟩` on each leg):
 \[
 2^{(2/3)\mathcal{P}(Z)} \;\le\; d^{2/3}\bigl(r_A^{2/3} + r_B^{2/3} + r_C^{2/3}\bigr).
 \]
@@ -61,7 +61,7 @@ By **Hölder's inequality** (`p = 3/2, p' = 3`), \(r_A^{2/3} + r_B^{2/3} + r_C^{
 \]
 *(Notice you can also skip Hölder and feed the three pieces `Z_A, Z_B, Z_C` directly into `ATG Thm 8.1` with `h = log₂ 3`—giving the looser additive penalty `Δ(S) h = (3/2) log₂ 3`, matching `soft_{3/2}(M, M, M) = M + (3/2) log₂ 3`!)*
 
-Plug `w = (3/2) log₂ d`, `Δ(S) = 3/2`, `θ = 1 − t`, `K_L, K_G ≤ ∑_{v∈{A,B,C}} log₂ dim V_v = 3 log₂ d`, and the looser `h = log₂ 3` cushion (used uniformly in [[C23]] and Lab 5) into **`ATG Thm 8.1`** (Ch. 4):
+Plug `w = (3/2) log₂ d`, `Δ(S) = 3/2` (`Δ_tot` in Ch. 4), `θ = 1 − t`, `K_L, K_G ≤ ∑_{v∈{A,B,C}} log₂ dim V_v = 3 log₂ d`, and the looser `h = log₂ 3` cushion (used uniformly in [[C23]] and Lab 5) into **`ATG Thm 8.1`** (Ch. 4):
 \[
 (1 - t)\bigl(\tfrac{3}{2}\log_2 d - \log_2 r - \log_2 d\bigr)
 \;\le\; 3t\log_2 d + \tfrac{3}{2}\log_2 3.
@@ -135,8 +135,8 @@ On the unit square, side length is `1` and diagonal length is `√2 ≈ 1.414`! 
 
 :::solution
 1. Expanding `T_ℓ = ∑_{j,k=1}^d t_{ℓ,j,k} ⊗ e_j ⊗ e_k` (`t_{ℓ,j,k} ∈ V_B`) sends `ℓ` along `AB`, `j` along `BC`, and `k` along `BD`—so neither `C` nor `D` sees `ℓ`!
-   - With `A, B` adjacent (`d(A,B) = d(B,C) = 1`, **`d(B,D) = √2`**): **`P(Z_A) ≤ log₂ r_A + (1 + √2) log₂ d`**.
-   - With `A, B` diagonally opposite (`d(A,B) = √2`, `d(B,C) = d(B,D) = 1`): **`P(Z_A) ≤ √2 log₂ r_A + 2 log₂ d`**.
+   - With `A, B` adjacent (`dist(A,B) = dist(B,C) = 1`, **`dist(B,D) = √2`**): **`P(Z_A) ≤ log₂ r_A + (1 + √2) log₂ d`**.
+   - With `A, B` diagonally opposite (`dist(A,B) = √2`, `dist(B,C) = dist(B,D) = 1`): **`P(Z_A) ≤ √2 log₂ r_A + 2 log₂ d`**.
 2. In **both** placements, the `d`-term is at least **`2 log₂ d`**, already matching or exceeding `w(Δ_{ABCD}(d)) = 2 log₂ d`! Comparing against `Δ_{ABCD}(d)` yields only `log₂ r ≥ 0` (trivial `r ≥ 1`).
 Unlike `3`-tensors—where expanding a `2`-leg slice costs only `1` wire (`log₂ d`)—expanding a general `3`-leg tensor `T_ℓ` on a unit square costs at least `2 log₂ d`, saturating `W = 2.0` immediately! Yet Tao's exact algebraic Slice Rank Lemma *still* proves `sr(Δ_{ABCD}(d)) = d`, marking cleanly where basis-expansion wiring stops being tight.
 :::

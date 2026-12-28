@@ -21,7 +21,7 @@ The **Matrix Multiplication `9/4` preprint** (`mm94`, Nov 24, 2026) demonstrates
 
 :::toy Anchor: Why Every Euclidean Triangle Gets Stuck at `2`
 Take *any* three points `A, B, C ∈ ℝ²`—equilateral, right, skinny, obtuse.
-If `T_n ≤ Δ_{ABC}(r)`, any spectral price gives `(d(A,B) + d(B,C) + d(C,A)) log₂ n ≤ D log₂ r`, so **`ω_F ≥ perim(ABC) / D`**.
+If `T_n ⪯ Δ_{ABC}(r)`, any spectral price gives `(d(A,B) + d(B,C) + d(C,A)) log₂ n ≤ D log₂ r`, so **`ω_F ≥ perim(ABC) / D`**.
 In flat Euclidean space, `D = W(ABC) = ½ perim(ABC)` (Ch. 3), giving:
 \[
 \frac{\operatorname{perim}(ABC)}{W(ABC)} \;=\; \frac{\operatorname{perim}(ABC)}{\frac{1}{2}\operatorname{perim}(ABC)} \;=\; 2 \quad\text{identically!}
@@ -32,7 +32,7 @@ In flat Euclidean space, `D = W(ABC) = ½ perim(ABC)` (Ch. 3), giving:
 :::principle How the Tripod Enters `mm94/intro.tex:188–197` (Proof by Contradiction!)
 Careful reading of `mm94/intro.tex:188–197` reveals a **surprisingly subtle role** for the tripod:
 - **Geometry:** Put a hub `o` with three unit-length arms ending at `A`, `B`, `C`. Every tip-to-tip path passes through `o`, so `d(A,B) = d(B,C) = d(C,A) = 2` and **`perim = 6`**.
-- **Curvature:** The tripod is a tree, so it **strictly** satisfies Ch. 2's CAT(0) CN-inequality: for unit arms `(1, 1, 1)`, `4·d(o, m)² = 0` vs. `2·1² + 2·1² − 2² = 0` on a single pair, while with hub `o` as the comparison vertex to the geodesic midpoint `m` of `BC`, **`d(A, m)² = 1² < 2·1² + 2·2² − 2²/2` → `1 < 3`** (`4 ≤ 12` after clearing denominators; compare the non-unit `(2, 2, 3)` tripod in [[C10]], which gives **`9 < 21`**!).
+- **Curvature:** The tripod is a tree, so it **strictly** satisfies Ch. 2's CAT(0) CN-inequality: taking `A` as the comparison vertex to the geodesic midpoint `m = o` of `BC`, **`d(A, m)² = 1² < ½·2² + ½·2² − ¼·2² = 2 + 2 − 1 = 3`** (`4 < 12` after multiplying both sides by `4`; compare the non-unit `(2, 2, 3)` tripod in [[C10]], which gives **`9 < 21`**!).
 - **Where `D = 8/3` comes from (graded *Reported*):** Notice the trivial hub-relay upper bound is `D ≤ 3` (send the label from hub `o` along all three unit arms: `E_{oA}(r) ⊗ E_{oB}(r) ⊗ E_{oC}(r)`). In `mm94` (`prop:tripod`), a rectangular multiplication decoder first nails down the limiting shared-label rate when one arm is long; rigidity of polynomial multiplication then carries that equality back to the symmetric unit-arm tripod, forcing **`D = 8/3`** (strictly below `3`!). Thus:
   \[
   \frac{\operatorname{perim}(ABC)}{D_{\text{tripod}}} \;=\; \frac{6}{8/3} \;=\; \frac{9}{4} \;=\; 2.25!

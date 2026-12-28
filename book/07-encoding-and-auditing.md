@@ -1,8 +1,8 @@
 # Chapter 7: Encoding, Explicitness & Adversarial Auditing
 
-You now hold the full toolkit of Part I: **prices with `soft_{W}`** (Ch. 1), **forced `ℓ²`/`CAT(0)` geometry** (Ch. 2), **mean width** (Ch. 3), **two-error robustness** (Ch. 4), **covering + Laurent transfer** (Ch. 5), and **adelic local laws** (Ch. 6).
+You now hold the full toolkit of Part I: **rank-like dual prices `F ∈ Δ_S` and `soft_α`** (Ch. 1), **forced `ℓ²`/`CAT(0)` geometry** (Ch. 2), **mean width `W(S)`** (Ch. 3), **two-error robustness** (Ch. 4), **covering + Laurent transfer** (Ch. 5), and **adelic local laws** (Ch. 6).
 
-Before entering Part II's six case studies, turn that theory into a **working engineer's handbook** organized around **four practical checks**:
+Before entering Part II's six case studies, turn that theory into a **working engineer's handbook** organized around **four practical checks** plus a **Rosetta Stone** for translating Part I's symbols into each preprint's own conventions:
 1. How do you lay out a problem in `ℝ²` so the width budget works for you?
 2. How explicit is the bound that comes out?
 3. What is the real citation spine behind a preprint?
@@ -18,10 +18,24 @@ Whenever an author says *"apply arithmetic tensor geometry to problem X,"* ask t
 
 2. **What is the hidden target vs. the cheap upper bound?** Pit a high-value shared label against a low-price cover, and check the *exact* exponent gap (never trust bare cut ranks—remember `U_d` in Ch. 1!).
 
-3. **Which two error regimes fight each other, and what caps `b`?** Identify `q`, denominator cap `b` (confirming `Lem 16.2` Laurent truncation instead of naive product rounding!), and real tolerance `ε`. Under `ATG Thm 2.1`, `b = q` already halves the rank lower bound (`n/2`), and **`b ≥ (n − 1)q`** destroys all nontrivial rank power (leaving only `⌈bound⌉ = 1`)!
+3. **Which two error regimes fight each other, and what caps `b`?** Identify `q`, denominator cap `b` (confirming `Lem 16.2` Laurent truncation on **consecutive odd nodes** instead of naive product rounding!), and real tolerance `ε`. Under `ATG Thm 2.1`, `b = q` already halves the rank lower bound (`n/2`), and **`b ≥ (n − 1)q`** destroys all nontrivial rank power (leaving only `⌈bound⌉ = 1`)!
 
 4. **One prime or all places—and which log base?** `ATG Thm 1.1/16.4` uses **`log₂` (bits)** and auxiliary trace prime `2` (distinct from any `p`-adic congruence prime `p`!); `Adelic Thm A.1` uses **`ln` (nats)** across all places with `+(λ/2)` at infinity. *(Always check the base before copying constants!)*
 :::
+
+## Notation & Source Rosetta Stone (Part I → Part II)
+
+Because `openai/math` spans unrefereed preprints written at different times, the **same letter** often changes meaning between chapters. Keep this decoder open when reading Part II:
+
+| Symbol | Meaning in Part I | Collisions / Renames in Part II Preprints |
+| --- | --- | --- |
+| **`Δ`** | `Δ_S(d)` = shared-label tensor; `Δ_S` = Strassen spectrum | `mm94`: `Δ_{ABC}` (shared label); `atg`: `Δ(S)` = `Δ_tot` (width scale); `abc`: `Δ` (Witt increment); `erh`: `Δ ≈ 0.027128` (integral constant) |
+| **`α`** | Ch. 1: log-price scale (`= W(S)` in Ch. 3) | `atg Thm 8.1` / CS 1: `log₂(1+3ε)`; `mm94` (CS 2): rectangular exponent `α_F`; `abc` (CS 4): `σ/(2(σ+20))` |
+| **`θ`** | Ch. 4: surviving clean signal `1 − α − β` | `abc` `prices:input` (CS 4): free adelic multiplier (plays Ch. 6's **`λ`**!) |
+| **`E` / `L`** | Ch. 1–3: wire `E_{st}(d)`; Ch. 4 `Thm 2.1` & Ch. 5: real error `E` | `atg Thm 8.1` / CS 1: real error **`L`**; Ch. 5: lattice **`L`**; CS 6: multiplicity **`L`** (`n = Ld`); Ch. 2: pole order **`L`** |
+| **`d` / `D`** | Ch. 1–3: axis dim `d`; Ch. 5: degree `d_K`, local `d_v` | Ch. 4: base `D_0 ≥ 2`; CS 2: tripod rate `D`; CS 5: prime-excess `d` (`d_p` = Dwork density); CS 6: degree `d` & MZV dim `d_w` |
+| **`log`** | Ch. 1–5: **`log₂` (bits)** | Ch. 6, `adelic`, `simultaneous`, `abc` (CS 4), `erh` (CS 5): **`ln` (nats)** (`1 bit = ln 2 nats`) |
+| **`W(S)`** | Scaled mean width (`½ perim(conv S)` in `ℝ²`) | Classical convex geometry uses `w_std = perim/π = (2/π) W(S)` in `ℝ²` (`κ_n` factor in `ℝⁿ`) |
 
 ## The Explicitness Ladder
 
@@ -30,7 +44,7 @@ Whenever an author says *"apply arithmetic tensor geometry to problem X,"* ask t
 | **1 · Exact algebraic** | Direct tensor layout + `ATG §8` (`Lem 16.2` unused) | Polynomial lower bound (`d^{1/2 − 9t/2}/27`) | Slice rank (CS 1) |
 | **2 · Pure metric / CAT(0)** | Non-Euclidean `CAT(0)` spectral ratio (`G = E = 0`) | Exact rational exponent (`9/4` vs. `2`) | MM 9/4 tripod (CS 2) |
 | **3 · Effective local / scale count** | `Adelic Thm A.1` + placewise choice (uniform in `[K:ℚ]`) | Explicit multi-exponential count (`exp(exp(exp(10^{12}/η)))`) | *abc* `Theorem D` (CS 4) |
-| **4 · Ineffective / contradiction** | `ATG Thm 1.1` + `Lem 16.2/16.3`, or `Adelic` + Tychonoff contradiction | Ineffective `2^{(log₂ H)^C}` or `0 ≥ c_0 A − o(A)` | Leopoldt (CS 3), ERH (CS 5) |
+| **4 · Ineffective / pure contradiction** | `ATG Thm 1.1` + `Lem 16.2/16.3`, or `Adelic` + Tychonoff contradiction | Ineffective `2^{(log₂ H)^C}` measure or `0 ≥ c_0 A − o(A)` contradiction | Leopoldt (CS 3), ERH (CS 5) |
 | **5 · External bridge / delegated** | Preprint delegates core arithmetic bound externally | Imported theorem via `[Est]` / `EffectiveVojta` | *abc* `Thm A`, Schanuel & Odd Zeta (CS 6) |
 
 :::axisswap Comparing `openai/math`'s Real Citation Spine Against Folklore
@@ -43,8 +57,8 @@ Auditing the actual `.tex` citations reveals a three-track architecture:
 ## Exercises
 
 :::exercise Exercise 7.1 · Instructive: Fill Out the 4-Question Card for Matrix Multiplication!
-Apply the 4-Question Checklist to `n × n` matrix multiplication `T_n = ∑_{i,j,k=1}^n e_{ij} ⊗ e_{jk} ⊗ e_{ki}` over `ℂ` (assuming `T_n ≤ Δ_{ABC}(r)`):
-1. Placement: equilateral triangle of side `1` in `ℝ²`.
+Apply the 4-Question Checklist to `n × n` matrix multiplication `T_n = ∑_{i,j,k=1}^n e_{ij} ⊗ e_{jk} ⊗ e_{ki}` over `ℂ` (assuming `T_n ⪯ Δ_{ABC}(r)`):
+1. Placement: equilateral triangle of side `1` (`dist = 1`) in `ℝ²`.
 2. Compute `P(T_n)` (three wires) and `P(Δ_{ABC}(r))` (one shared label).
 3. Error regime and log base?
 4. Lower bound on `r` (hence `ω`)—and why does `ℝ²` hit a wall at `2`?
@@ -69,13 +83,13 @@ Identify the **exact hypothesis violated** and **exact numerical failure** in ea
 3. **Lemma Z ("Cleaner Adelic Comparison"):** *"In `Adelic Thm A.1`, drop `+(λ/2) ln q` at infinity and keep `soft_{W(S)}` uniformly at all places."*
 
 :::hint
-Dual norm of `ℓ^∞` is `ℓ¹`; plug `n = 6, q = 10, b = 100, ε = 0` into `ATG Thm 2.1`; test `Δ_S(8)` at `λ = 2`.
+Dual norm of `ℓ^∞` is `ℓ¹`; plug `n = 6, q = 10, b = 100, ε = 0` into `ATG Thm 2.1`; test `Δ_S(8)` at `λ = 2`, `W(S) → 0`.
 :::
 
 :::solution
 1. **Lemma X breaks at `8 > 4`:** With `f=(1,0), g=(0,1)` (`‖·‖₁ = 1`), `t = u = 1`: `‖f+g‖₁² + ‖f−g‖₁² = 2² + 2² = 8 > 4`.
 2. **Lemma Y collapses to `0.545`:** `6 · 10 / (10 + 100) = 60/110 ≈ 0.5455`, since `b = 100 > (n−1)q = 50`—failing to force even **`R ≥ 2`**!
-3. **Lemma Z fails at `−2.079 < 0`:** On `Δ_S(8)` with `λ = 2`, finite terms give `0`, while `F_∞(Δ_S(8)) = √8` contributes `−2 ln √8 = −ln 8 ≈ −2.079` nats `< 0`!
+3. **Lemma Z fails at `−2.079 < 0`:** On `Δ_S(8)` with `λ = 2` as `W(S) → 0`, the norm-`1` contraction to scalar `√8` demands `P_∞(Δ_S(8)) ≥ 2 ln √8 = ln 8 ≈ 2.079`, whereas `soft_W` gives `0`—short by **`−2.079` nats `< 0`**!
 :::
 :::
 
@@ -89,7 +103,7 @@ Check (1) citation spine, (2) log bases & `W` conventions, (3) `b` vs. `q` / rou
 :::solution
 1. **Citation spine:** `grep` for `Thm 1.1`, `Thm 8.1`, `Thm 16.4/16.5`, `Thm A.1`, or external `[Est]`-style bridges. Which of the **4 Unverified Walls** does it inherit?
 2. **Units & constants:** Check `log₂` vs. `ln`, `soft_α` temperature `α = W(S)`, and whether `W(S)` uses `/2` (Cauchy here) or `/π` (standard convex geometry).
-3. **Precision / impostor test:** Check where parameters are rounded (`Lem 16.2`?) and verify `b / q → 0` explicitly.
+3. **Precision / impostor test:** Check where parameters are rounded (`Lem 16.2` on consecutive odd nodes?) and verify `b / q → 0` explicitly.
 4. **Minimal toy check:** Shrink to `d = 2, q = 2, m = 1` and verify the core algebraic identity (rank/support, crossing, telescoping split, `λ/2` term) directly by hand or in 10 lines of code!
 :::
 :::
