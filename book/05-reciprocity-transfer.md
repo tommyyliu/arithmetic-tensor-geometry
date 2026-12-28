@@ -4,7 +4,7 @@ Chapter 4 gives us a two-error tensor bound over `ℤ`: *"if `Y = Z + G + E` wit
 
 Now we export that tool to **algebraic numbers** inside a number field `K` (like `ℚ(√2)` or `ℚ(ζ_m)`). Before touching a single lemma, take 60 seconds for the exact algebraic number theory vocabulary this chapter uses—starting right from `ℚ`!
 
-:::reading A CS Student's 60-Second ANT Survival Kit (via `ℚ` and `ℚ(√2)`)
+:::reading 60-Second Number-Field Survival Kit (skip if you know ANT; via `ℚ` and `ℚ(√2)`)
 - **Product formula on `ℚ`:** Every nonzero rational `a/b` satisfies `|a/b|_∞ · ∏_p |a/b|_p = 1` (with `|p|_p = p^{-1}`), so taking `log₂` gives `log₂|a/b|_∞ + ∑_p log₂|a/b|_p = 0`.
 - **Number field `K` & ring of integers `𝒪_K`:** A finite extension of `ℚ` of degree `d_K = [K : ℚ]`; `𝒪_K` is the ring of **algebraic integers** inside `K` (monic integer polynomials; e.g., `𝒪_{ℚ(√2)} = ℤ[√2]`, while `𝒪_{ℚ(√5)} = ℤ[(1+√5)/2]`). `K` has `d_K` embeddings `σ : K ↪ ℂ` (`r_1` real, `r_2` conjugate complex pairs, `r_1 + 2r_2 = d_K`).
 - **Places `v`, local degrees `d_v`, weights `n_v = d_v / d_K`, and `|c|_v`:** Each real embedding (`d_v = 1`) or complex pair (`d_v = 2`) is an **archimedean place `v | ∞`** (`∑_{v|∞} d_v = d_K`, `∑_{v|∞} n_v = 1`). Each prime ideal `𝔭 ⊂ 𝒪_K` above a rational prime `p` is a **finite place `v | p`**, with normalized absolute value **`|c|_v := N(𝔭)^{-v_𝔭(c)/d_v}`** extending `|·|_p` on `ℚ` (so **`|p|_v = p^{-1}`**, e.g. in `ℚ(√2)`, **`5`** stays prime/*inert* with `d_v = 2, n_v = 1, |1/5|_5 = 5`, while **`7 = (3+√2)(3−√2)`** splits into two places with `d_v = 1, n_v = ½, |1/7|_v = 7`!). The normalized product formula is **`∑_v n_v log₂ |c|_v = 0`**, and the logarithmic **height** is `h₂(c) := ∑_v n_v log₂⁺ |c|_v` (`log₂⁺ x = max(0, log₂ x)`).

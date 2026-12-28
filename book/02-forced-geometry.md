@@ -24,21 +24,21 @@ Slide the norm exponent `p` and angle in the interactive crossing widget below (
 :::principle How a Wire Crossing Forces `²` and `CAT(0)` (`Euclidean` §4, Followed!)
 Why do *dual norms*, *squares* (`²`), and *`CAT(0)`* show up when wires cost `distance × log₂ d`? Here is the actual mechanism from `euclidean/curvature.tex` (with zero hidden `H ~ k²` contradiction!):
 
-1. **Free fermions over `ℤ` (no fractions allowed!):** In Chapters 4–5 we need spectral proofs over `ℤ` and finite fields (where `1/n!` denominators break!). On the exterior algebra \(\bigwedge \mathbb{Z}^{\ge 0}\) (basis = finite subsets \(I \subset \mathbb{Z}_{\ge 0}\)), left wedge `c_i` and signed deletion `a_j` satisfy
+1. **Graded exterior algebra over `ℤ` (no fractions allowed!):** In Chapters 4–5 we need spectral proofs over `ℤ` and finite fields (where `1/n!` denominators break!). On the exterior algebra \(\bigwedge \mathbb{Z}^{\ge 0}\) (whose basis consists of finite subsets \(I \subset \mathbb{Z}_{\ge 0}\)), left wedge `c_i` and signed deletion `a_j` satisfy
    \[
    a_j c_i + c_i a_j = \delta_{ij}\,I, \qquad c_i c_j + c_j c_i = 0 \qquad (\text{exact over }\mathbb{Z}!).
    \]
-   Assign basis state `I` energy \(h(I) := \sum_{i \in I}(i + \tfrac{1}{2})\), and let \(D(H)\) be the **number of basis states with `h(I) ≤ H`**. By distinct-odd-parts asymptotics (Euler's generating function + Hardy–Ramanujan saddle point; checked by DP in [[C14]]),
+   Assign each basis subset `I` weight \(h(I) := \sum_{i \in I}(i + \tfrac{1}{2})\), and let \(D(H)\) be the **number of basis subsets with `h(I) ≤ H`**. *(No physics is required here; in physics language, this is a free-fermion Fock space, subsets are occupation states, and `h` is energy.)* By distinct-odd-parts asymptotics (Euler's generating function + Hardy–Ramanujan saddle point; checked by DP in [[C14]]),
    \[
    \log_2 D(H) \;\sim\; c\sqrt{H}, \qquad c = \frac{2\sqrt{\pi^2/12}}{\ln 2} = \frac{\pi}{\sqrt{3}\,\ln 2} \approx 2.6168!
    \]
-2. **The integral crossing identity (`Thm 4.1`, [[C20]]):** Using formal Laurent series \(Y_I(z), Y_J(w)\) of the fermion fields (`|I| = |J|`), their two orderings `T_+` and `T_-` satisfy
+2. **The integral crossing identity (`Thm 4.1`, [[C20]]):** Using formal Laurent series \(Y_I(z), Y_J(w)\) built from `c_i, a_i` (`|I| = |J|`), their two orderings `T_+` and `T_-` satisfy
    \[
    (z - w)^L\bigl(Y_I(z) Y_J(w) - (-1)^{|I|^2} Y_J(w) Y_I(z)\bigr) \;=\; C_{IJ}\!\sum_{s\in\mathbb{Z}} z^{-s-1} w^s\,\mathrm{Id},
    \]
-   where `C_{IJ}` is a **unimodular integer determinant block** (`det C = ±1`, tested matrix-by-matrix in Lab 2!). At scale `n` with `~ t n` modes in direction `f` and `~ u n` modes in direction `g`, set `S := t² + u²` and pick any energy split `−S < δ < S`: factoring `T_+` and `T_-` routes each ordering through Fock states of energy **`H_± ≈ (S ± δ) n²`**, whose log state counts are **`log₂ D(H_±) ≈ c n √(S ± δ)`**—at the **exact same linear-in-`n` scale** as the terminal wires!
+   where `C_{IJ}` is a **unimodular integer determinant block** (`det C = ±1`, tested matrix-by-matrix in Lab 2!). At scale `n` with `~ t n` modes in direction `f` and `~ u n` modes in direction `g`, set `S := t² + u²` and pick any weight split `−S < δ < S`: factoring `T_+` and `T_-` routes each ordering through basis subsets of weight **`H_± ≈ (S ± δ) n²`**, whose log basis counts are **`log₂ D(H_±) ≈ c n √(S ± δ)`**—at the **exact same linear-in-`n` scale** as the terminal wires!
 3. **Why `‖tf + ug‖_*² + ‖tf − ug‖_*² ≤ 2(t² + u²)` (`Lem 4.2`):** Take smooth unit vectors `x, y` in a normed plane with norm derivatives (unit dual vectors) `f, g ∈ V*`. Place four terminals at `x, −x, y, −y`.
-   - On `T_+`, pair `{x, y}` against `{−x, −y}` by inserting two auxiliary relay centers at **`±ε z_+`** (where `‖z_+‖ = 1` attains `A_+ := ‖tf + ug‖_*`). Moving the centers out by `ε` **shortens** the terminal wires linearly to `t‖x − ε z_+‖ + u‖y − ε z_+‖ = t + u − ε A_+ + o(ε)`, while adding a bridge wire between the two centers (distance `2ε`) carrying the `D(H_+)` states, costing **`+ε √(S + δ) + o(1)`** (after absorbing `c` into the distance scaling)!
+   - On `T_+`, pair `{x, y}` against `{−x, −y}` by inserting two auxiliary relay centers at **`±ε z_+`** (where `‖z_+‖ = 1` attains `A_+ := ‖tf + ug‖_*`). Moving the centers out by `ε` **shortens** the terminal wires linearly to `t‖x − ε z_+‖ + u‖y − ε z_+‖ = t + u − ε A_+ + o(ε)`, while adding a bridge wire between the two centers (distance `2ε`) carrying the `D(H_+)` basis subsets, costing **`+ε √(S + δ) + o(1)`** (after absorbing `c` into the distance scaling)!
    - On `T_-`, pair `{x, −y}` against `{−x, y}` using centers `±ε z_-` (`A_- := ‖tf − ug‖_*`, derivative at `−y` is `−g`), giving **`t + u − ε(A_- − √(S − δ)) + o(ε)`**!
    - If `A_+² + A_-² > 2S`, pick `S − A_-² < δ < A_+² − S`: **both** linear savings `A_± − √(S ± δ)` are strictly positive! By subadditivity under `T_+ + T_-`, for small fixed `ε` and large `n`, this beats the target's `t + u`—contradiction!
    (Convex hull + continuity extends `≤` from smooth unit derivatives to all unit dual vectors `f, g`, and Jordan–von Neumann finishes `ℓ²`!)
@@ -56,7 +56,7 @@ Test the exact integer pairing blocks `C_{IJ}` (`det C = ±1`, mode-level crossi
 
 [[WIDGET:lab-fermion]]
 
-*(Here `L = h(I) + h(J) − 1` is the pole-canceling power of `(z − w)`, and `T_+, T_-` are the two orderings of the fermion fields across the cut—Lab 2 lets you inspect those integer matrices directly for small indices!)*
+*(Here `L = h(I) + h(J) − 1` is the pole-canceling power of `(z − w)`, and `T_+, T_-` are the two orderings of the fields `Y_I(z), Y_J(w)` across the cut—Lab 2 lets you inspect those integer matrices directly for small indices!)*
 
 :::axisswap Swapping Fermions for Bosons, or Flat `ℝⁿ` for Negative Curvature
 - **Bosons (`[a_i, a_j†] = δ_{ij}`) instead of fermions:** Bosons still have `log D(H) = O(√H)`, *but* repeated modes produce factorial factors (`n!`) inside the pairing blocks `C_{IJ}`—so *inverting* `C` introduces `1/n!` denominators, which break integer/characteristic-`p` constructions! Fermions keep `det C = ±1` cleanly over `ℤ` (crucial for Chapters 4–5).
