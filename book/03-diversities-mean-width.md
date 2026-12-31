@@ -6,7 +6,7 @@ Chapter 2 proved a **necessary** condition: any complete geodesic metric space s
 \]
 For any fixed spectral price \(\mathcal{P}\), write \(\delta_{\mathcal{P}}(S) := \mathcal{P}(\Delta_S(d)) / \log_2 d\) (`d ≥ 2`). Combining **Axiom 1** (multiplicativity, \(\Delta_S(d_1 d_2) \cong \Delta_S(d_1) \otimes \Delta_S(d_2)\)) **and Axiom 3** (restriction monotonicity, \(\Delta_S(d) \preceq \Delta_S(d')\) for `d ≤ d'`) makes \(\delta_{\mathcal{P}}(S)\) **strictly independent of `d ≥ 2`**! *(Proof in one line: sandwich \(d_2^k \le d_1^m < d_2^{k+1}\) with `k = ⌊m log_{d_2} d_1⌋`, giving `(k/m) δ(d₂) ≤ δ(d₁) ≤ ((k+1)/m) δ(d₂)` as `m → ∞`!)*
 
-Taking the supremum \(\delta(S) := \sup_{\mathcal{P}} \delta_{\mathcal{P}}(S)\) over all Euclidean spectral points realizing `dist(s, t) = ‖x_s − x_t‖₂` (now with zero circularity from Chapter 1!), **Theorem 5.3** of `Euclidean` proves **\(\delta(S) = W(S)\)**—the **mean width** of `S`, which in \(\mathbb{R}^2\) equals **half the perimeter of `conv(S)`**!
+Taking the supremum \(\delta(S) := \sup_{\mathcal{P}} \delta_{\mathcal{P}}(S)\) over all Euclidean spectral points `F ∈ Spec(S)` realizing `dist(s, t) = ‖x_s − x_t‖₂` (now with zero circularity from Chapter 1!), **Theorem 5.3** of `Euclidean` proves **\(\delta(S) = W(S)\)**—the **mean width** of `S`, which in \(\mathbb{R}^2\) equals **half the perimeter of `conv(S)`**!
 
 :::toy Anchor: Compute `W(S)` on a Unit Square — and Why Cut Integrals Overshoot
 For the unit square \(S = \{(0,0), (1,0), (1,1), (0,1)\} \subset \mathbb{R}^2\):

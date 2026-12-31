@@ -1195,4 +1195,90 @@ export const CHECKS = [
       };
     },
   },
+  {
+    id: 'C29',
+    title: 'SAC I forest Riemann–Roch determinant & K₃ cycle failure',
+    paper: 'SAC I (Dec 25)',
+    theoremRef: 'sac1/main.tex:529–544 (main:rr)',
+    claim: 'For symmetric matrices with widths w_i on the diagonal and off-diagonal c_{ij}, any forest matches the leaf-removal recurrence and signed matching polynomial (depending only on c_{ij}^2), whereas triangle K₃ picks up +2 c₁₂ c₂₃ c₁₃ (sign-sensitive).',
+    formula: '\\det M = \\sum_{\\mu\\text{ matching}} (-1)^{|\\mu|} \\Bigl(\\prod_{e\\in\\mu} c_e^2\\Bigr)\\Bigl(\\prod_{v\\notin V(\\mu)} w_v\\Bigr) \\quad (\\text{forests})',
+    codeSummary: 'Computes exact determinants on 2-axis, P₃, star K_{1,3}, P₄, and triangle K₃ (plus sign flip on c₁₂).',
+    run() {
+      const det2 = (a, b, c) => a * b - c * c;
+      const det3 = (m) =>
+        m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) -
+        m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) +
+        m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+      const det4 = (m) => {
+        let sum = 0;
+        for (let j = 0; j < 4; j++) {
+          const minor = m.slice(1).map((row) => row.filter((_, c) => c !== j));
+          sum += (j % 2 === 0 ? 1 : -1) * m[0][j] * det3(minor);
+        }
+        return sum;
+      };
+
+      // 2-axis with vanishing second width isolates -c^2
+      assertClose(det2(5, 0, 3), -9, 1e-12, '2-axis w2=0 gives -c^2');
+
+      // P_3 path (1-2-3): forest
+      const p3 = [
+        [3, 2, 0],
+        [2, 5, 4],
+        [0, 4, 7],
+      ];
+      const p3Det = det3(p3);
+      const p3Match = 3 * 5 * 7 - 7 * 4 - 3 * 16; // 105 - 28 - 48 = 29
+      assert.equal(p3Det, p3Match);
+      const p3Leaf = 3 * det2(5, 7, 4) - 4 * 7; // 3*(35-16) - 28 = 29
+      assert.equal(p3Det, p3Leaf);
+
+      // P_4 path (1-2-3-4) with w=2, c=1 on edges: matchings = 1 empty, 3 single, 1 pair {12,34}
+      const p4 = [
+        [2, 1, 0, 0],
+        [1, 2, 1, 0],
+        [0, 1, 2, 1],
+        [0, 0, 1, 2],
+      ];
+      const p4Det = det4(p4);
+      const p4Match = 16 - 3 * 4 + 1; // 5
+      assert.equal(p4Det, p4Match);
+
+      // Star K_{1,3} centered at 0: w=[2,3,4,5], edges c=[1,2,3]
+      const star = [
+        [2, 1, 2, 3],
+        [1, 3, 0, 0],
+        [2, 0, 4, 0],
+        [3, 0, 0, 5],
+      ];
+      const starDet = det4(star);
+      const starMatch = 2 * 3 * 4 * 5 - 1 * 4 * 5 - 4 * 3 * 5 - 9 * 3 * 4; // 120 - 20 - 60 - 108 = -68
+      assert.equal(starDet, starMatch);
+
+      // Triangle K_3 (NOT a forest): sign-sensitive +2 c12 c23 c13 cycle term
+      const k3Pos = [
+        [2, 1, 1],
+        [1, 2, 1],
+        [1, 1, 2],
+      ];
+      const k3Neg = [
+        [2, -1, 1],
+        [-1, 2, 1],
+        [1, 1, 2],
+      ];
+      const k3PosDet = det3(k3Pos); // 8 - 6 + 2 = 4
+      const k3NegDet = det3(k3Neg); // 8 - 6 - 2 = 0
+      const k3MatchOnly = 8 - 3 * 2; // 2
+      assert.equal(k3PosDet, 4);
+      assert.equal(k3NegDet, 0);
+      assert.equal(k3PosDet - k3MatchOnly, 2);
+      assert.equal(k3NegDet - k3MatchOnly, -2);
+
+      return {
+        passed: true,
+        summary: `Verified exact matching polynomial on P₃ (${p3Det}), P₄ (${p4Det}), and star K_{1,3} (${starDet}); triangle K₃ breaks it via +2c₁₂c₂₃c₁₃ (${k3PosDet} vs ${k3NegDet}, matching-only = ${k3MatchOnly}).`,
+        metrics: { p3Det, p4Det, starDet, k3PosDet, k3NegDet, k3MatchOnly },
+      };
+    },
+  },
 ];

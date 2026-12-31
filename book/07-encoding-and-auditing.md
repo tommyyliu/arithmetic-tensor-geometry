@@ -29,7 +29,7 @@ Because `openai/math` spans unrefereed preprints written at different times, the
 
 | Symbol | Meaning in Part I | Collisions / Renames in Part II Preprints |
 | --- | --- | --- |
-| **`Δ`** | `Δ_S(d)` = shared-label tensor; `Δ_S` = Strassen spectrum | `mm94`: `Δ_{ABC}` (shared label); `atg`: `Δ(S)` = `Δ_tot` (width scale); `abc`: `Δ` (Witt increment); `erh`: `Δ ≈ 0.027128` (integral constant) |
+| **`Δ`** | `Δ_S(d)` = shared-label tensor *(spectrum is **`Spec(S)`** in Ch. 1–3!)* | `openai/math`: `Δ_S` (spectrum); `atg`: `Δ(S)` = `Δ_tot` (width scale); `abc`: `Δ` (Witt increment); `erh`: `Δ ≈ 0.027128` (integral constant) |
 | **`α`** | Ch. 1: log-price scale (`= W(S)` in Ch. 3) | `atg Thm 8.1` / CS 1: `log₂(1+3ε)`; `mm94` (CS 2): rectangular exponent `α_F`; `abc` (CS 4): `σ/(2(σ+20))` |
 | **`θ`** | Ch. 4: surviving clean signal `1 − α − β` | `abc` `prices:input` (CS 4): free adelic multiplier (plays Ch. 6's **`λ`**!) |
 | **`E` / `L`** | Ch. 1–3: wire `E_{st}(d)`; Ch. 4 `Thm 2.1` & Ch. 5: real error `E` | `atg Thm 8.1` / CS 1: real error **`L`**; Ch. 5: lattice **`L`**; CS 6: multiplicity **`L`** (`n = Ld`); Ch. 2: pole order **`L`** |
@@ -46,12 +46,13 @@ Because `openai/math` spans unrefereed preprints written at different times, the
 | **3 · Effective local / scale count** | `Adelic Thm A.1` + placewise choice (uniform in `[K:ℚ]`) | Explicit multi-exponential count (`exp(exp(exp(10^{12}/η)))`) | *abc* `Theorem D` (CS 4) |
 | **4 · Ineffective / pure contradiction** | `ATG Thm 1.1` + `Lem 16.2/16.3`, or `Adelic` + Tychonoff contradiction | Ineffective `2^{(log₂ H)^C}` measure or `0 ≥ c_0 A − o(A)` contradiction | Leopoldt (CS 3), ERH (CS 5) |
 | **5 · External bridge / delegated** | Preprint delegates core arithmetic bound externally | Imported theorem via `[Est]` / `EffectiveVojta` | *abc* `Thm A`, Schanuel & Odd Zeta (CS 6) |
+| **6 · Stacked cohomology layer** | `ATG` + `Simultaneous` feed synthetic arithmetic cohomology (`SAC I–IV`) | Exact rank & leading-term formulas (BSD, `Sha`, Sato–Tate) | Families 385–387 (CS 7) |
 
 :::axisswap Comparing `openai/math`'s Real Citation Spine Against Folklore
-Auditing the actual `.tex` citations reveals a three-track architecture:
+Auditing the actual `.tex` citations reveals a multi-track architecture:
 - **Direct callers of `ATG`:** `leopoldt/main.tex` invokes `ATG Thm 1.1` (planar) directly.
-- **Direct callers of `Adelic Thm A.1`:** `abc/main.tex` (`prices:input`) and `erh/main.tex` (citing `Adelic` as `[ACH] Thm A.1(1)–(3)`, upgraded in `ERH Thm 4.2`).
-- **Routed through an external bridge paper:** **Neither** `schanuel/main.tex` **nor** `oddzeta/main.tex` cites `Euclidean`, `ATG`, or `Adelic` directly! Both route *all* tensor/adelic machinery through *Monodromy and algebraic relations among periods* (`[Est]` / `[Estimates]`). And `abc/main.tex` delegates headline **`Theorem A`** to `EffectiveVojta`!
+- **Direct callers of `Adelic Thm A.1` / `Simultaneous`:** `abc/main.tex` (`prices:input`), `erh/main.tex` (`[ACH] Thm A.1(1)–(3)`), **Family 386** (`BSD19`, `erh19`, `sha19`), and **Family 387** (`SAC I:9570`, `Strong BSD:884`).
+- **Routed through an intermediate paper:** **Neither** `schanuel/main.tex` **nor** `oddzeta/main.tex` cites `Euclidean`, `ATG`, or `Adelic` directly (both route through `[Est]`/`[Estimates]`). Similarly, `abc` delegates `Theorem A` to `EffectiveVojta`, and `Beal` (Family 385) routes through `Absolute Spectral Height` + `EMW`!
 :::
 
 ## Exercises
@@ -109,7 +110,7 @@ Check (1) citation spine, (2) log bases & `W` conventions, (3) `b` vs. `q` / rou
 :::
 
 :::limit Conceptual Limit: The Four Unverified Walls
-Even after passing all 28 executable checks ([[C1]]–[[C28]]), four major constructions in `openai/math@25d68c071b48` remain **unverified** by both this repository and `perelmanai/atg`:
+Even after passing all 29 executable checks ([[C1]]–[[C29]]), four major constructions in `openai/math` remain **unverified** by both this repository and `perelmanai/atg`:
 1. **Wall 1 · Expander & port-graph degree refresh (`Euclidean §11 & §13.4`)** (Hilbert flats unformalized per `lean/docs/379.md:17`).
 2. **Wall 2 · Modular spectral flats & diagonalisation (`ATG Part III, §§9–15, Thm 5.8`)** (bypassed in Lean via `Grid.lean`).
 3. **Wall 3 · Adelic mixed-product gradient & compactness (`Adelic §§A7–A8`)** (unformalized per `lean/docs/382.md:24`).

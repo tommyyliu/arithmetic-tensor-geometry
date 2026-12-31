@@ -6,7 +6,7 @@ Arithmetic problems force you to survive **both at the same time**:
 \[
 Y \;=\; Z \;+\; G \;+\; E,
 \]
-where \(Y\) is a clean target (say \(I_n\) or \(\Delta_S(d)\)), \(G \in 2^q \mathbb{Z}\) can be **arbitrarily huge** in real magnitude, \(E\) is tiny (\(\|E\|_F \le \varepsilon \|Y\|_F\), possibly irrational/real), and \(Z\) is the approximating object whose rank or price we want to lower-bound.
+where \(Y\) is a clean target (say \(I_n\) or \(\Delta_S(d)\)), \(G \in 2^q \mathbb{Z}\) can be **arbitrarily huge** in real magnitude, \(E\) is tiny (\(\|E\|_F \le \varepsilon \|Y\|_F\), possibly irrational/real), and \(Z\) is the approximating object whose rank or price we want to lower-bound. *(Geometric picture: `Z` sits inside the intersection of a tiny real `ε`-ball around `Y` and a deep mod-`2^q` affine coset—without a denominator/resolution cap `Z ∈ 2^{-b} ℤ` with `b < q`, a rank-1 impostor slides along the coset out to size `2^q` to flatten its determinant to zero!)*
 
 :::toy Anchor: The `2 × 2` Rank-1 Denominator Impostor
 Can we write \(I_2 = Z + G + E\) with **`rank(Z) = 1`**, `G ∈ 2^q ℤ`, and `‖E‖_F ≤ 2^{-q}`?
