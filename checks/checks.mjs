@@ -1281,4 +1281,108 @@ export const CHECKS = [
       };
     },
   },
+  {
+    id: 'C30',
+    title: 'Cross-lineage core checks (constantterm/gln): Buneman, crossing(2) ranks & lipschitzHeight',
+    paper: 'constantterm/gln (Dec 29)',
+    theoremRef: 'Tensor/Functional.lean, PlanarCrossing/Defs.lean & Lift/Height/Lipschitz.lean',
+    claim: 'Planar 4-leaf trees and ℓ^∞ unit squares satisfy Buneman’s 4-point bound (gap = 0), while ℓ² (2√2−2) and ℓ¹ (2) strictly violate it; crossing(2) has 3-cut ranks (4,4,1) vs (4,4,3) for F_vert+F_horiz; lipschitzHeight satisfies eq. (1a) for Λ ≥ G and diverges to −∞ when T exceeds c + Λ‖·‖.',
+    formula: '\\max(d_{01}+d_{23}, d_{03}+d_{12}) < d_{02}+d_{13},\\qquad H(\\Lambda_0,0,x)-T(x) \\le H(\\Lambda_0+G,T,x) \\le H(\\Lambda_0+2G,0,x)-T(x)',
+    codeSummary: 'Checks Buneman gap on 2 tree topologies + ℓ^∞/ℓ²/ℓ¹ squares, exact 4×4 Gaussian ranks on crossing(2) and thin squares, and lipschitzHeight shift bounds on ℝ_{≥0}².',
+    run() {
+      // 1. Buneman 4-point crossing gap: d(0,2)+d(1,3) - max(d(0,1)+d(2,3), d(0,3)+d(1,2))
+      const bunemanGap = (d) =>
+        d[0][2] + d[1][3] - Math.max(d[0][1] + d[2][3], d[0][3] + d[1][2]);
+      const treeMat = (l, w, split) => {
+        const d = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+        for (let i = 0; i < 4; i++) {
+          for (let j = i + 1; j < 4; j++) {
+            const same = split === '01' ? (i < 2) === (j < 2) : (i === 0 || i === 3) === (j === 0 || j === 3);
+            const val = l[i] + l[j] + (same ? 0 : w);
+            d[i][j] = d[j][i] = val;
+          }
+        }
+        return d;
+      };
+      const gapTree01 = bunemanGap(treeMat([1, 2, 3, 4], 3, '01'));
+      const gapTree03 = bunemanGap(treeMat([1, 2, 3, 4], 5, '03'));
+      const sqInf = [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]];
+      const sqL2 = [[0, 1, Math.SQRT2, 1], [1, 0, 1, Math.SQRT2], [Math.SQRT2, 1, 0, 1], [1, Math.SQRT2, 1, 0]];
+      const sqL1 = [[0, 1, 2, 1], [1, 0, 1, 2], [2, 1, 0, 1], [1, 2, 1, 0]];
+      assertClose(gapTree01, 0, 1e-12, 'Tree (01|23) ties Buneman');
+      assertClose(gapTree03, 0, 1e-12, 'Tree (03|12) ties Buneman');
+      assertClose(bunemanGap(sqInf), 0, 1e-12, 'l_inf square ties Buneman');
+      assertClose(bunemanGap(sqL2), 2 * Math.SQRT2 - 2, 1e-12, 'l_2 square violates Buneman');
+      assertClose(bunemanGap(sqL1), 2, 1e-12, 'l_1 square violates Buneman');
+
+      // 2. gln-B crossing(2) vs valid IsThin squares F_vert (theta=0) and F_horiz (theta=1)
+      const rank4 = (mat) => {
+        const a = mat.map((r) => r.slice());
+        let rk = 0;
+        for (let col = 0; col < 4 && rk < 4; col++) {
+          let piv = -1;
+          for (let r = rk; r < 4; r++) {
+            if (Math.abs(a[r][col]) > 1e-9) { piv = r; break; }
+          }
+          if (piv === -1) continue;
+          [a[rk], a[piv]] = [a[piv], a[rk]];
+          const pv = a[rk][col];
+          for (let r = rk + 1; r < 4; r++) {
+            const f = a[r][col] / pv;
+            for (let c = col; c < 4; c++) a[r][c] -= f * a[rk][c];
+          }
+          rk++;
+        }
+        return rk;
+      };
+      const ranks3 = (fn) => {
+        const m01 = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+        const m03 = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+        const m02 = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+        for (let x0 = 0; x0 < 2; x0++) for (let x1 = 0; x1 < 2; x1++)
+          for (let x2 = 0; x2 < 2; x2++) for (let x3 = 0; x3 < 2; x3++) {
+            const v = fn(x0, x1, x2, x3);
+            m01[2 * x0 + x1][2 * x2 + x3] = v;
+            m03[2 * x0 + x3][2 * x1 + x2] = v;
+            m02[2 * x0 + x2][2 * x1 + x3] = v;
+          }
+        return [rank4(m01), rank4(m03), rank4(m02)];
+      };
+      const crossing = (a, b, c, d) => (a === c && b === d ? 1 : 0);
+      const fVert = (a, b, c, d) => (a === d && b === c ? 1 : 0);
+      const fHoriz = (a, b, c, d) => (a === b && c === d ? 1 : 0);
+      const rCross = ranks3(crossing);
+      const rVert = ranks3(fVert);
+      const rHoriz = ranks3(fHoriz);
+      const rSum = ranks3((a, b, c, d) => fVert(a, b, c, d) + fHoriz(a, b, c, d));
+      assert.deepEqual(rCross, [4, 4, 1]);
+      assert.deepEqual(rVert, [4, 1, 4]);
+      assert.deepEqual(rHoriz, [1, 4, 4]);
+      assert.deepEqual(rSum, [4, 4, 3]);
+      assert.equal(crossing(0, 1, 0, 1), 1);
+      assert.equal(fVert(0, 1, 0, 1) + fHoriz(0, 1, 0, 1), 0);
+
+      // 3. gln-A lipschitzHeight shift bounds on cone R_{>=0}^2 (c=2u+v, dist=l_1, x=(1,0), G=1)
+      const lipschitzH = (lambda, gCoeff, x0 = 1) => {
+        // inf_{u>=0, v>=0} (2u + v - gCoeff*u + lambda*(|u-x0| + v)); v=0 always optimal since 1+lambda>=0
+        if (2 - gCoeff + lambda < 0) return -Infinity;
+        return Math.min(lambda * x0, (2 - gCoeff) * x0);
+      };
+      const hLow = lipschitzH(0.5, 0);   // 0.5
+      const hMid = lipschitzH(1.5, 1);   // 1.0
+      const hHigh = lipschitzH(2.5, 0);  // 2.0
+      const tX = 1.0;
+      assertClose(hLow, 0.5, 1e-12);
+      assertClose(hMid, 1.0, 1e-12);
+      assertClose(hHigh, 2.0, 1e-12);
+      assert(hLow - tX <= hMid && hMid <= hHigh - tX, 'lipschitzHeight eq (1a) shift inequality holds');
+      assert.equal(lipschitzH(0.5, 3), -Infinity, 'Lambda < G with T(xi) > c + Lambda||xi|| diverges');
+
+      return {
+        passed: true,
+        summary: `Buneman gap: tree=0, ℓ^∞=0, ℓ²=${bunemanGap(sqL2).toFixed(4)}, ℓ¹=2; crossing(2) ranks=${JSON.stringify(rCross)} vs F_vert+F_horiz=${JSON.stringify(rSum)}; lipschitzHeight ${hLow - tX} ≤ ${hMid} ≤ ${hHigh - tX} (Λ<G ⇒ −∞).`,
+        metrics: { gapL2: Number(bunemanGap(sqL2).toFixed(4)), rCross, rVert, rHoriz, rSum, hShift: [hLow - tX, hMid, hHigh - tX] },
+      };
+    },
+  },
 ];

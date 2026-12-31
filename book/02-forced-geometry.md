@@ -21,7 +21,7 @@ Slide the norm exponent `p` and angle in the interactive crossing widget below (
 
 [[WIDGET:crossing-rigidity]]
 
-:::principle How a Wire Crossing Forces `²` and `CAT(0)` (`Euclidean` §4, Followed!)
+:::principle How a Wire Crossing Forces `ℓ²` and `CAT(0)` (`Euclidean` §4, Followed!)
 Why do *dual norms*, *squares* (`²`), and *`CAT(0)`* show up when wires cost `distance × log₂ d`? Here is the actual mechanism from `euclidean/curvature.tex` (with zero hidden `H ~ k²` contradiction!):
 
 1. **Graded exterior algebra over `ℤ` (no fractions allowed!):** In Chapters 4–5 we need spectral proofs over `ℤ` and finite fields (where `1/n!` denominators break!). On the exterior algebra \(\bigwedge \mathbb{Z}^{\ge 0}\) (whose basis consists of finite subsets \(I \subset \mathbb{Z}_{\ge 0}\)), left wedge `c_i` and signed deletion `a_j` satisfy
@@ -61,6 +61,21 @@ Test the exact integer pairing blocks `C_{IJ}` (`det C = ±1`, mode-level crossi
 :::axisswap Swapping Fermions for Bosons, or Flat `ℝⁿ` for Negative Curvature
 - **Bosons (`[a_i, a_j†] = δ_{ij}`) instead of fermions:** Bosons still have `log D(H) = O(√H)`, *but* repeated modes produce factorial factors (`n!`) inside the pairing blocks `C_{IJ}`—so *inverting* `C` introduces `1/n!` denominators, which break integer/characteristic-`p` constructions! Fermions keep `det C = ±1` cleanly over `ℤ` (crucial for Chapters 4–5).
 - **Allowing negative curvature (metric trees / tripods):** The CN-inequality allows **strict** inequality (`<`). A unit-arm `(1, 1, 1)` tripod satisfies `1 < 3` (and a `(2, 2, 3)` tripod satisfies `9 < 21`, [[C10]])—a geometric freedom exploited in Part II, Case Study 2 (**MM 9/4**).
+:::
+
+:::axisswap Same Core, Different Seed: Exterior Algebra vs. Buneman's 4-Point Condition (`constantterm/gln`)
+Comparing `openai/math` with the independent Anthropic-lineage formalization **`constantterm/gln`** (Dec 29, 2026) exposes what is *fundamental* here versus what is an *implementation choice*. **The graded exterior algebra `⋀ℤ^{≥0}` and `C_{IJ}` blocks are one way to force non-planarity—not the only way.**
+
+1. **`gln-A` (`NonTreeFunctional/` — *Followed* in Lean, *Derived & Checked* in [[C30]]):** Instead of constructing an explicit crossing identity, **`PlaneNet.hasNonTreeFunctional`** proves by contradiction that there exists a Strassen functional `F` on `Fin 4` whose GHZ distance `d_F(p, q)` **strictly violates Buneman's planar 4-point tree condition**:
+   \[
+   \max\bigl(d_F(0, 1) + d_F(2, 3),\; d_F(0, 3) + d_F(1, 2)\bigr) \;<\; d_F(0, 2) + d_F(1, 3).
+   \]
+   - *Why this is crystal clear for humans:* Label 4 leaves `0, 1, 2, 3` in cyclic order on a disc. On any **non-crossing planar tree** (`(0,1)|(2,3)` or `(0,3)|(1,2)` with internal edge weight `w ≥ 0`), the crossing pairing ties the larger side pairing identically (`L + 2w = L + 2w`, gap `= 0`). On an **`ℓ^∞` unit square** (`1, 1, 1, 1` sides, `1, 1` diagonals), the gap is still `0` (flat!). On an **`ℓ²` unit square**, `2 < 2√2` (gap `≈ 0.8284 > 0`); on **`ℓ¹`**, `2 < 4` (gap `= 2 > 0`, kinked—smoothed to `κ t²` via `exists_isCurved_isMinimal`)!
+   - *How it is proved unconditionally:* If *no* non-tree functional existed, `Uncrossing/Tree.lean` and `PatchLemma.lean` would replace crossings by non-crossing side cycles (strictly dropping an integer `potential` by `n`), yielding uniform planar vertex compression `ReducesVertices`. `DiagonalArgument.lean` kills that in 15 lines via a **`+1/4 (mod 1)` self-referential diagonalization** (two `1/8`-error compressions cannot both approximate adding `1/4` to each other on `ℝ/ℤ` since `1/8 + 1/8 < 1/2`!).
+2. **`gln-B` (`PlanarCrossing/Defs.lean` — *Followed* in Lean, *Derived & Checked* in [[C30]]):** An entirely disjoint cone in `constantterm/gln` drops Strassen functionals at the seed stage altogether and proves **`Seed.claim`**: for some `δ > 0, C` and infinitely many `k`, the 4-party crossing indicator **`crossing(2^k)(x) = [x₀ = x₂ ∧ x₁ = x₃]`** lies outside `nearSpan_ℚ(2^{-Ck}, ℱ)` for every family `ℱ` of `≤ 2^{δk}` **thin 4-tensor squares** (`ab, cd ≤ 2^{(θ+δ)k}`, `bc, da ≤ 2^{(1-θ+δ)k}`, diagonals `ac, bd ≤ 2^{δk}`).
+   - *Why naive matrix cuts fail even here:* Take `N = 2` (`k = 1`). The vertical non-crossing square `F_vert = [x₀ = x₃ ∧ x₁ = x₂]` (`θ = 0`) and horizontal square `F_horiz = [x₀ = x₁ ∧ x₂ = x₃]` (`θ = 1`) are both valid `IsThin` tensors with 3-cut ranks **`(4, 1, 4)`** and **`(1, 4, 4)`**. Their sum `F_vert + F_horiz` has ranks **`(4, 4, 3)`**—matching or beating `crossing(2)`'s **`(4, 4, 1)`** on every single cut—yet vanishes at `(0, 1, 0, 1)` where `crossing(2) = 1`!
+
+**Core concept distilled:** Across all three lineages (`openai/math`, `gln-A`, `gln-B`), the engine is identical: **planar / tree-like tensor networks cannot simulate a 4-party crossing**, and forcing that non-planarity breaks flat `ℓ^∞` degeneracy into curved 2D geometry.
 :::
 
 ## Exercises

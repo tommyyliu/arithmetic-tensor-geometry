@@ -6,7 +6,7 @@ The natural temptation is to teach the subject by walking straight through the t
 
 This book takes the opposite order.
 
-It examines a cluster of unrefereed Nov–Dec 2026 preprints released in the public repository `openai/math`—audited at commit `25d68c071b48` for Part I and Case Studies 1–6, plus a **Dec 25 addendum at `0364b3e06d1c`** covering Families 385–387 (Beal, BSD, and Synthetic Arithmetic Cohomology) in Case Study 7—alongside Lean notes and a suite of executable sanity checks (`checks/checks.mjs`, clickable pills [[C1]]–[[C29]], and the **Proof Map** and **Labs** tabs above).
+It examines a cluster of unrefereed Nov–Dec 2026 preprints released in the public repository `openai/math`—audited at commit `25d68c071b48` for Part I and Case Studies 1–6, plus a **Dec 25 addendum at `0364b3e06d1c`** covering Families 385–387 (Beal, BSD, and Synthetic Arithmetic Cohomology) in Case Study 7—alongside Lean notes and a suite of executable sanity checks (`checks/checks.mjs`, clickable pills [[C1]]–[[C30]], and the **Proof Map** and **Labs** tabs above).
 
 ## How to Approach This Book
 
@@ -17,7 +17,7 @@ You do **not** need to read every line front-to-back on your first pass. Pick th
 | **First-time / undergrad** | Preface → Ch. 1–3 → CS 1 → CS 2 → Ch. 4–5 (with Survival Kit) | `:::source` line numbers, `Unverified Wall` details, CS 6–7 |
 | **Optimization / TCS** | Preface → Ch. 1–4 → Ch. 5 Survival Kit → CS 1–2 → Ch. 7 → CS 4–5 | Fine ANT details inside CS 3 and CS 6B |
 | **Number theorist / Arakelov** | Preface → Ch. 1 → Ch. 4–7 → CS 3–7 | Ch. 5's Number-Field Survival Kit; skim Ch. 2's crossing algebra |
-| **Skeptical auditor** | Ch. 7 (Rosetta Stone + Explicitness Ladder) → **Proof Map** tab → CS 4, 6, 7 → [[C1]]–[[C29]] | Worked toy drills once the core counterexample is clear |
+| **Skeptical auditor** | Ch. 7 (Rosetta Stone + Cross-Lineage Audit + Explicitness Ladder) → **Proof Map** tab → CS 4, 6, 7 → [[C1]]–[[C30]] | Worked toy drills once the core counterexample is clear |
 
 **Three practical habits as you read:**
 1. **Play with the widget *before* reading the algebra beneath it.** Dragging vertices in Ch. 1, watching `U_d` cross `Δ_{ABC}(d)` at `d = 25`, and breaking the `2×2` impostor in Ch. 4 take 30 seconds each and make the inequalities feel inevitable.
@@ -34,7 +34,7 @@ You do **not** need to read every line front-to-back on your first pass. Pick th
 4. **Surviving Two Kinds of Error** — How to separate *tiny real noise* from *huge divisible garbage* using denominator control and random signs.
 5. **Reciprocity & Transfer** — How a tensor inequality over a number field produces arithmetic obstructions via lattice coverings, field traces, and Lagrange interpolation.
 6. **Local Laws & the Adelic Product Formula** — Why global bounds split into random placewise laws `P_v` linked across all primes and infinite embeddings simultaneously.
-7. **Encoding, Explicitness & Auditing** — A working checklist for turning a mathematical problem into a tensor layout, a **Notation & Source Rosetta Stone**, the explicitness ladder, and adversarial checks.
+7. **Encoding, Explicitness & Auditing** — A working checklist for turning a mathematical problem into a tensor layout, a **Notation & Source Rosetta Stone**, a **cross-lineage audit against `constantterm/gln`**, the explicitness ladder, and adversarial checks.
 
 **Part II (Case Studies 1–7)** then puts those tools to work on concrete proofs—starting with two small algebraic ones (**Slice Rank** and the **Matrix Multiplication 9/4 Tripod**), auditing the four major Dec 11 preprints (**Leopoldt**, ***abc***, **ERH**, and **Schanuel / Odd Zeta**), and tracking how the **Dec 14–25 releases** (**Beal**, **BSD**, and **Synthetic Arithmetic Cohomology**) build on the same foundation.
 
@@ -59,15 +59,16 @@ Throughout this book, every mathematical claim carries one of four plain-English
 
 | Badge | Meaning |
 | --- | --- |
-| **Derived & Checked** | Re-proved from scratch here or backed by an executable test in `checks/checks.mjs` (click any pill such as [[C1]] or [[C29]] to inspect the live code and output). |
-| **Followed** | Argument checked step by step against the primary LaTeX source, with routine details left to the reader. |
-| **Reported** | Deep result from `openai/math` (or a cited external preprint) summarized faithfully without full independent re-proof. |
+| **Derived & Checked** | Re-proved from scratch here or backed by an executable test in `checks/checks.mjs` (click any pill such as [[C1]] or [[C30]] to inspect the live code and output). |
+| **Followed** | Argument checked step by step against the primary LaTeX (or targeted Lean) source, with routine details left to the reader. |
+| **Reported** | Deep result from `openai/math` (or a cited external preprint/summary) summarized faithfully without full independent re-proof. |
 | **Delegated / Unverified Wall** | Load-bearing step that either lives in an external preprint outside this snapshot (such as `EffectiveVojta` or `[Est]`) or sits behind one of the four unverified walls summarized in Chapter 7 and the **Proof Map** tab. |
 
-:::reading Related Expositions (`perelmanai/atg`, Muhammad Maaz & `@HexaValuation`)
+:::reading Related Expositions (`perelmanai/atg`, Maaz, `@HexaValuation` & `constantterm/gln`)
 - **`perelmanai/atg` (v5, Dec 18, 2026):** An independent 126-page AI-generated textbook that shines in gentle onboarding examples (three-party Alice/Bob/Carol setups, slice rank, small masking toys) and consistent `log₂` usage.
 - **Muhammad Maaz (*An optimization view on tensor geometry*, Dec 25, 2026):** Frames Strassen duality cleanly as **conic programming / Farkas certificates** before introducing logarithms, avoiding strained communication analogies. Chapter 1 adopts that conic-duality on-ramp (and Case Study 2 notes his tripod inequality exposition), while Chapters 2–7 and Part II cover the geometry proofs, arithmetic transfer machinery, and proof-dependency auditing that short overviews skip.
 - **`@HexaValuation` (*OpenAI Built a New Math Theory, Explained*, Dec 20, 2026):** A crisp 10-minute visual front door with strong epistemic discipline on Lean scopes (`lean/docs/379`, `382`).
+- **`constantterm/gln` (Dec 29, 2026, Anthropic lineage) + `massr.net` / `mrubinst` guides:** An independent 18.2M-line Lean 4 formalization containing two disjoint synthetic RH cones (`gln-A` and `gln-B`). Chapters 2, 6, and 7 compare targeted Lean files directly against `openai/math` to separate universal core concepts from lineage-specific implementation details (checked in [[C30]]).
 :::
 
 ## Prerequisites & Outside Reading

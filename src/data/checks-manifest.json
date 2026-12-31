@@ -1,8 +1,8 @@
 {
   "sourceRepo": "openai/math",
   "sourceCommit": "25d68c071b48",
-  "totalChecks": 29,
-  "passedChecks": 29,
+  "totalChecks": 30,
+  "passedChecks": 30,
   "checks": [
     {
       "id": "C1",
@@ -41,7 +41,7 @@
           "angularW": 2.938926
         }
       ],
-      "durationMs": 31.16
+      "durationMs": 20.1
     },
     {
       "id": "C2",
@@ -76,7 +76,7 @@
           "cwUpper": 7.662845969943983
         }
       },
-      "durationMs": 4.35
+      "durationMs": 3.52
     },
     {
       "id": "C3",
@@ -91,7 +91,7 @@
       "metrics": {
         "smAt1e4": 4.7
       },
-      "durationMs": 1.04
+      "durationMs": 0.75
     },
     {
       "id": "C4",
@@ -110,7 +110,7 @@
         "cutIntegral": 8.174925682500678,
         "excess": 2.174925682500678
       },
-      "durationMs": 1.6
+      "durationMs": 1.09
     },
     {
       "id": "C5",
@@ -128,7 +128,7 @@
         "v2": 1.7763568394002505e-15,
         "v3": 0.30826032108039225
       },
-      "durationMs": 2.41
+      "durationMs": 2.76
     },
     {
       "id": "C6",
@@ -146,7 +146,7 @@
         "detB": 0.95,
         "upperD": 1.128897
       },
-      "durationMs": 0.65
+      "durationMs": 0.5
     },
     {
       "id": "C7",
@@ -172,7 +172,7 @@
           "entropyBits": 0.8719556794561634
         }
       },
-      "durationMs": 0.29
+      "durationMs": 0.18
     },
     {
       "id": "C8",
@@ -187,7 +187,7 @@
       "metrics": {
         "exteriorDim": 16
       },
-      "durationMs": 16.75
+      "durationMs": 8.17
     },
     {
       "id": "C9",
@@ -212,7 +212,7 @@
         },
         "scrambledFrobSq": 816
       },
-      "durationMs": 1.95
+      "durationMs": 1.35
     },
     {
       "id": "C10",
@@ -230,7 +230,7 @@
         "l1LHS": 1,
         "l1RHS": 0
       },
-      "durationMs": 0.31
+      "durationMs": 0.3
     },
     {
       "id": "C11",
@@ -258,7 +258,7 @@
           "criticalG": 0.2581988897471611
         }
       },
-      "durationMs": 1.31
+      "durationMs": 0.12
     },
     {
       "id": "C12",
@@ -278,7 +278,7 @@
         ],
         "recoveredSize": 30
       },
-      "durationMs": 0.98
+      "durationMs": 0.86
     },
     {
       "id": "C13",
@@ -295,7 +295,7 @@
         "sqW": 2,
         "sqSteiner": 2.732050807568877
       },
-      "durationMs": 34.96
+      "durationMs": 24.66
     },
     {
       "id": "C14",
@@ -312,7 +312,7 @@
         "H": 400,
         "log2DoverSqrtH": 2.4219380844856575
       },
-      "durationMs": 6.73
+      "durationMs": 6.87
     },
     {
       "id": "C15",
@@ -328,7 +328,7 @@
         "Q2": 12.494354520196264,
         "M2": 6.247177260098129
       },
-      "durationMs": 0.22
+      "durationMs": 0.25
     },
     {
       "id": "C16",
@@ -366,7 +366,7 @@
           "coveringUpper": 0.5
         }
       ],
-      "durationMs": 0.18
+      "durationMs": 0.21
     },
     {
       "id": "C17",
@@ -382,7 +382,7 @@
         "euclideanRatio": 2,
         "tripodOmega": 2.25
       },
-      "durationMs": 0.85
+      "durationMs": 0.48
     },
     {
       "id": "C18",
@@ -398,7 +398,7 @@
         "k": 2,
         "avgSurvivalProb": 0.25
       },
-      "durationMs": 1.05
+      "durationMs": 0.58
     },
     {
       "id": "C19",
@@ -423,7 +423,7 @@
           "cutBound": 0.9994949442079168
         }
       },
-      "durationMs": 0.68
+      "durationMs": 0.42
     },
     {
       "id": "C20",
@@ -481,7 +481,7 @@
           }
         ]
       },
-      "durationMs": 5.41
+      "durationMs": 4.56
     },
     {
       "id": "C21",
@@ -497,7 +497,7 @@
         "expectedDiag": 8,
         "edgeCount": 27
       },
-      "durationMs": 1.17
+      "durationMs": 1.21
     },
     {
       "id": "C22",
@@ -516,7 +516,7 @@
         "tailError": 0.125,
         "traceVal": 384
       },
-      "durationMs": 0.45
+      "durationMs": 0.57
     },
     {
       "id": "C23",
@@ -552,7 +552,7 @@
           "naiveBound": 4.918829810670406
         }
       },
-      "durationMs": 0.51
+      "durationMs": 0.5
     },
     {
       "id": "C24",
@@ -580,7 +580,7 @@
         ],
         "detFloored": -1
       },
-      "durationMs": 1.36
+      "durationMs": 1.15
     },
     {
       "id": "C25",
@@ -642,7 +642,7 @@
           "lossNats": 6.397132790771629
         }
       },
-      "durationMs": 0.46
+      "durationMs": 0.44
     },
     {
       "id": "C26",
@@ -672,7 +672,7 @@
         "exactDelta": 0.027128053525298956,
         "simpson": 0.027128053525701894
       },
-      "durationMs": 0.78
+      "durationMs": 0.71
     },
     {
       "id": "C27",
@@ -724,7 +724,7 @@
           }
         ]
       },
-      "durationMs": 0.42
+      "durationMs": 0.36
     },
     {
       "id": "C28",
@@ -742,7 +742,7 @@
         "brokenCut": 2.723085116826762,
         "withoutShift": -2.079441541679836
       },
-      "durationMs": 0.14
+      "durationMs": 0.19
     },
     {
       "id": "C29",
@@ -762,7 +762,47 @@
         "k3NegDet": 0,
         "k3MatchOnly": 2
       },
-      "durationMs": 0.29
+      "durationMs": 0.4
+    },
+    {
+      "id": "C30",
+      "title": "Cross-lineage core checks (constantterm/gln): Buneman, crossing(2) ranks & lipschitzHeight",
+      "paper": "constantterm/gln (Dec 29)",
+      "theoremRef": "Tensor/Functional.lean, PlanarCrossing/Defs.lean & Lift/Height/Lipschitz.lean",
+      "claim": "Planar 4-leaf trees and ℓ^∞ unit squares satisfy Buneman’s 4-point bound (gap = 0), while ℓ² (2√2−2) and ℓ¹ (2) strictly violate it; crossing(2) has 3-cut ranks (4,4,1) vs (4,4,3) for F_vert+F_horiz; lipschitzHeight satisfies eq. (1a) for Λ ≥ G and diverges to −∞ when T exceeds c + Λ‖·‖.",
+      "formula": "\\max(d_{01}+d_{23}, d_{03}+d_{12}) < d_{02}+d_{13},\\qquad H(\\Lambda_0,0,x)-T(x) \\le H(\\Lambda_0+G,T,x) \\le H(\\Lambda_0+2G,0,x)-T(x)",
+      "codeSummary": "Checks Buneman gap on 2 tree topologies + ℓ^∞/ℓ²/ℓ¹ squares, exact 4×4 Gaussian ranks on crossing(2) and thin squares, and lipschitzHeight shift bounds on ℝ_{≥0}².",
+      "passed": true,
+      "summary": "Buneman gap: tree=0, ℓ^∞=0, ℓ²=0.8284, ℓ¹=2; crossing(2) ranks=[4,4,1] vs F_vert+F_horiz=[4,4,3]; lipschitzHeight -0.5 ≤ 1 ≤ 1 (Λ<G ⇒ −∞).",
+      "metrics": {
+        "gapL2": 0.8284,
+        "rCross": [
+          4,
+          4,
+          1
+        ],
+        "rVert": [
+          4,
+          1,
+          4
+        ],
+        "rHoriz": [
+          1,
+          4,
+          4
+        ],
+        "rSum": [
+          4,
+          4,
+          3
+        ],
+        "hShift": [
+          -0.5,
+          1,
+          1
+        ]
+      },
+      "durationMs": 1.07
     }
   ]
 }

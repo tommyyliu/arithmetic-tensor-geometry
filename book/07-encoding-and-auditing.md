@@ -1,8 +1,8 @@
 # Chapter 7: Encoding, Explicitness & Adversarial Auditing
 
-You now hold the full toolkit of Part I: **rank-like dual prices `F ∈ Δ_S` and `soft_α`** (Ch. 1), **forced `ℓ²`/`CAT(0)` geometry** (Ch. 2), **mean width `W(S)`** (Ch. 3), **two-error robustness** (Ch. 4), **covering + Laurent transfer** (Ch. 5), and **adelic local laws** (Ch. 6).
+You now hold the full toolkit of Part I: **rank-like dual prices `F ∈ Spec(S)` and `soft_α`** (Ch. 1), **forced `ℓ²`/`CAT(0)` geometry** (Ch. 2), **mean width `W(S)`** (Ch. 3), **two-error robustness** (Ch. 4), **covering + Laurent transfer** (Ch. 5), and **adelic local laws** (Ch. 6).
 
-Before entering Part II's six case studies, turn that theory into a **working engineer's handbook** organized around **four practical checks** plus a **Rosetta Stone** for translating Part I's symbols into each preprint's own conventions:
+Before entering Part II's seven case studies, turn that theory into a **working engineer's handbook** organized around **four practical checks**, a **Rosetta Stone**, and a **cross-lineage audit** separating universal concepts from implementation details:
 1. How do you lay out a problem in `ℝ²` so the width budget works for you?
 2. How explicit is the bound that comes out?
 3. What is the real citation spine behind a preprint?
@@ -36,6 +36,21 @@ Because `openai/math` spans unrefereed preprints written at different times, the
 | **`d` / `D`** | Ch. 1–3: axis dim `d`; Ch. 5: degree `d_K`, local `d_v` | Ch. 4: base `D_0 ≥ 2`; CS 2: tripod rate `D`; CS 5: prime-excess `d` (`d_p` = Dwork density); CS 6: degree `d` & MZV dim `d_w` |
 | **`log`** | Ch. 1–5: **`log₂` (bits)** | Ch. 6, `adelic`, `simultaneous`, `abc` (CS 4), `erh` (CS 5): **`ln` (nats)** (`1 bit = ln 2 nats`) |
 | **`W(S)`** | Scaled mean width (`½ perim(conv S)` in `ℝ²`) | Classical convex geometry uses `w_std = perim/π = (2/π) W(S)` in `ℝ²` (`κ_n` factor in `ℝⁿ`) |
+
+## Cross-Lineage Audit: Core Concepts vs. Implementation Details (`openai/math` vs. `constantterm/gln`)
+
+Testing our Part I abstractions against an **independent lineage**—the 18.2M-line Lean 4 repository **`constantterm/gln`** (Dec 29, 2026, Anthropic lineage), which contains **two disjoint synthetic RH cones** (`gln-A` and `gln-B`, sharing `0` `.lean` files per `massr.net`)—shows cleanly which parts of this book are **universal concepts** and which are **replaceable implementation details**:
+
+| Core Concept (Invariant!) | `openai/math` (Ch. 1–6) | `constantterm/gln-A` (551 files*) | `constantterm/gln-B` (649 files*) |
+| --- | --- | --- | --- |
+| **1. Non-planarity seed** *(planar/tree nets can't simulate a 4-way crossing)* | Graded `⋀ℤ^{≥0}` + `C_{IJ}` determinant blocks (Ch. 2, [[C20]]) | `+1/4 (mod 1)` circuit diagonalization ⇒ **Buneman 4-point violation** ([[C30]]) | Tile-compression diagonalization ⇒ **`crossing(2^k) ∉ nearSpan_ℚ`** ([[C30]]) |
+| **2. Spectral pricing** *(dual functional ⇒ metric + diagonal rate)* | `F ∈ Spec(S)`, `α log₂ F`, `W(S)` (Ch. 1, 3) | `AddChar` on `(tensor, log-cost)` + single `F.ghzRate` (Ch. 1) | Charged-bit Arakelov `World` + faithful Lipschitz codes* |
+| **3. Curved geometry & product formula** *(no flat `ℓ^∞` collapse)* | `ℓ²` / `CAT(0)` + `Adelic Thm A.1` `+(λ/2)` (Ch. 2, 6) | `IsMinimal` tensor-power trick (`Liouville.lean`) + `defect_𝔭` Hadamard formula | Ultrametric bubbles + Lie quotient flow `Z` + rescaled `Curve L Z` |
+| **4. Synthetic Arakelov height / local laws** | Random `P_v` laws + `soft_W` (Ch. 6) | **`lipschitzHeight(Λ, T, x)`** inf-convolution via Busemann `β_𝔭` ([[C30]]) | `Curve.excess_sections_le_modulus` + quadratic kernel height `+450 C₀² h²`* |
+| **5. `√x` prime saving (no `𝔽₁` scheme)** | `ERH` masking + Dwork / `SAC` (CS 5, 7) | Galois-lifted `V = U + Q^r W` digit exchange canceling `r log Q`* | Two-profile periodic-orbit Bézout at `h = e^{−pos(z)/2}` + Chebyshev* |
+| **6. Analytic target & Lean status** | `lean/docs/379–387` partial scopes + 4 Walls | Mathlib `NumberField.riemannHypothesis` (`dedekindZeta`) + effective *abc* | Mathlib `_root_.RiemannHypothesis` + Hecke/Idelic RH |
+
+*\*Verification scope honesty:* Lean theorems cited in Chapters 1, 2, 6, and this table (`PlaneNet.hasNonTreeFunctional`, `Tensor.HasNonTreeFunctional`, `DiagonalArgument.lean`, `Uncrossing/Tree.lean`, `PatchLemma.lean`, `Geodesic/Liouville.lean`, `NormedPlane/Minimal.lean`, `Gaussian/Main.lean`, `ProductFormula/LocalDegree.lean`, `Lift/Height/Lipschitz.lean`, `Zeta/RiemannHypothesis/Main.lean`, `Foundations/PlanarCrossing/Defs.lean`, `Foundations/RiemannHypothesisAndCodes.lean`, `Foundations/Graphs/Main.lean`) were **read directly** via GitHub API (*Followed*); file counts, `0` shared `.lean` files, `+450 C₀² h²`, digit-exchange details, and Andrew Sutherland's independent MIT verification status (strictly standard axioms `{propext, Classical.choice, Quot.sound}`) are **Reported** via `massr.net/maths/two-synthetic-rh/` and `mrubinst/langlands_gln/`. We did **not** clone all 18.2M lines or re-run the Lean kernel locally.
 
 ## The Explicitness Ladder
 
@@ -110,7 +125,7 @@ Check (1) citation spine, (2) log bases & `W` conventions, (3) `b` vs. `q` / rou
 :::
 
 :::limit Conceptual Limit: The Four Unverified Walls
-Even after passing all 29 executable checks ([[C1]]–[[C29]]), four major constructions in `openai/math` remain **unverified** by both this repository and `perelmanai/atg`:
+Even after passing all 30 executable checks ([[C1]]–[[C30]]), four major constructions in `openai/math` remain **unverified** by both this repository and `perelmanai/atg`:
 1. **Wall 1 · Expander & port-graph degree refresh (`Euclidean §11 & §13.4`)** (Hilbert flats unformalized per `lean/docs/379.md:17`).
 2. **Wall 2 · Modular spectral flats & diagonalisation (`ATG Part III, §§9–15, Thm 5.8`)** (bypassed in Lean via `Grid.lean`).
 3. **Wall 3 · Adelic mixed-product gradient & compactness (`Adelic §§A7–A8`)** (unformalized per `lean/docs/382.md:24`).

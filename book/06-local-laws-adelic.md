@@ -66,6 +66,29 @@ At `v | ∞`, the direct-sum rule switches from `soft_{W(S)}` to **`soft_{W(S) +
 | **Used by** | *abc* (`prices:input`) & ERH (`ERH Thm 4.2`) | Standalone generalization (dated 3 days later!) |
 :::
 
+:::axisswap Two Cleaner Formulations from `constantterm/gln-A` (Eliminating Clutter!)
+Reading `constantterm/gln`'s `Model/` and `Lift/Height/` packages (*Followed* directly in Lean) surfaces two remarkably crisp ways to think about **why** local-global bounds hold—stripping away much of `adelic/main.tex`'s notation:
+
+1. **Minimality + homogeneity kills adelic constants in 3 lines (`Geodesic/Liouville.lean`, `IsMinimal.obeysLiouville`):**
+   Suppose `F` is minimal among spectral functionals sharing distance `d_F`, and scaling-homogeneous (`F(t·y, a) = F(y, a)^t`). Given any adelic Liouville constraint with additive log-mass error `M·h`, pick `H ≤ F` obeying it with `H.dist = F.dist`, and apply the **tensor-power trick** by rescaling the plane by `t ≥ 1`:
+   \[
+   H(a)^t \;\le\; H(t \cdot \mathrm{id},\, a) \;\le\; \exp(x t + M h) \;\implies\; H(a) \;\le\; \exp\!\bigl(x + M h / t\bigr) \xrightarrow{t \to \infty} \exp(x)!
+   \]
+   That single scaling limit explains *why* a minimal curved geodesic functional automatically absorbs local-global Liouville bounds with **zero** leftover constant. (And in `Model/Gaussian/ProductFormula/LocalDegree.lean`, the finite-place `loss_p` reappears verbatim as **`defect_𝔭(v, p) = J(v, p) − Δ_𝔭(v, p)`**, obeying the Hadamard product formula `∑ ν_𝔭 defect_𝔭 ≤ ∑ log rowNorm_j(v)`!)
+
+2. **Local-global height as Moreau–Yosida inf-convolution (`Lift/Height/Lipschitz.lean` — checked in [[C30]]):**
+   For a finite weighted sum of **local Busemann pairings** `T(ξ) = ∑_{𝔭 ∈ S} ν_𝔭 β_𝔭(ξ, u_𝔭)` with total Lipschitz constant `G = ∑ ν_𝔭 ‖u_𝔭‖`, `gln-A` regularizes the Arakelov height epigraph `ℋ_A` into
+   \[
+   \operatorname{lipschitzHeight}(\Lambda, T, x) \;:=\; \inf_{(\xi, c) \in \mathcal{H}_A} \bigl(c - T(\xi) + \Lambda\,\operatorname{dist}(\xi, x)\bigr).
+   \]
+   - **Why `Λ ≥ G` is exact dual feasibility:** If `Λ < G` and a cone ray satisfies `T(ξ) > c + Λ‖ξ‖`, scaling `ξ` sends the infimum straight to **`−∞`**!
+   - **Two-line shift bounds (`eq. (1a)`):** For every `Λ₀ ≥ 0`, the triangle inequality gives
+     \[
+     H(\Lambda_0, 0, x) - T(x) \;\le\; H(\Lambda_0 + G, T, x) \;\le\; H(\Lambda_0 + 2G, 0, x) - T(x),
+     \]
+     turning local prime tilts `T` into clean upper/lower envelopes of the pure height `H(·, 0, x)`! (Tested on `ℝ_{≥0}²` in [[C30]]: `−0.5 ≤ 1.0 ≤ 1.0`!)
+:::
+
 ## Exercises
 
 :::exercise Exercise 6.1 · Instructive: Check `diag(1, 32)` at `λ = 1` and `λ = 4`
