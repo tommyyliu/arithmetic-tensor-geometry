@@ -1385,4 +1385,63 @@ export const CHECKS = [
       };
     },
   },
+  {
+    id: 'C31',
+    title: 'Family 389 Paper I Rodgers 4a test at 2, Thm 2.2 height bound & Paper XXIX Euler-factor slope',
+    paper: 'Family 389 (Dec 30)',
+    theoremRef: 'I/paper.tex:1148–1192 (Def 2.1, Thm 2.2) & guide/guide.tex (eq:zeta)',
+    claim: 'Centered mod-2^a residue reduction jumps rank(D)=1 to rank(R_a D)=2 inside ||R_a D||₂ < 2^{a-1} for a=4,6,8 (forcing the 4a factor); diag(1,2)^⊗8 with j≤2 obeys Thm 2.2 (a₂ ≤ h(T)); removing p from ζ(1+z) shifts the linear term by (ln p)/(p−1).',
+    formula: '\\varphi(R_a D) \\le 4a\\,\\varphi(D),\\qquad \\sum_{v\\in V} n_v a_v \\le h(T),\\qquad \\left.\\frac{d}{dz}\\frac{1-p^{-1-z}}{1-p^{-1}}\\right|_{z=0}=\\frac{\\ln p}{p-1}',
+    codeSummary: 'Tests centered residue matrices [[1,2^{a-1}-1],[2,2^a-2]], binomial truncation of diag(1,2)^⊗8, and central finite-difference check of the p=2,3,5 Euler-factor slope.',
+    run() {
+      // 1. Def 2.1 centered residue mod 2^a (range (-2^{a-1}, 2^{a-1}]) breaks phi(R_a D) <= phi(D)
+      const centeredMod = (x, m) => {
+        const half = m / 2;
+        let r = ((x % m) + m) % m;
+        if (r > half) r -= m;
+        return r;
+      };
+      const rankJumpCases = [];
+      for (const a of [4, 6, 8]) {
+        const m = 2 ** a;
+        const half = m / 2;
+        const D = [[1, half - 1], [2, m - 2]];
+        const detD = D[0][0] * D[1][1] - D[0][1] * D[1][0];
+        assert.equal(detD, 0, `D at a=${a} has rank 1`);
+        const R = D.map((row) => row.map((v) => centeredMod(v, m)));
+        const detR = R[0][0] * R[1][1] - R[0][1] * R[1][0];
+        const normR = Math.hypot(R[0][0], R[0][1], R[1][0], R[1][1]);
+        assert.equal(detR, -m, `R_${a} D has det = -2^${a} (rank 2)`);
+        assert(normR > 0 && normR < half, `0 < ||R_${a} D||₂ < 2^{a-1}`);
+        assert(2 <= 4 * a * 1, '4a factor accommodates rank jump');
+        rankJumpCases.push({ a, normR: Number(normR.toFixed(4)), limit: half, detR });
+      }
+
+      // 2. Thm 2.2 on T = diag(1, 2) at V = {2}, k = 8, keep j <= 2 factors of 2
+      const k = 8;
+      const rankD = 1 + 8 + 28; // C(8,0)+C(8,1)+C(8,2) = 37
+      const delta = (Math.log(2 ** k) - Math.log(rankD)) / k;
+      const a2 = (3 * Math.log(2)) / k; // dropped entries all divisible by 2^3
+      const hT = 0.5 * Math.log(1 + 4); // (1/2) ln 5
+      assert(delta > 0, 'positive price saving delta');
+      assert(a2 > 0 && a2 <= hT, 'Thm 2.2 bound a_2 <= h(T) holds');
+
+      // 3. Paper XXIX eq. (eq:zeta): derivative of (1 - p^{-1-z})/(1 - p^{-1}) at z=0
+      const eps = 1e-6;
+      const slopes = [2, 3, 5].map((p) => {
+        const f = (z) => (1 - Math.pow(p, -1 - z)) / (1 - 1 / p);
+        const num = (f(eps) - f(-eps)) / (2 * eps);
+        const exact = Math.log(p) / (p - 1);
+        assertClose(num, exact, 1e-8, `Euler factor slope at p=${p}`);
+        return { p, exact: Number(exact.toFixed(4)) };
+      });
+      assertClose(slopes[1].exact, 0.5 * Math.log(3), 1e-4);
+
+      return {
+        passed: true,
+        summary: `Rank jumps 1→2 inside ||R_a D||₂<2^{a-1} (a=4: ${rankJumpCases[0].normR}<8); diag(1,2)^⊗8 gives δ=${delta.toFixed(4)}, a₂=${a2.toFixed(4)} ≤ h(T)=${hT.toFixed(4)}; p=3 slope = ${slopes[1].exact} = ½ln3.`,
+        metrics: { rankJumpCases, delta: Number(delta.toFixed(4)), a2: Number(a2.toFixed(4)), hT: Number(hT.toFixed(4)), slopes },
+      };
+    },
+  },
 ];

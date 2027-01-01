@@ -13,6 +13,7 @@ import cs4Md from '../../book/11-case-abc.md?raw';
 import cs5Md from '../../book/12-case-erh.md?raw';
 import cs6Md from '../../book/13-case-schanuel-oddzeta.md?raw';
 import cs7Md from '../../book/14-case-late-dec-bsd.md?raw';
+import cs8Md from '../../book/15-case-tensor-curve.md?raw';
 
 import { createHeroGeometryWidget } from '../widgets/hero-geometry.js';
 import { createCwDecoyWidget } from '../widgets/cw-decoy.js';
@@ -64,6 +65,7 @@ export const BOOK_CHAPTERS = [
   { slug: 'cs5', file: '12-case-erh.md', part: 'Part II · Case Studies', label: 'CS 5', title: 'Extended Riemann Hypothesis', mins: 8, md: cs5Md },
   { slug: 'cs6', file: '13-case-schanuel-oddzeta.md', part: 'Part II · Case Studies', label: 'CS 6', title: 'Schanuel & Odd Zeta', mins: 8, md: cs6Md },
   { slug: 'cs7', file: '14-case-late-dec-bsd.md', part: 'Part II · Case Studies', label: 'CS 7', title: 'Beal, BSD & Synthetic Cohomology', mins: 9, md: cs7Md },
+  { slug: 'cs8', file: '15-case-tensor-curve.md', part: 'Part II · Case Studies', label: 'CS 8', title: 'The Arithmetic Tensor Curve', mins: 6, md: cs8Md },
 ];
 
 export const BOOK_CHAPTER_MAP = new Map(BOOK_CHAPTERS.map((c) => [c.slug, c]));

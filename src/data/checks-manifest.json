@@ -1,8 +1,8 @@
 {
   "sourceRepo": "openai/math",
   "sourceCommit": "25d68c071b48",
-  "totalChecks": 30,
-  "passedChecks": 30,
+  "totalChecks": 31,
+  "passedChecks": 31,
   "checks": [
     {
       "id": "C1",
@@ -41,7 +41,7 @@
           "angularW": 2.938926
         }
       ],
-      "durationMs": 20.1
+      "durationMs": 21.12
     },
     {
       "id": "C2",
@@ -76,7 +76,7 @@
           "cwUpper": 7.662845969943983
         }
       },
-      "durationMs": 3.52
+      "durationMs": 3.53
     },
     {
       "id": "C3",
@@ -91,7 +91,7 @@
       "metrics": {
         "smAt1e4": 4.7
       },
-      "durationMs": 0.75
+      "durationMs": 1.4
     },
     {
       "id": "C4",
@@ -110,7 +110,7 @@
         "cutIntegral": 8.174925682500678,
         "excess": 2.174925682500678
       },
-      "durationMs": 1.09
+      "durationMs": 0.93
     },
     {
       "id": "C5",
@@ -128,7 +128,7 @@
         "v2": 1.7763568394002505e-15,
         "v3": 0.30826032108039225
       },
-      "durationMs": 2.76
+      "durationMs": 2.65
     },
     {
       "id": "C6",
@@ -146,7 +146,7 @@
         "detB": 0.95,
         "upperD": 1.128897
       },
-      "durationMs": 0.5
+      "durationMs": 0.48
     },
     {
       "id": "C7",
@@ -172,7 +172,7 @@
           "entropyBits": 0.8719556794561634
         }
       },
-      "durationMs": 0.18
+      "durationMs": 0.17
     },
     {
       "id": "C8",
@@ -187,7 +187,7 @@
       "metrics": {
         "exteriorDim": 16
       },
-      "durationMs": 8.17
+      "durationMs": 7.25
     },
     {
       "id": "C9",
@@ -212,7 +212,7 @@
         },
         "scrambledFrobSq": 816
       },
-      "durationMs": 1.35
+      "durationMs": 1.26
     },
     {
       "id": "C10",
@@ -230,7 +230,7 @@
         "l1LHS": 1,
         "l1RHS": 0
       },
-      "durationMs": 0.3
+      "durationMs": 0.29
     },
     {
       "id": "C11",
@@ -258,7 +258,7 @@
           "criticalG": 0.2581988897471611
         }
       },
-      "durationMs": 0.12
+      "durationMs": 0.13
     },
     {
       "id": "C12",
@@ -278,7 +278,7 @@
         ],
         "recoveredSize": 30
       },
-      "durationMs": 0.86
+      "durationMs": 0.6
     },
     {
       "id": "C13",
@@ -295,7 +295,7 @@
         "sqW": 2,
         "sqSteiner": 2.732050807568877
       },
-      "durationMs": 24.66
+      "durationMs": 22.79
     },
     {
       "id": "C14",
@@ -312,7 +312,7 @@
         "H": 400,
         "log2DoverSqrtH": 2.4219380844856575
       },
-      "durationMs": 6.87
+      "durationMs": 7.03
     },
     {
       "id": "C15",
@@ -328,7 +328,7 @@
         "Q2": 12.494354520196264,
         "M2": 6.247177260098129
       },
-      "durationMs": 0.25
+      "durationMs": 0.16
     },
     {
       "id": "C16",
@@ -366,7 +366,7 @@
           "coveringUpper": 0.5
         }
       ],
-      "durationMs": 0.21
+      "durationMs": 0.16
     },
     {
       "id": "C17",
@@ -382,7 +382,7 @@
         "euclideanRatio": 2,
         "tripodOmega": 2.25
       },
-      "durationMs": 0.48
+      "durationMs": 0.45
     },
     {
       "id": "C18",
@@ -398,7 +398,7 @@
         "k": 2,
         "avgSurvivalProb": 0.25
       },
-      "durationMs": 0.58
+      "durationMs": 0.55
     },
     {
       "id": "C19",
@@ -423,7 +423,7 @@
           "cutBound": 0.9994949442079168
         }
       },
-      "durationMs": 0.42
+      "durationMs": 0.38
     },
     {
       "id": "C20",
@@ -481,7 +481,7 @@
           }
         ]
       },
-      "durationMs": 4.56
+      "durationMs": 4.3
     },
     {
       "id": "C21",
@@ -497,7 +497,7 @@
         "expectedDiag": 8,
         "edgeCount": 27
       },
-      "durationMs": 1.21
+      "durationMs": 1.49
     },
     {
       "id": "C22",
@@ -516,7 +516,7 @@
         "tailError": 0.125,
         "traceVal": 384
       },
-      "durationMs": 0.57
+      "durationMs": 0.51
     },
     {
       "id": "C23",
@@ -552,7 +552,7 @@
           "naiveBound": 4.918829810670406
         }
       },
-      "durationMs": 0.5
+      "durationMs": 0.42
     },
     {
       "id": "C24",
@@ -580,7 +580,7 @@
         ],
         "detFloored": -1
       },
-      "durationMs": 1.15
+      "durationMs": 1.16
     },
     {
       "id": "C25",
@@ -642,7 +642,7 @@
           "lossNats": 6.397132790771629
         }
       },
-      "durationMs": 0.44
+      "durationMs": 0.46
     },
     {
       "id": "C26",
@@ -672,7 +672,7 @@
         "exactDelta": 0.027128053525298956,
         "simpson": 0.027128053525701894
       },
-      "durationMs": 0.71
+      "durationMs": 0.97
     },
     {
       "id": "C27",
@@ -724,7 +724,7 @@
           }
         ]
       },
-      "durationMs": 0.36
+      "durationMs": 0.35
     },
     {
       "id": "C28",
@@ -742,7 +742,7 @@
         "brokenCut": 2.723085116826762,
         "withoutShift": -2.079441541679836
       },
-      "durationMs": 0.19
+      "durationMs": 0.14
     },
     {
       "id": "C29",
@@ -762,7 +762,7 @@
         "k3NegDet": 0,
         "k3MatchOnly": 2
       },
-      "durationMs": 0.4
+      "durationMs": 0.36
     },
     {
       "id": "C30",
@@ -802,7 +802,58 @@
           1
         ]
       },
-      "durationMs": 1.07
+      "durationMs": 1.03
+    },
+    {
+      "id": "C31",
+      "title": "Family 389 Paper I Rodgers 4a test at 2, Thm 2.2 height bound & Paper XXIX Euler-factor slope",
+      "paper": "Family 389 (Dec 30)",
+      "theoremRef": "I/paper.tex:1148–1192 (Def 2.1, Thm 2.2) & guide/guide.tex (eq:zeta)",
+      "claim": "Centered mod-2^a residue reduction jumps rank(D)=1 to rank(R_a D)=2 inside ||R_a D||₂ < 2^{a-1} for a=4,6,8 (forcing the 4a factor); diag(1,2)^⊗8 with j≤2 obeys Thm 2.2 (a₂ ≤ h(T)); removing p from ζ(1+z) shifts the linear term by (ln p)/(p−1).",
+      "formula": "\\varphi(R_a D) \\le 4a\\,\\varphi(D),\\qquad \\sum_{v\\in V} n_v a_v \\le h(T),\\qquad \\left.\\frac{d}{dz}\\frac{1-p^{-1-z}}{1-p^{-1}}\\right|_{z=0}=\\frac{\\ln p}{p-1}",
+      "codeSummary": "Tests centered residue matrices [[1,2^{a-1}-1],[2,2^a-2]], binomial truncation of diag(1,2)^⊗8, and central finite-difference check of the p=2,3,5 Euler-factor slope.",
+      "passed": true,
+      "summary": "Rank jumps 1→2 inside ||R_a D||₂<2^{a-1} (a=4: 7.6158<8); diag(1,2)^⊗8 gives δ=0.2418, a₂=0.2599 ≤ h(T)=0.8047; p=3 slope = 0.5493 = ½ln3.",
+      "metrics": {
+        "rankJumpCases": [
+          {
+            "a": 4,
+            "normR": 7.6158,
+            "limit": 8,
+            "detR": -16
+          },
+          {
+            "a": 6,
+            "normR": 31.1448,
+            "limit": 32,
+            "detR": -64
+          },
+          {
+            "a": 8,
+            "normR": 127.0354,
+            "limit": 128,
+            "detR": -256
+          }
+        ],
+        "delta": 0.2418,
+        "a2": 0.2599,
+        "hT": 0.8047,
+        "slopes": [
+          {
+            "p": 2,
+            "exact": 0.6931
+          },
+          {
+            "p": 3,
+            "exact": 0.5493
+          },
+          {
+            "p": 5,
+            "exact": 0.4024
+          }
+        ]
+      },
+      "durationMs": 0.38
     }
   ]
 }

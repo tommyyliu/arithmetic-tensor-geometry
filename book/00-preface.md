@@ -6,7 +6,7 @@ The natural temptation is to teach the subject by walking straight through the t
 
 This book takes the opposite order.
 
-It examines a cluster of unrefereed Nov–Dec 2026 preprints released in the public repository `openai/math`—audited at commit `25d68c071b48` for Part I and Case Studies 1–6, plus a **Dec 25 addendum at `0364b3e06d1c`** covering Families 385–387 (Beal, BSD, and Synthetic Arithmetic Cohomology) in Case Study 7—alongside Lean notes and a suite of executable sanity checks (`checks/checks.mjs`, clickable pills [[C1]]–[[C30]], and the **Proof Map** and **Labs** tabs above).
+It examines a cluster of unrefereed Nov–Dec 2026 preprints released in the public repository `openai/math`—audited at commit `25d68c071b48` for Part I and Case Studies 1–6, the Dec 25 addendum (`0364b3e06d1c`) for Case Study 7, plus a compact Dec 30 note (`a2bbc6fd79`, **Family 389**) in Ch. 6 and Case Study 8—alongside Lean notes and a suite of executable sanity checks (`checks/checks.mjs`, clickable pills [[C1]]–[[C31]], and the **Proof Map** and **Labs** tabs above).
 
 ## How to Approach This Book
 
@@ -14,10 +14,10 @@ You do **not** need to read every line front-to-back on your first pass. Pick th
 
 | Reader profile | Recommended path | What to skip on pass 1 |
 | --- | --- | --- |
-| **First-time / undergrad** | Preface → Ch. 1–3 → CS 1 → CS 2 → Ch. 4–5 (with Survival Kit) | `:::source` line numbers, `Unverified Wall` details, CS 6–7 |
+| **First-time / undergrad** | Preface → Ch. 1–3 → CS 1 → CS 2 → Ch. 4–5 (with Survival Kit) | `:::source` line numbers, `Unverified Wall` details, CS 6–8 |
 | **Optimization / TCS** | Preface → Ch. 1–4 → Ch. 5 Survival Kit → CS 1–2 → Ch. 7 → CS 4–5 | Fine ANT details inside CS 3 and CS 6B |
-| **Number theorist / Arakelov** | Preface → Ch. 1 → Ch. 4–7 → CS 3–7 | Ch. 5's Number-Field Survival Kit; skim Ch. 2's crossing algebra |
-| **Skeptical auditor** | Ch. 7 (Rosetta Stone + Cross-Lineage Audit + Explicitness Ladder) → **Proof Map** tab → CS 4, 6, 7 → [[C1]]–[[C30]] | Worked toy drills once the core counterexample is clear |
+| **Number theorist / Arakelov** | Preface → Ch. 1 → Ch. 4–7 → CS 3–8 | Ch. 5's Number-Field Survival Kit; skim Ch. 2's crossing algebra |
+| **Skeptical auditor** | Ch. 7 (Rosetta Stone + Cross-Lineage Audit + Explicitness Ladder) → **Proof Map** tab → CS 4, 6–8 → [[C1]]–[[C31]] | Worked toy drills once the core counterexample is clear |
 
 **Three practical habits as you read:**
 1. **Play with the widget *before* reading the algebra beneath it.** Dragging vertices in Ch. 1, watching `U_d` cross `Δ_{ABC}(d)` at `d = 25`, and breaking the `2×2` impostor in Ch. 4 take 30 seconds each and make the inequalities feel inevitable.
@@ -36,7 +36,7 @@ You do **not** need to read every line front-to-back on your first pass. Pick th
 6. **Local Laws & the Adelic Product Formula** — Why global bounds split into random placewise laws `P_v` linked across all primes and infinite embeddings simultaneously.
 7. **Encoding, Explicitness & Auditing** — A working checklist for turning a mathematical problem into a tensor layout, a **Notation & Source Rosetta Stone**, a **cross-lineage audit against `constantterm/gln`**, the explicitness ladder, and adversarial checks.
 
-**Part II (Case Studies 1–7)** then puts those tools to work on concrete proofs—starting with two small algebraic ones (**Slice Rank** and the **Matrix Multiplication 9/4 Tripod**), auditing the four major Dec 11 preprints (**Leopoldt**, ***abc***, **ERH**, and **Schanuel / Odd Zeta**), and tracking how the **Dec 14–25 releases** (**Beal**, **BSD**, and **Synthetic Arithmetic Cohomology**) build on the same foundation.
+**Part II (Case Studies 1–8)** then puts those tools to work on concrete proofs—starting with two small algebraic ones (**Slice Rank** and the **Matrix Multiplication 9/4 Tripod**), auditing the four major Dec 11 preprints (**Leopoldt**, ***abc***, **ERH**, and **Schanuel / Odd Zeta**), tracking the **Dec 14–25 releases** (**Beal**, **BSD**, and **Synthetic Arithmetic Cohomology**), and closing with the **core concepts of the Dec 30 Arithmetic Tensor Curve (`Family 389`)**.
 
 :::principle What Kind of Subject Is This?
 Arithmetic tensor geometry is **not** a single magic lemma, and it is **not** yet a finished monolithic theory like scheme theory. It sits right in the middle: a coherent *shift in perspective*—**cast multi-party structure as a conic feasibility problem, price it geometrically, tolerate two incompatible error regimes, then play local places against each other via the product formula**—backed by a sharp set of tools we introduce one at a time.
@@ -51,7 +51,7 @@ Every chapter follows the same six-beat rhythm:
 3. **Axis-Swap** — What changes if you swap the number system (e.g., integers → polynomials over a finite field), the norm (`ℓ²` → `ℓ^∞`), or the resource model (tensors → optimization certificates or quantum states)?
 4. **Three Exercises (Instructive · Break-This · Creative)** — A hand calculation, an adversarial hypothesis test, and a design/generalization prompt, each with collapsible **Hint** and **Solution** drawers.
 5. **Conceptual Limit** — An honest boundary showing where the idea stops working or hits an unverified wall.
-6. **In `openai/math`** — Exact citations into `openai/math` (`25d68c071b48` / `0364b3e06d1c`), logarithm base (`log₂` bits vs. `ln` nats), Lean status, and live check pills (e.g., [[C1]]).
+6. **In `openai/math`** — Exact citations into `openai/math` (`25d68c071b48` / `0364b3e06d1c` / `a2bbc6fd79`), logarithm base (`log₂` bits vs. `ln` nats), Lean status, and live check pills (e.g., [[C1]]).
 
 ## Epistemic Status Scale
 

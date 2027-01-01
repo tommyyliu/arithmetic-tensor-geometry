@@ -48,10 +48,10 @@ test('Case-study helpers handle edge cases cleanly', () => {
   assert.deepEqual(zagierMzvDims(5), [1, 0, 1, 1, 1, 2]);
 });
 
-test('All 15 book/*.md chapters have balanced fences, valid check/widget IDs, and valid KaTeX', () => {
+test('All 16 book/*.md chapters have balanced fences, valid check/widget IDs, and valid KaTeX', () => {
   const bookDir = path.resolve(process.cwd(), 'book');
   const files = fs.readdirSync(bookDir).filter((f) => f.endsWith('.md')).sort();
-  assert.equal(files.length, 15, 'Expected 15 markdown chapters in book/');
+  assert.equal(files.length, 16, 'Expected 16 markdown chapters in book/');
 
   const validChecks = new Set(CHECKS.map((c) => c.id));
   const validWidgets = new Set([

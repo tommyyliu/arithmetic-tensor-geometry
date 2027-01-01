@@ -89,6 +89,15 @@ Reading `constantterm/gln`'s `Model/` and `Lift/Height/` packages (*Followed* di
      turning local prime tilts `T` into clean upper/lower envelopes of the pure height `H(·, 0, x)`! (Tested on `ℝ_{≥0}²` in [[C30]]: `−0.5 ≤ 1.0 ≤ 1.0`!)
 :::
 
+:::axisswap One Axiom Unifying Ch. 4 & Ch. 6 (`Family 389`, Paper I `Def. 2.1` & `Thm 2.2`)
+In the Dec 30 **Arithmetic Tensor Curve** series (`I/paper.tex:1148–1192`, *Followed*; citing J. Rodgers, Dec 15, 2026), Ch. 4's dyadic truncation and Ch. 6's multi-place product formula collapse into a **single test at `p = 2`**: letting `R_a D` be the centered residue array of an integer tensor `D` modulo `2^a` and `φ = exp(τ / w)`, call a rational Euclidean price **admissible** if
+\[
+a \ge 2,\quad 0 < \|R_a D\|_2 < 2^{a-1} \;\Longrightarrow\; \varphi(R_a D) \le 4a\,\varphi(D).
+\]
+- **Why `4a` cannot be dropped ([[C31]]):** Even for `φ = rank` on `D = [[1, 2^{a−1}−1], [2, 2^a−2]]` (`a ≥ 4`), `det(D) = 0` (`rank = 1`), yet `R_a D = [[1, 2^{a−1}−1], [2, −2]]` lies inside `‖R_a D‖₂ < 2^{a−1}` (`√58 ≈ 7.62 < 8` at `a = 4`) while jumping to `det = −2^a ≠ 0` (**`rank = 2 > 1`**)!
+- **Theorem 2.2 (*Reported*):** This single `V = {2}` condition is **equivalent** to the multi-place projective height bound over **every** number field `F` and finite set of places `V`: if tensors `D_{v,k}` save `kδ` in price while approximating `T^{⊗k}` within `e^{−ka_v}` at every `v ∈ V` (`δ, a_v > 0`), then `∑_{v∈V} n_v a_v ≤ h(T)`! *(Sanity check on `T = diag(1, 2)` at `k = 8`, keeping `j ≤ 2` factors of `2`: `rank = 37 < 256`, `δ ≈ 0.2418`, `a_2 = (3/8) ln 2 ≈ 0.2599 ≤ ½ ln 5 ≈ 0.8047 = h(T)`, [[C31]].)*
+:::
+
 ## Exercises
 
 :::exercise Exercise 6.1 · Instructive: Check `diag(1, 32)` at `λ = 1` and `λ = 4`

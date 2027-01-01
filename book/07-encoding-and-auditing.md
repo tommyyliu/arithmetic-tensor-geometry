@@ -2,7 +2,7 @@
 
 You now hold the full toolkit of Part I: **rank-like dual prices `F ∈ Spec(S)` and `soft_α`** (Ch. 1), **forced `ℓ²`/`CAT(0)` geometry** (Ch. 2), **mean width `W(S)`** (Ch. 3), **two-error robustness** (Ch. 4), **covering + Laurent transfer** (Ch. 5), and **adelic local laws** (Ch. 6).
 
-Before entering Part II's seven case studies, turn that theory into a **working engineer's handbook** organized around **four practical checks**, a **Rosetta Stone**, and a **cross-lineage audit** separating universal concepts from implementation details:
+Before entering Part II's eight case studies, turn that theory into a **working engineer's handbook** organized around **four practical checks**, a **Rosetta Stone**, and a **cross-lineage audit** separating universal concepts from implementation details:
 1. How do you lay out a problem in `ℝ²` so the width budget works for you?
 2. How explicit is the bound that comes out?
 3. What is the real citation spine behind a preprint?
@@ -125,7 +125,7 @@ Check (1) citation spine, (2) log bases & `W` conventions, (3) `b` vs. `q` / rou
 :::
 
 :::limit Conceptual Limit: The Four Unverified Walls
-Even after passing all 30 executable checks ([[C1]]–[[C30]]), four major constructions in `openai/math` remain **unverified** by both this repository and `perelmanai/atg`:
+Even after passing all 31 executable checks ([[C1]]–[[C31]]), four major constructions in `openai/math` remain **unverified** by both this repository and `perelmanai/atg`:
 1. **Wall 1 · Expander & port-graph degree refresh (`Euclidean §11 & §13.4`)** (Hilbert flats unformalized per `lean/docs/379.md:17`).
 2. **Wall 2 · Modular spectral flats & diagonalisation (`ATG Part III, §§9–15, Thm 5.8`)** (bypassed in Lean via `Grid.lean`).
 3. **Wall 3 · Adelic mixed-product gradient & compactness (`Adelic §§A7–A8`)** (unformalized per `lean/docs/382.md:24`).
